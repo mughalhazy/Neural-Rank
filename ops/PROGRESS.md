@@ -8,11 +8,32 @@
 - backend modules: 18 total — 17 default-active, 1 opt-in (`local_seo`)
 - backend QC: Phase 1 `10/10` · Phase 2 `60/60 PASS` · tests `30/30` · coverage 85%
 - backend freeze status: Phase 1 (8 modules) FROZEN — Phase 2 (10 modules) DEPLOYED
-- doc health status: CLEAN — ops/ restructure complete 2026-05-21 · 89 docs
+- doc health status: CLEAN — ops/ restructure complete 2026-05-21 · 89 docs · DOC_CATALOGUE purpose verification complete 2026-05-23 (60/60 entries, 0 corrections)
 - workspace structure: restructured 2026-05-18 (4 folder renames) + 2026-05-21 (ops/ folder, docs/product/ + docs/backend/analysis/ removed)
 - REBUILD_PLAN: T1 complete (18/18) · T2 complete (23/26, 3 owner-pending) · T3 in progress (25/33 resolved, 8 owner-pending, 0 open)
 
 ## Core Milestones Achieved
+
+### 16. DOC_CATALOGUE Purpose Verification — Batches 1–6 (2026-05-23)
+
+All 60 entries from the original audit batches 1–6 re-read line by line with documented evidence.
+
+Outcome:
+- `scripts/CATALOGUE_VERIFICATION_LOG.md` created as a durable evidence file (survives session boundaries)
+- All 60 Purpose statements confirmed accurate — 0 corrections required
+- Every file read in full (line counts recorded per entry); no excerpts or assumptions
+- Committed at `7d76147`
+
+| Batch | Entries | Files | Verdict |
+|-------|---------|-------|---------|
+| 1 | 1–10 | ops/ gap registers + product planning | 10/10 VERIFIED |
+| 2 | 11–20 | ops/ runbooks, logs, market research + root docs | 10/10 VERIFIED |
+| 3 | 21–30 | root docs + docs/backend/reference/ (first 8) | 10/10 VERIFIED |
+| 4 | 31–40 | docs/backend/reference/ (last 2) + decisions + implementation (first 3) | 10/10 VERIFIED |
+| 5 | 41–50 | docs/backend/implementation/ (last 7) + docs/backend/archive/ (first 3) | 10/10 VERIFIED |
+| 6 | 51–60 | docs/backend/archive/ (last 7) + docs/frontend/reference/ (first 3) | 10/10 VERIFIED |
+
+---
 
 ### 15. Tier 3 — Production Hardening (2026-05-19 → 2026-05-22) — 25/33 resolved
 

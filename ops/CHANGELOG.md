@@ -5,6 +5,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [2026-05-23] — DOC_CATALOGUE Purpose Verification
+
+### Added
+- `scripts/CATALOGUE_VERIFICATION_LOG.md` — durable evidence file recording the line-by-line re-verification of all 60 DOC_CATALOGUE entries from batches 1–6; each row records the file path, actual line count, and Purpose verdict (VERIFIED or CORRECTED); survives session boundaries; committed at `7d76147`
+
+### Verified
+- All 60 Purpose statements in DOC_CATALOGUE.md entries 1–60 confirmed accurate via full file reads (no excerpts); 0 corrections required across ops/ gap registers, runbooks, logs, root docs, all backend/reference/, decisions/, implementation/, archive/, and the first 3 frontend/reference/ docs
+
+---
+
 ## [2026-05-21] — Doc Structure Reorganisation
 
 ### Changed
