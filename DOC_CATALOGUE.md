@@ -1,7 +1,7 @@
 # DOC_CATALOGUE — Neural Rank
 
 All `.md` files in the repository, indexed with purpose and status.
-**Last updated:** 2026-05-25 | **Total documents:** 91 (.md) + 1 (.yaml) | **Purpose audit:** 92 / 92 done
+**Last updated:** 2026-05-25 | **Total documents:** 92 (.md) + 1 (.yaml) | **Purpose audit:** 92 / 93 done — 1 pending (entry 93)
 
 ---
 
@@ -99,6 +99,7 @@ GitHub-recognized special files and the master doc index. All must remain at roo
 
 | File | Status | Purpose | Description |
 |------|--------|---------|-------------|
+| [SESSION_ANCHOR.md](SESSION_ANCHOR.md) | `LIVE` | Session start anchor — read first every session; bird's-eye project state, T-tier status, doc normalisation phase progress, key file index, last session summary | Project state table, REBUILD_PLAN T-tier summary, owner-pending blockers, doc normalisation phase tracker, key file index, last session log |
 | [README.md](README.md) | `LIVE` | GitHub-facing project overview and quick-start guide — the first file any contributor or evaluator reads; must stay authoritative and up-to-date at all times | Project structure tree, 18-module table, 27-route API surface, Supabase connection details, env var reference (11 core + 8 adapter vars), npm script reference, deployment and local dev instructions |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | `LIVE` | Contributor rules enforcing code quality and doc hygiene — read before opening a PR; defines the standards all changes must meet | Branch naming conventions, commit message style, pre-commit/pre-push hook rules, 5-file backend module contract, doc update table (DOC_CATALOGUE, PRODUCTION_READINESS_GAPS, PROGRESS, CHANGELOG, BACKEND_DATA_AND_PERSISTENCE, OPENAPI) |
 | [SECURITY.md](SECURITY.md) | `LIVE` | Responsible disclosure policy — tells security researchers how to report vulnerabilities privately and sets response time expectations; keeps security reports off public GitHub issues | Email contact, 48h acknowledgement / 14-day critical resolution SLA, supported versions (latest main only), in-scope assets (backend API, auth, schema, governance, credentials), out-of-scope (Render, Supabase, third-party providers) |
