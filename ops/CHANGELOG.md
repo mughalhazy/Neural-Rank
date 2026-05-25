@@ -5,6 +5,25 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [2026-05-25] — Doc Normalisation Plan Introduced (T4)
+
+### Added
+- `ops/DOC_NORMALISATION_PLAN.md` — master plan for the 8-phase doc normalisation pass across all 90 docs; includes session resumption protocol, per-phase methodology, verdict types, batch strategy, and completion criteria
+- `ops/DOC_NORMALISATION_LOG.md` — durable evidence log tracking progress across all 8 phases; session resumption anchor; Phase 7 rename map will be frozen here before any files are touched
+- `ops/REBUILD_PLAN.md` — Tier 4 added (T4-01 through T4-08); grand total updated 77→85 items; projected scores table updated with T4 row (Docs 99→100, DX 99→100)
+
+### Planned (T4 open)
+- T4-01 Phase 1 — Cross-reference integrity (all 90 docs)
+- T4-02 Phase 2 — Status flag audit (42 LIVE docs priority)
+- T4-03 Phase 3 — Stale content audit (42 LIVE docs)
+- T4-04 Phase 4 — Overlap, redundancy & duplication scan (10 clusters)
+- T4-05 Phase 5 — Completeness & missing content (all 90 docs)
+- T4-06 Phase 6 — Structural normalisation (all 90 docs)
+- T4-07 Phase 7 — Naming, folder structure & tree reorganisation (all 90 docs + cross-refs)
+- T4-08 Phase 1 re-run — Final cross-reference verification
+
+---
+
 ## [2026-05-25] — DOC_CATALOGUE Purpose Verification — Complete (88/88)
 
 ### Verified

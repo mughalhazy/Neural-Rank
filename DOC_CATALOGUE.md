@@ -1,7 +1,7 @@
 # DOC_CATALOGUE — Neural Rank
 
 All `.md` files in the repository, indexed with purpose and status.
-**Last updated:** 2026-05-25 | **Total documents:** 89 (.md) + 1 (.yaml) | **Purpose audit:** 90 / 90 done — COMPLETE
+**Last updated:** 2026-05-25 | **Total documents:** 91 (.md) + 1 (.yaml) | **Purpose audit:** 90 / 92 done — 2 pending (entries 91–92)
 
 ---
 
@@ -51,6 +51,8 @@ Gap registers, pending work, build specs, product planning, operational runbooks
 | [ops/MASTER_BUILD_SPEC.md](ops/MASTER_BUILD_SPEC.md) | `LIVE` | Original product build specification establishing core product principles, positioning, and behavior contract — core principles and UI system authority remain valid; superseded by PRODUCT_SEO_OS_BUILD_PLAN for active planning | Product type (unified SEO + ASO), market gaps addressed, 7+ module definitions with purpose/inputs/outputs/acceptance criteria, behavior contract (action-first, not dashboard-only), tech stack decisions; updated 2026-05-17 noting 18-module state |
 | [ops/SYSTEMATIC_UI_ARCHITECTURE.md](ops/SYSTEMATIC_UI_ARCHITECTURE.md) | `LIVE` | UI architecture governance — defines the required layered build order for the frontend; must be consulted before any UI work to ensure each layer is frozen before the next begins | 8 required layers in freeze order: archetypes → behaviour overlay → market overlay → inspiration patterns → pattern language → design language → design system → component layer → SVG icons → iteration passes; per-phase purpose, inputs, outputs, and freeze criteria |
 | [ops/MVP_TO_FULL_SUITE_ROLLOUT.md](ops/MVP_TO_FULL_SUITE_ROLLOUT.md) | `ARCHIVE` | Historical 7-phase rollout plan establishing the original MVP boundary for the 8-module product — retained as a decision record; superseded by PRODUCT_SEO_OS_BUILD_PLAN Part 7 for all active planning | MVP defined as Phase 1 (review + content) + Phase 2 (keyword) + Phase 3 (rank tracking); full suite expansion Phases 4–7; scope: web SEO + ASO; superseded by PRODUCT_SEO_OS_BUILD_PLAN which covers all 18 modules |
+| [ops/DOC_NORMALISATION_PLAN.md](ops/DOC_NORMALISATION_PLAN.md) | `LIVE` | Master plan governing the 8-phase doc normalisation pass across all 90 docs — the session resumption anchor for all normalisation work; read this first at the start of any normalisation session | 8-phase plan (cross-reference integrity → status flags → stale content → overlap → completeness → structure → naming/folder reorg → final verification); per-phase method, verdict types, batch strategy; session resumption protocol; completion criteria |
+| [ops/DOC_NORMALISATION_LOG.md](ops/DOC_NORMALISATION_LOG.md) | `LOG` | Durable evidence log tracking progress across all 8 normalisation phases — survives session boundaries; the source of truth for what has been done and what remains | Per-phase tables recording verdict per doc (CLEAN/FIXED/CONFIRMED/UPDATED/etc.); Phase 7 rename map; summary table showing PENDING/done counts across all 8 phases |
 
 ---
 
@@ -100,7 +102,7 @@ GitHub-recognized special files and the master doc index. All must remain at roo
 | [README.md](README.md) | `LIVE` | GitHub-facing project overview and quick-start guide — the first file any contributor or evaluator reads; must stay authoritative and up-to-date at all times | Project structure tree, 18-module table, 27-route API surface, Supabase connection details, env var reference (11 core + 8 adapter vars), npm script reference, deployment and local dev instructions |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | `LIVE` | Contributor rules enforcing code quality and doc hygiene — read before opening a PR; defines the standards all changes must meet | Branch naming conventions, commit message style, pre-commit/pre-push hook rules, 5-file backend module contract, doc update table (DOC_CATALOGUE, PRODUCTION_READINESS_GAPS, PROGRESS, CHANGELOG, BACKEND_DATA_AND_PERSISTENCE, OPENAPI) |
 | [SECURITY.md](SECURITY.md) | `LIVE` | Responsible disclosure policy — tells security researchers how to report vulnerabilities privately and sets response time expectations; keeps security reports off public GitHub issues | Email contact, 48h acknowledgement / 14-day critical resolution SLA, supported versions (latest main only), in-scope assets (backend API, auth, schema, governance, credentials), out-of-scope (Render, Supabase, third-party providers) |
-| [DOC_CATALOGUE.md](DOC_CATALOGUE.md) | `LIVE` | Master index of all 90 documents — first place to look before searching the repo; keeps the document set navigable as the project grows | Two sections (ops docs, repo/code docs) covering 89 .md + 1 .yaml; each entry has file link, status, purpose, and description; purpose audit progress tracked in header and in scripts/catalogue-audit.json |
+| [DOC_CATALOGUE.md](DOC_CATALOGUE.md) | `LIVE` | Master index of all 92 documents — first place to look before searching the repo; keeps the document set navigable as the project grows | Two sections (ops docs, repo/code docs) covering 91 .md + 1 .yaml; each entry has file link, status, purpose, and description; purpose audit progress tracked in header and in scripts/catalogue-audit.json |
 
 ---
 

@@ -2,7 +2,7 @@
   "meta": {
     "created": "2026-05-23",
     "process": "scripts/CATALOGUE_AUDIT_PROCESS.md",
-    "total": 90,
+    "total": 92,
     "batch_size": 10,
     "batches_total": 10,
     "batches_done": 10,
@@ -818,6 +818,24 @@
       "done": true,
       "purpose": "Durable evidence log proving every DOC_CATALOGUE Purpose statement was verified by reading the source file in full before verdict was recorded — survives session boundaries; the audit authority for the 88-entry verification",
       "description": "Verification log — batches 1–9 (entries 1–88); each row records file path, line count read, and VERIFIED/CORRECTED verdict; summary table 88/88 VERIFIED, 0 corrected, 0 pending; completed 2026-05-25"
+    },
+    {
+      "id": 91,
+      "path": "ops/DOC_NORMALISATION_PLAN.md",
+      "status": "LIVE",
+      "batch": 11,
+      "done": false,
+      "purpose": "",
+      "description": ""
+    },
+    {
+      "id": 92,
+      "path": "ops/DOC_NORMALISATION_LOG.md",
+      "status": "LOG",
+      "batch": 11,
+      "done": false,
+      "purpose": "",
+      "description": ""
     }
   ]
 }

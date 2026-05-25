@@ -1731,6 +1731,155 @@ Both are shared infrastructure used across the codebase with no documented inter
 
 ---
 
+## Tier 4 — Doc Normalisation
+
+Documentation engineering pass across all 90 docs in DOC_CATALOGUE. Non-destructive throughout — max negative action is archiving. Each item corresponds to one phase in `ops/DOC_NORMALISATION_PLAN.md`. Session resumption is tracked in `ops/DOC_NORMALISATION_LOG.md`.
+
+**Constraint:** Never destructive. Max negative action = archive. No deletions.
+
+---
+
+### T4-01 — Phase 1: Cross-Reference Integrity
+
+**Dimension:** Documentation · Developer Experience
+**Scope:** All 90 docs
+**Effort:** S–M · **Risk:** low
+
+Scan every internal link across all 90 docs. Verify each target path exists on disk. Fix broken references caused by the 2026-05-21 ops/ restructure, deleted `ui/`, `docs/product/`, and `docs/backend/analysis/` directories.
+
+**See:** `ops/DOC_NORMALISATION_PLAN.md § Phase 1`
+**Log:** `ops/DOC_NORMALISATION_LOG.md § Phase 1`
+
+**Status:** `open`
+
+---
+
+### T4-02 — Phase 2: Status Flag Audit
+
+**Dimension:** Documentation
+**Scope:** All 90 docs (focus: 42 LIVE)
+**Effort:** M · **Risk:** low
+
+Verify every LIVE / ARCHIVE / DECISION / LOG flag in DOC_CATALOGUE still reflects reality. Reclassify any LIVE doc that has been superseded. Add closure notes to DECISION docs where the decision has changed.
+
+**See:** `ops/DOC_NORMALISATION_PLAN.md § Phase 2`
+**Log:** `ops/DOC_NORMALISATION_LOG.md § Phase 2`
+
+**Status:** `open`
+
+---
+
+### T4-03 — Phase 3: Stale Content Audit (LIVE docs)
+
+**Dimension:** Documentation
+**Scope:** 42 LIVE docs
+**Effort:** L · **Risk:** medium
+
+Read all 42 LIVE docs in full. Check every factual claim (module counts, route counts, file paths, status assertions, dates, API shapes) against current repo state. Correct all stale claims in-place.
+
+**See:** `ops/DOC_NORMALISATION_PLAN.md § Phase 3`
+**Log:** `ops/DOC_NORMALISATION_LOG.md § Phase 3`
+
+**Status:** `open`
+
+---
+
+### T4-04 — Phase 4: Overlap, Redundancy & Duplication Scan
+
+**Dimension:** Documentation · Developer Experience
+**Scope:** All 90 docs across 10 topic clusters
+**Effort:** L · **Risk:** low
+
+Group all docs into topic clusters. Read across each cluster to find exact duplication, substantial overlap, and undeclared supersession. Add scope notices to overlapping docs; archive any doc confirmed fully redundant.
+
+**See:** `ops/DOC_NORMALISATION_PLAN.md § Phase 4`
+**Log:** `ops/DOC_NORMALISATION_LOG.md § Phase 4`
+
+**Status:** `open`
+
+---
+
+### T4-05 — Phase 5: Completeness & Missing Content
+
+**Dimension:** Documentation
+**Scope:** All 90 docs
+**Effort:** M · **Risk:** low
+
+Scan all docs for TODOs, stubs, broken "see X" pointers, and coverage gaps. Write missing content where needed. Add explicit out-of-scope markers where content lives elsewhere.
+
+**See:** `ops/DOC_NORMALISATION_PLAN.md § Phase 5`
+**Log:** `ops/DOC_NORMALISATION_LOG.md § Phase 5`
+
+**Status:** `open`
+
+---
+
+### T4-06 — Phase 6: Structural Normalisation
+
+**Dimension:** Documentation · Developer Experience
+**Scope:** All 90 docs
+**Effort:** M · **Risk:** low
+
+Define a consistent section skeleton per doc type (reference spec, ADR, gap register, runbook, log, implementation report, planning doc). Add missing structural sections to every doc that lacks them.
+
+**See:** `ops/DOC_NORMALISATION_PLAN.md § Phase 6`
+**Log:** `ops/DOC_NORMALISATION_LOG.md § Phase 6`
+
+**Status:** `open`
+
+---
+
+### T4-07 — Phase 7: Naming, Folder Structure & Tree Reorganisation
+
+**Dimension:** Documentation · Developer Experience
+**Scope:** All 90 docs + DOC_CATALOGUE + catalogue-audit.json + all cross-references
+**Effort:** XL · **Risk:** medium
+
+Migrate all non-GitHub-special docs from `SCREAMING_SNAKE_CASE.md` to `kebab-case.md`. Move `ops/` under `docs/ops/`. Move audit .md files from `scripts/` to `docs/audit/`. Rename `docs/frontend/phases/` to `docs/frontend/deliverables/`. Execute all changes via `git mv` in one atomic commit to preserve history.
+
+**See:** `ops/DOC_NORMALISATION_PLAN.md § Phase 7`
+**Log:** `ops/DOC_NORMALISATION_LOG.md § Phase 7`
+
+**Status:** `open`
+
+---
+
+### T4-08 — Phase 1 Re-run: Final Cross-Reference Verification
+
+**Dimension:** Documentation
+**Scope:** All docs (post Phase 7)
+**Effort:** S · **Risk:** low
+
+Re-run the Phase 1 cross-reference scan after all Phase 7 renames and moves are committed. Must return zero broken links before normalisation is declared complete.
+
+**See:** `ops/DOC_NORMALISATION_PLAN.md § Phase 1 Re-run`
+**Log:** `ops/DOC_NORMALISATION_LOG.md § Phase 1 Re-run`
+
+**Status:** `open`
+
+---
+
+### Tier 4 summary
+
+| ID | Item | Tier | Status | Effort |
+|---|---|---|---|---|
+| T4-01 | Phase 1 — Cross-reference integrity | 4 | `open` | S–M |
+| T4-02 | Phase 2 — Status flag audit | 4 | `open` | M |
+| T4-03 | Phase 3 — Stale content audit (LIVE docs) | 4 | `open` | L |
+| T4-04 | Phase 4 — Overlap, redundancy & duplication scan | 4 | `open` | L |
+| T4-05 | Phase 5 — Completeness & missing content | 4 | `open` | M |
+| T4-06 | Phase 6 — Structural normalisation | 4 | `open` | M |
+| T4-07 | Phase 7 — Naming, folder structure & tree reorganisation | 4 | `open` | XL |
+| T4-08 | Phase 1 re-run — Final cross-reference verification | 4 | `open` | S |
+
+**Total T4: 8 items — 0 resolved · 0 owner-pending · 8 open**
+
+---
+
+**Grand total: 85 items** — 18 × T1 (all resolved) · 26 × T2 · 33 × T3 · 8 × T4
+
+---
+
 ## Projected score after each tier
 
 | After | Code | Arch | API | Docs | DX | QC | Security | Data | DevOps | Scale | Overall |
@@ -1739,6 +1888,7 @@ Both are shared infrastructure used across the codebase with no documented inter
 | Tier 1 done | 91 | 83 | 88 | 93 | 80 | 78 | 95 | 83 | 80 | 63 | **85** |
 | Tier 2 done | 94 | 91 | 96 | 99 | 87 | 94 | 95 | 91 | 90 | 73 | **92** |
 | Tier 3 done | 99 | 99 | 99 | 99 | 99 | 99 | 99 | 99 | 99 | 97 | **98** |
+| Tier 4 done | 99 | 99 | 99 | 100 | 100 | 99 | 99 | 99 | 99 | 97 | **98** |
 
 **On the 98 vs 100 ceiling:** The final ~2 points require actions that are external to code:
 a formal penetration test (converts "we believe it is secure" to "it has been externally verified"),
