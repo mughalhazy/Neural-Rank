@@ -8,7 +8,7 @@
 - backend modules: 18 total — 17 default-active, 1 opt-in (`local_seo`)
 - backend QC: Phase 1 `10/10` · Phase 2 `60/60 PASS` · tests `30/30` · coverage 85%
 - backend freeze status: Phase 1 (8 modules) FROZEN — Phase 2 (10 modules) DEPLOYED
-- doc health status: CLEAN — ops/ restructure complete 2026-05-21 · 89 docs · DOC_CATALOGUE purpose verification complete 2026-05-23 (60/60 entries, 0 corrections)
+- doc health status: CLEAN — ops/ restructure complete 2026-05-21 · 89 docs · DOC_CATALOGUE purpose verification complete 2026-05-25 (88/88 entries, 0 corrections)
 - workspace structure: restructured 2026-05-18 (4 folder renames) + 2026-05-21 (ops/ folder, docs/product/ + docs/backend/analysis/ removed)
 - REBUILD_PLAN: T1 complete (18/18) · T2 complete (23/26, 3 owner-pending) · T3 in progress (25/33 resolved, 8 owner-pending, 0 open)
 
