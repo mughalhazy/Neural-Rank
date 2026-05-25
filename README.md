@@ -28,17 +28,18 @@ Neural Rank/
 │   └── frontend/
 │       ├── reference/    Live design system rules (UI baseline, content system, design language)
 │       ├── planning/     Active planning docs (master plan, screen archetypes, capability maps)
-│       ├── phases/       Completed phase deliverables PHASE_01–PHASE_13 (historical)
+│       ├── deliverables/ Completed phase deliverables phase-01–phase-13 (historical)
 │       ├── archive/      Superseded frontend docs
-│       └── logs/         Frontend protocol docs (IMAGE_PROTOCOL.md)
-├── ops/                  Ops docs — gap registers, build specs, runbooks, logs, market research
-│   ├── REBUILD_PLAN.md           Enterprise gap register — 77 items across Tier 1/2/3
-│   ├── PRODUCTION_READINESS_GAPS.md  Live P0/P1/P2 gap register
-│   ├── PRODUCT_SEO_OS_BUILD_PLAN.md  Authoritative full-product build plan
-│   ├── RUNBOOK.md                Operational runbook — 7 scenarios
-│   ├── SLO.md                    Service Level Objectives
-│   ├── PROGRESS.md               Session milestone log and resume anchors
-│   └── CHANGELOG.md              All notable changes — keepachangelog.com format
+│       └── logs/         Frontend protocol docs (image-protocol.md)
+│   ├── ops/              Ops docs — gap registers, build specs, runbooks, logs, market research
+│   │   ├── rebuild-plan.md           Enterprise gap register — 77 items across Tier 1/2/3
+│   │   ├── production-readiness-gaps.md  Live P0/P1/P2 gap register
+│   │   ├── product-seo-os-build-plan.md  Authoritative full-product build plan
+│   │   ├── runbook.md                Operational runbook — 7 scenarios
+│   │   ├── slo.md                    Service Level Objectives
+│   │   ├── progress.md               Session milestone log and resume anchors
+│   │   └── changelog.md              All notable changes — keepachangelog.com format
+│   └── audit/            Audit support — normalisation plan, log, catalogue process docs
 ├── scripts/              CI and build scripts (check-syntax, check-secrets, check-migrations, scaffold-module)
 ├── supabase/             Database migrations (12 applied)
 ├── ui/                   Flutter UI prototype (design archetype layer — pending consolidation into app/)
@@ -151,7 +152,7 @@ Supabase free tier does not include PITR. Manual export procedure:
 npm run db:dump   # runs: supabase db dump --project-ref bvujfwwwwzlpsxbshxyn -f backup_$(date +%Y%m%d).sql
 ```
 
-Store backup files outside the repo. See `ops/RUNBOOK.md` for the full restore procedure. Supabase Pro ($25/month) enables daily automated PITR.
+Store backup files outside the repo. See `docs/ops/runbook.md` for the full restore procedure. Supabase Pro ($25/month) enables daily automated PITR.
 
 ---
 
@@ -159,18 +160,18 @@ Store backup files outside the repo. See `ops/RUNBOOK.md` for the full restore p
 
 | Doc | Purpose |
 |---|---|
-| `docs/backend/reference/BACKEND_MASTER_SPEC.md` | Full backend specification |
-| `docs/backend/reference/BACKEND_MODULE_BOUNDARIES.md` | Per-module boundaries (all 18) |
-| `docs/backend/reference/BACKEND_DOMAIN_BOUNDARIES.md` | All 18 modules mapped to 8 bounded contexts |
-| `docs/backend/reference/BACKEND_API_HARDENING_ENDPOINT_AUDIT_REPORT.md` | API route audit |
-| `ops/SLO.md` | Service Level Objectives — availability, latency, error rate |
-| `ops/RUNBOOK.md` | Operational runbook — 7 scenarios |
-| `docs/backend/implementation/BACKEND_QC_PHASE2.md` | Phase 2 QC — 10 expansion modules |
-| `ops/SEO_OS_BACKEND_GAP_FILL_REPORT.md` | Production readiness gaps |
-| `ops/PRODUCT_SEO_OS_BUILD_PLAN.md` | Full expansion build plan (authoritative) |
-| `ops/PRODUCTION_READINESS_GAPS.md` | Live gap register — P0/P1/P2 backlog with fix instructions |
+| `docs/backend/reference/backend-master-spec.md` | Full backend specification |
+| `docs/backend/reference/backend-module-boundaries.md` | Per-module boundaries (all 18) |
+| `docs/backend/reference/backend-domain-boundaries.md` | All 18 modules mapped to 8 bounded contexts |
+| `docs/backend/reference/backend-api-hardening-endpoint-audit-report.md` | API route audit |
+| `docs/ops/slo.md` | Service Level Objectives — availability, latency, error rate |
+| `docs/ops/runbook.md` | Operational runbook — 7 scenarios |
+| `docs/backend/implementation/backend-qc-phase2.md` | Phase 2 QC — 10 expansion modules |
+| `docs/ops/seo-os-backend-gap-fill-report.md` | Production readiness gaps |
+| `docs/ops/product-seo-os-build-plan.md` | Full expansion build plan (authoritative) |
+| `docs/ops/production-readiness-gaps.md` | Live gap register — P0/P1/P2 backlog with fix instructions |
 | `CONTRIBUTING.md` | Branch naming, commit style, doc update rules |
-| `ops/PROGRESS.md` | Session milestone log and resume anchors |
+| `docs/ops/progress.md` | Session milestone log and resume anchors |
 
 ---
 

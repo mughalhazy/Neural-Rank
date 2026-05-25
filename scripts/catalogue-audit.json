@@ -1,7 +1,9 @@
 {
   "meta": {
     "created": "2026-05-23",
-    "process": "scripts/CATALOGUE_AUDIT_PROCESS.md",
+    "updated": "2026-05-25",
+    "note": "Phase 7 paths updated 2026-05-25 — all ops/ → docs/ops/, scripts/*.md → docs/audit/, decisions renamed to adr-NNN pattern, all others lowercased kebab-case",
+    "process": "docs/audit/catalogue-audit-process.md",
     "total": 92,
     "batch_size": 10,
     "batches_total": 10,
@@ -11,7 +13,7 @@
   "entries": [
     {
       "id": 1,
-      "path": "ops/REBUILD_PLAN.md",
+      "path": "docs/ops/rebuild-plan.md",
       "status": "LIVE",
       "batch": 1,
       "done": true,
@@ -20,7 +22,7 @@
     },
     {
       "id": 2,
-      "path": "ops/PRODUCTION_READINESS_GAPS.md",
+      "path": "docs/ops/production-readiness-gaps.md",
       "status": "LIVE",
       "batch": 1,
       "done": true,
@@ -29,8 +31,8 @@
     },
     {
       "id": 3,
-      "path": "ops/GAP_REGISTER.md",
-      "status": "LIVE",
+      "path": "docs/ops/gap-register.md",
+      "status": "ARCHIVE",
       "batch": 1,
       "done": true,
       "purpose": "Frontend-specific gap register gating pre-polish remediation — records implementation gaps found by overlaying architecture docs against frontend code",
@@ -38,7 +40,7 @@
     },
     {
       "id": 4,
-      "path": "ops/BACKEND_GAP_ANALYSIS_2026_05_16.md",
+      "path": "docs/ops/backend-gap-analysis-2026-05-16.md",
       "status": "LIVE",
       "batch": 1,
       "done": true,
@@ -47,8 +49,8 @@
     },
     {
       "id": 5,
-      "path": "ops/SEO_OS_BACKEND_GAP_FILL_REPORT.md",
-      "status": "LIVE",
+      "path": "docs/ops/seo-os-backend-gap-fill-report.md",
+      "status": "ARCHIVE",
       "batch": 1,
       "done": true,
       "purpose": "Gap fill summary establishing what was implemented, partial, and missing in the original 8-module backend — historical baseline reference before Phase 2; carries explicit scope notice",
@@ -56,8 +58,8 @@
     },
     {
       "id": 6,
-      "path": "ops/SEO_OS_DELTA_ANALYSIS_REPORT.md",
-      "status": "LIVE",
+      "path": "docs/ops/seo-os-delta-analysis-report.md",
+      "status": "ARCHIVE",
       "batch": 1,
       "done": true,
       "purpose": "Capability gap analysis comparing the pre-Phase-2 repo state against the full SEO OS target model — historical baseline; all maturity figures must be recalculated for the 18-module state before use in planning",
@@ -65,25 +67,25 @@
     },
     {
       "id": 7,
-      "path": "ops/PRODUCT_SEO_OS_BUILD_PLAN.md",
+      "path": "docs/ops/product-seo-os-build-plan.md",
       "status": "LIVE",
       "batch": 1,
       "done": true,
-      "purpose": "Authoritative full-product expansion build plan for the 18-module target state — planning authority for all new modules and enhancements; supersedes MASTER_BUILD_SPEC for all planning decisions",
+      "purpose": "Authoritative full-product expansion build plan for the 18-module target state — planning authority for all new modules and enhancements; supersedes master-build-spec for all planning decisions",
       "description": "Architecture principles (5-file module contract); 10 new module specs with full analysis.js/insights.js/actions.js logic; 7 existing module enhancements; integration adapter roadmap; schema additions; 6-phase implementation sequence"
     },
     {
       "id": 8,
-      "path": "ops/MASTER_BUILD_SPEC.md",
+      "path": "docs/ops/master-build-spec.md",
       "status": "LIVE",
       "batch": 1,
       "done": true,
-      "purpose": "Original product build specification establishing core product principles, positioning, and behavior contract — core principles and UI system authority remain valid; superseded by PRODUCT_SEO_OS_BUILD_PLAN for active planning",
+      "purpose": "Original product build specification establishing core product principles, positioning, and behavior contract — core principles and UI system authority remain valid; superseded by product-seo-os-build-plan for active planning",
       "description": "Product type (unified SEO + ASO), market gaps addressed, 7+ module definitions with purpose/inputs/outputs/acceptance criteria, behavior contract (action-first, not dashboard-only), tech stack decisions; updated 2026-05-17 noting 18-module state"
     },
     {
       "id": 9,
-      "path": "ops/SYSTEMATIC_UI_ARCHITECTURE.md",
+      "path": "docs/ops/systematic-ui-architecture.md",
       "status": "LIVE",
       "batch": 1,
       "done": true,
@@ -92,16 +94,16 @@
     },
     {
       "id": 10,
-      "path": "ops/MVP_TO_FULL_SUITE_ROLLOUT.md",
+      "path": "docs/ops/mvp-to-full-suite-rollout.md",
       "status": "ARCHIVE",
       "batch": 1,
       "done": true,
-      "purpose": "Historical 7-phase rollout plan establishing the original MVP boundary for the 8-module product — retained as a decision record; superseded by PRODUCT_SEO_OS_BUILD_PLAN Part 7 for all active planning",
-      "description": "MVP defined as Phase 1 (review + content) + Phase 2 (keyword) + Phase 3 (rank tracking); full suite expansion Phases 4–7; scope: web SEO + ASO; superseded by PRODUCT_SEO_OS_BUILD_PLAN which covers all 18 modules"
+      "purpose": "Historical 7-phase rollout plan establishing the original MVP boundary for the 8-module product — retained as a decision record; superseded by product-seo-os-build-plan Part 7 for all active planning",
+      "description": "MVP defined as Phase 1 (review + content) + Phase 2 (keyword) + Phase 3 (rank tracking); full suite expansion Phases 4–7; scope: web SEO + ASO; superseded by product-seo-os-build-plan which covers all 18 modules"
     },
     {
       "id": 11,
-      "path": "ops/RUNBOOK.md",
+      "path": "docs/ops/runbook.md",
       "status": "LIVE",
       "batch": 2,
       "done": true,
@@ -110,7 +112,7 @@
     },
     {
       "id": 12,
-      "path": "ops/SLO.md",
+      "path": "docs/ops/slo.md",
       "status": "LIVE",
       "batch": 2,
       "done": true,
@@ -119,7 +121,7 @@
     },
     {
       "id": 13,
-      "path": "ops/PROGRESS.md",
+      "path": "docs/ops/progress.md",
       "status": "LIVE",
       "batch": 2,
       "done": true,
@@ -128,7 +130,7 @@
     },
     {
       "id": 14,
-      "path": "ops/CHANGELOG.md",
+      "path": "docs/ops/changelog.md",
       "status": "LOG",
       "batch": 2,
       "done": true,
@@ -137,7 +139,7 @@
     },
     {
       "id": 15,
-      "path": "ops/FRONTEND_CONTENT_IMPLEMENTATION_LOG.md",
+      "path": "docs/ops/frontend-content-implementation-log.md",
       "status": "LOG",
       "batch": 2,
       "done": true,
@@ -146,7 +148,7 @@
     },
     {
       "id": 16,
-      "path": "ops/ITERATION_PASS_LOG.md",
+      "path": "docs/ops/iteration-pass-log.md",
       "status": "LOG",
       "batch": 2,
       "done": true,
@@ -155,7 +157,7 @@
     },
     {
       "id": 17,
-      "path": "ops/UI_IMPLEMENTATION_HISTORY.md",
+      "path": "docs/ops/ui-implementation-history.md",
       "status": "LOG",
       "batch": 2,
       "done": true,
@@ -164,7 +166,7 @@
     },
     {
       "id": 18,
-      "path": "ops/MARKET_RESEARCH_PLAYSTORE.md",
+      "path": "docs/ops/market-research-playstore.md",
       "status": "ARCHIVE",
       "batch": 2,
       "done": true,
@@ -187,7 +189,7 @@
       "batch": 2,
       "done": true,
       "purpose": "Contributor rules enforcing code quality and doc hygiene — read before opening a PR; defines the standards all changes must meet",
-      "description": "Branch naming conventions, commit message style, pre-commit/pre-push hook rules, 5-file backend module contract, doc update table (DOC_CATALOGUE, PRODUCTION_READINESS_GAPS, PROGRESS, CHANGELOG, BACKEND_DATA_AND_PERSISTENCE, OPENAPI)"
+      "description": "Branch naming conventions, commit message style, pre-commit/pre-push hook rules, 5-file backend module contract, doc update table (DOC_CATALOGUE, production-readiness-gaps, progress, changelog, backend-data-and-persistence, OPENAPI)"
     },
     {
       "id": 21,
@@ -204,12 +206,12 @@
       "status": "LIVE",
       "batch": 3,
       "done": true,
-      "purpose": "Master index of all 88 documents — first place to look before searching the repo; keeps the document set navigable as the project grows",
-      "description": "Two sections (ops docs, repo/code docs) covering 87 .md + 1 .yaml; each entry has file link, status, purpose, and description; purpose audit progress tracked in header and in scripts/catalogue-audit.json"
+      "purpose": "Master index of all 92 documents — first place to look before searching the repo; keeps the document set navigable as the project grows",
+      "description": "Two sections (ops docs, repo/code docs) covering 91 .md + 1 .yaml; each entry has file link, status, purpose, and description; purpose audit progress tracked in header and in scripts/catalogue-audit.json"
     },
     {
       "id": 23,
-      "path": "docs/backend/reference/BACKEND_MASTER_SPEC.md",
+      "path": "docs/backend/reference/backend-master-spec.md",
       "status": "LIVE",
       "batch": 3,
       "done": true,
@@ -218,7 +220,7 @@
     },
     {
       "id": 24,
-      "path": "docs/backend/reference/BACKEND_MODULE_BOUNDARIES.md",
+      "path": "docs/backend/reference/backend-module-boundaries.md",
       "status": "LIVE",
       "batch": 3,
       "done": true,
@@ -227,7 +229,7 @@
     },
     {
       "id": 25,
-      "path": "docs/backend/reference/BACKEND_ACTIVATION_AND_GATING.md",
+      "path": "docs/backend/reference/backend-activation-and-gating.md",
       "status": "LIVE",
       "batch": 3,
       "done": true,
@@ -236,7 +238,7 @@
     },
     {
       "id": 26,
-      "path": "docs/backend/reference/BACKEND_SERVICES_AND_ORCHESTRATION.md",
+      "path": "docs/backend/reference/backend-services-and-orchestration.md",
       "status": "LIVE",
       "batch": 3,
       "done": true,
@@ -245,7 +247,7 @@
     },
     {
       "id": 27,
-      "path": "docs/backend/reference/BACKEND_DATA_AND_PERSISTENCE.md",
+      "path": "docs/backend/reference/backend-data-and-persistence.md",
       "status": "LIVE",
       "batch": 3,
       "done": true,
@@ -254,16 +256,16 @@
     },
     {
       "id": 28,
-      "path": "docs/backend/reference/BACKEND_CORE_UTILITIES.md",
+      "path": "docs/backend/reference/backend-core-utilities.md",
       "status": "LIVE",
       "batch": 3,
       "done": true,
-      "purpose": "Catalogue of all 14 shared utility modules in backend/src/core/ — prevents duplication by ensuring developers know what shared infrastructure exists before writing new logic",
-      "description": "14 utilities each with file path, purpose, key exports, consuming modules, and design decision: runtimeContext, createProviderAdapter, seoScorer, domainAuthorityScorer, targeting, persistence, recommendationScoring, domainContracts, intentClassifier, moduleInputRequirements, prioritization, rateLimiter, metrics, errorReporter"
+      "purpose": "Catalogue of all 17 shared utility modules in backend/src/core/ — prevents duplication by ensuring developers know what shared infrastructure exists before writing new logic",
+      "description": "17 utilities each with file path, purpose, key exports, consuming modules, and design decision: runtimeContext, createProviderAdapter, seoScorer, domainAuthorityScorer, targeting, persistence, recommendationScoring, domainContracts, intentClassifier, moduleInputRequirements, prioritization, rateLimiter, metrics, moduleCatalog, activation, errorReporter"
     },
     {
       "id": 29,
-      "path": "docs/backend/reference/BACKEND_INTEGRATION_BOUNDARIES.md",
+      "path": "docs/backend/reference/backend-integration-boundaries.md",
       "status": "LIVE",
       "batch": 3,
       "done": true,
@@ -272,7 +274,7 @@
     },
     {
       "id": 30,
-      "path": "docs/backend/reference/BACKEND_API_HARDENING_ENDPOINT_AUDIT_REPORT.md",
+      "path": "docs/backend/reference/backend-api-hardening-endpoint-audit-report.md",
       "status": "LIVE",
       "batch": 3,
       "done": true,
@@ -281,7 +283,7 @@
     },
     {
       "id": 31,
-      "path": "docs/backend/reference/BACKEND_DOMAIN_BOUNDARIES.md",
+      "path": "docs/backend/reference/backend-domain-boundaries.md",
       "status": "LIVE",
       "batch": 4,
       "done": true,
@@ -299,7 +301,7 @@
     },
     {
       "id": 33,
-      "path": "docs/backend/decisions/ADR_001_ZERO_RUNTIME_DEPENDENCIES.md",
+      "path": "docs/backend/decisions/adr-001-zero-runtime-dependencies.md",
       "status": "DECISION",
       "batch": 4,
       "done": true,
@@ -308,7 +310,7 @@
     },
     {
       "id": 34,
-      "path": "docs/backend/decisions/ADR_002_PURE_NODE_HTTP.md",
+      "path": "docs/backend/decisions/adr-002-pure-node-http.md",
       "status": "DECISION",
       "batch": 4,
       "done": true,
@@ -317,7 +319,7 @@
     },
     {
       "id": 35,
-      "path": "docs/backend/decisions/ADR_003_IN_MEMORY_DEFAULT_REPOSITORY.md",
+      "path": "docs/backend/decisions/adr-003-in-memory-default-repository.md",
       "status": "DECISION",
       "batch": 4,
       "done": true,
@@ -326,7 +328,7 @@
     },
     {
       "id": 36,
-      "path": "docs/backend/decisions/BACKEND_DOMAIN_SERVICE_ROUTES.md",
+      "path": "docs/backend/decisions/adr-004-domain-service-routes.md",
       "status": "DECISION",
       "batch": 4,
       "done": true,
@@ -335,7 +337,7 @@
     },
     {
       "id": 37,
-      "path": "docs/backend/decisions/BACKEND_DUAL_CLASSIFIER_DECISION.md",
+      "path": "docs/backend/decisions/adr-005-dual-classifier.md",
       "status": "DECISION",
       "batch": 4,
       "done": true,
@@ -344,7 +346,7 @@
     },
     {
       "id": 38,
-      "path": "docs/backend/implementation/BACKEND_QC_PHASE2.md",
+      "path": "docs/backend/implementation/backend-qc-phase2.md",
       "status": "LIVE",
       "batch": 4,
       "done": true,
@@ -353,7 +355,7 @@
     },
     {
       "id": 39,
-      "path": "docs/backend/implementation/BACKEND_TEST_HARNESS_REPORT.md",
+      "path": "docs/backend/implementation/backend-test-harness-report.md",
       "status": "LIVE",
       "batch": 4,
       "done": true,
@@ -362,7 +364,7 @@
     },
     {
       "id": 40,
-      "path": "docs/backend/implementation/BACKEND_SCHEMA_REPOSITORY_ALIGNMENT.md",
+      "path": "docs/backend/implementation/backend-schema-repository-alignment.md",
       "status": "LIVE",
       "batch": 4,
       "done": true,
@@ -371,7 +373,7 @@
     },
     {
       "id": 41,
-      "path": "docs/backend/implementation/BACKEND_EXECUTION_LIFECYCLE_IMPLEMENTATION_REPORT.md",
+      "path": "docs/backend/implementation/backend-execution-lifecycle-implementation-report.md",
       "status": "ARCHIVE",
       "batch": 5,
       "done": true,
@@ -380,7 +382,7 @@
     },
     {
       "id": 42,
-      "path": "docs/backend/implementation/BACKEND_GOVERNANCE_ENGINE_IMPLEMENTATION_REPORT.md",
+      "path": "docs/backend/implementation/backend-governance-engine-implementation-report.md",
       "status": "ARCHIVE",
       "batch": 5,
       "done": true,
@@ -389,7 +391,7 @@
     },
     {
       "id": 43,
-      "path": "docs/backend/implementation/BACKEND_MEASUREMENT_ATTRIBUTION_IMPLEMENTATION_REPORT.md",
+      "path": "docs/backend/implementation/backend-measurement-attribution-implementation-report.md",
       "status": "ARCHIVE",
       "batch": 5,
       "done": true,
@@ -398,7 +400,7 @@
     },
     {
       "id": 44,
-      "path": "docs/backend/implementation/BACKEND_TECHNICAL_OPERATIONS_IMPLEMENTATION_REPORT.md",
+      "path": "docs/backend/implementation/backend-technical-operations-implementation-report.md",
       "status": "ARCHIVE",
       "batch": 5,
       "done": true,
@@ -407,7 +409,7 @@
     },
     {
       "id": 45,
-      "path": "docs/backend/implementation/BACKEND_SEARCH_INTELLIGENCE_IMPLEMENTATION_REPORT.md",
+      "path": "docs/backend/implementation/backend-search-intelligence-implementation-report.md",
       "status": "ARCHIVE",
       "batch": 5,
       "done": true,
@@ -416,7 +418,7 @@
     },
     {
       "id": 46,
-      "path": "docs/backend/implementation/BACKEND_BUSINESS_INTELLIGENCE_IMPLEMENTATION_REPORT.md",
+      "path": "docs/backend/implementation/backend-business-intelligence-implementation-report.md",
       "status": "ARCHIVE",
       "batch": 5,
       "done": true,
@@ -425,7 +427,7 @@
     },
     {
       "id": 47,
-      "path": "docs/backend/implementation/BACKEND_RECOMMENDATION_SCORING_IMPLEMENTATION_REPORT.md",
+      "path": "docs/backend/implementation/backend-recommendation-scoring-implementation-report.md",
       "status": "ARCHIVE",
       "batch": 5,
       "done": true,
@@ -434,7 +436,7 @@
     },
     {
       "id": 48,
-      "path": "docs/backend/archive/BACKEND_QC_FINAL.md",
+      "path": "docs/backend/archive/backend-qc-final.md",
       "status": "ARCHIVE",
       "batch": 5,
       "done": true,
@@ -443,25 +445,25 @@
     },
     {
       "id": 49,
-      "path": "docs/backend/archive/BACKEND_QC_REPORT.md",
+      "path": "docs/backend/archive/backend-qc-report.md",
       "status": "ARCHIVE",
       "batch": 5,
       "done": true,
-      "purpose": "Detailed QC evidence report for the original 8-module backend (rerun 2026-04-22) — the per-module evidence log backing the BACKEND_QC_FINAL FREEZE verdict; read when auditing which tests and runtime checks validated each V1 module",
+      "purpose": "Detailed QC evidence report for the original 8-module backend (rerun 2026-04-22) — the per-module evidence log backing the backend-qc-final FREEZE verdict; read when auditing which tests and runtime checks validated each V1 module",
       "description": "10/10 overall score, PASS verdict; executive findings (all 8 modules active and flow-complete); evidence summary (runtime checks run); per-module pass/fail with reasons and file references for all 8 modules; architecture/data/orchestration/integration findings; no residual remediation items"
     },
     {
       "id": 50,
-      "path": "docs/backend/archive/BACKEND_V1_FROZEN.md",
+      "path": "docs/backend/archive/backend-v1-frozen.md",
       "status": "ARCHIVE",
       "batch": 5,
       "done": true,
-      "purpose": "Formal V1 freeze certificate for the original 8-module backend — the freeze declaration anchoring QC_FINAL and QC_REPORT; read when verifying that V1 was formally frozen before Phase 2 expansion",
+      "purpose": "Formal V1 freeze certificate for the original 8-module backend — the freeze declaration anchoring backend-qc-final and backend-qc-report; read when verifying that V1 was formally frozen before Phase 2 expansion",
       "description": "FROZEN status declaration; backend activation confirmation (all 8 modules active, none inactive); QC confirmation (10/10, no gaps); deployment readiness (DEPLOYMENT_READY, Render health URL live); scope notice that Phase 2 modules are not covered"
     },
     {
       "id": 51,
-      "path": "docs/backend/archive/BACKEND_V1_HARDENED.md",
+      "path": "docs/backend/archive/backend-v1-hardened.md",
       "status": "ARCHIVE",
       "batch": 6,
       "done": true,
@@ -470,7 +472,7 @@
     },
     {
       "id": 52,
-      "path": "docs/backend/archive/BACKEND_BUILD_SEQUENCE.md",
+      "path": "docs/backend/archive/backend-build-sequence.md",
       "status": "ARCHIVE",
       "batch": 6,
       "done": true,
@@ -479,7 +481,7 @@
     },
     {
       "id": 53,
-      "path": "docs/backend/archive/BACKEND_IMPLEMENTATION_GAP_SCAN.md",
+      "path": "docs/backend/archive/backend-implementation-gap-scan.md",
       "status": "ARCHIVE",
       "batch": 6,
       "done": true,
@@ -488,7 +490,7 @@
     },
     {
       "id": 54,
-      "path": "docs/backend/archive/BACKEND_SCHEMA_REPOSITORY_ALIGNMENT_REPORT.md",
+      "path": "docs/backend/archive/backend-schema-repository-alignment-report.md",
       "status": "ARCHIVE",
       "batch": 6,
       "done": true,
@@ -497,16 +499,16 @@
     },
     {
       "id": 55,
-      "path": "docs/backend/archive/BACKEND_DOMAIN_BOUNDARY_MAP.md",
+      "path": "docs/backend/archive/backend-domain-boundary-map.md",
       "status": "ARCHIVE",
       "batch": 6,
       "done": true,
-      "purpose": "Compact domain boundary map created when the domain folder structure was introduced (2026-05-06) — the quick-reference compatibility mapping of all 8 legacy modules to 8 bounded contexts; superseded by BACKEND_DOMAIN_BOUNDARIES.md",
+      "purpose": "Compact domain boundary map created when the domain folder structure was introduced (2026-05-06) — the quick-reference compatibility mapping of all 8 legacy modules to 8 bounded contexts; superseded by backend-domain-boundaries.md",
       "description": "8 bounded contexts listed; 8-module-to-domain compatibility mapping table; boundary folder file paths; shared core additions (targeting.js, domainContracts.js); compatibility rule (existing module services remain runtime source of truth)"
     },
     {
       "id": 56,
-      "path": "docs/backend/archive/BACKEND_DOMAIN_BOUNDARIES_IMPLEMENTATION_REPORT.md",
+      "path": "docs/backend/archive/backend-domain-boundaries-implementation-report.md",
       "status": "ARCHIVE",
       "batch": 6,
       "done": true,
@@ -515,7 +517,7 @@
     },
     {
       "id": 57,
-      "path": "docs/backend/archive/BACKEND_SCHEMA_REPOSITORY_ALIGNMENT_PHASE2.md",
+      "path": "docs/backend/archive/backend-schema-repository-alignment-phase2.md",
       "status": "ARCHIVE",
       "batch": 6,
       "done": true,
@@ -524,7 +526,7 @@
     },
     {
       "id": 58,
-      "path": "docs/frontend/reference/FRONTEND_DESIGN_LANGUAGE.md",
+      "path": "docs/frontend/reference/frontend-design-language.md",
       "status": "LIVE",
       "batch": 6,
       "done": true,
@@ -533,7 +535,7 @@
     },
     {
       "id": 59,
-      "path": "docs/frontend/reference/FRONTEND_DESIGN_SYSTEM.md",
+      "path": "docs/frontend/reference/frontend-design-system.md",
       "status": "LIVE",
       "batch": 6,
       "done": true,
@@ -542,7 +544,7 @@
     },
     {
       "id": 60,
-      "path": "docs/frontend/reference/CURRENT_UI_BASELINE.md",
+      "path": "docs/frontend/reference/current-ui-baseline.md",
       "status": "LIVE",
       "batch": 6,
       "done": true,
@@ -551,7 +553,7 @@
     },
     {
       "id": 61,
-      "path": "docs/frontend/reference/FRONTEND_MICROCOPY_RULES.md",
+      "path": "docs/frontend/reference/frontend-microcopy-rules.md",
       "status": "LIVE",
       "batch": 7,
       "done": true,
@@ -560,7 +562,7 @@
     },
     {
       "id": 62,
-      "path": "docs/frontend/reference/FRONTEND_BACKEND_CONTENT_MAPPING.md",
+      "path": "docs/frontend/reference/frontend-backend-content-mapping.md",
       "status": "LIVE",
       "batch": 7,
       "done": true,
@@ -569,7 +571,7 @@
     },
     {
       "id": 63,
-      "path": "docs/frontend/reference/FRONTEND_MODULE_FEATURE_MAPPING.md",
+      "path": "docs/frontend/reference/frontend-module-feature-mapping.md",
       "status": "LIVE",
       "batch": 7,
       "done": true,
@@ -578,7 +580,7 @@
     },
     {
       "id": 64,
-      "path": "docs/frontend/planning/FRONTEND_MASTER_PLAN.md",
+      "path": "docs/frontend/planning/frontend-master-plan.md",
       "status": "LIVE",
       "batch": 7,
       "done": true,
@@ -587,7 +589,7 @@
     },
     {
       "id": 65,
-      "path": "docs/frontend/planning/FRONTEND_SCREEN_ARCHETYPES.md",
+      "path": "docs/frontend/planning/frontend-screen-archetypes.md",
       "status": "LIVE",
       "batch": 7,
       "done": true,
@@ -596,7 +598,7 @@
     },
     {
       "id": 66,
-      "path": "docs/frontend/planning/FRONTEND_BACKEND_CAPABILITY_AUDIT.md",
+      "path": "docs/frontend/planning/frontend-backend-capability-audit.md",
       "status": "LIVE",
       "batch": 7,
       "done": true,
@@ -605,7 +607,7 @@
     },
     {
       "id": 67,
-      "path": "docs/frontend/planning/FRONTEND_CAPABILITY_TO_FEATURE_WORKFLOW_MAP.md",
+      "path": "docs/frontend/planning/frontend-capability-to-feature-workflow-map.md",
       "status": "LIVE",
       "batch": 7,
       "done": true,
@@ -614,7 +616,7 @@
     },
     {
       "id": 68,
-      "path": "docs/frontend/planning/FRONTEND_CONTENT_FULL_SYSTEM.md",
+      "path": "docs/frontend/planning/frontend-content-full-system.md",
       "status": "LIVE",
       "batch": 7,
       "done": true,
@@ -623,7 +625,7 @@
     },
     {
       "id": 69,
-      "path": "docs/frontend/planning/FRONTEND_PHASE_INDEX.md",
+      "path": "docs/frontend/planning/frontend-phase-index.md",
       "status": "LIVE",
       "batch": 7,
       "done": true,
@@ -632,7 +634,7 @@
     },
     {
       "id": 70,
-      "path": "docs/frontend/phases/PHASE_01_ARCHETYPES_AND_MAPPING.md",
+      "path": "docs/frontend/deliverables/phase-01-archetypes-and-mapping.md",
       "status": "ARCHIVE",
       "batch": 7,
       "done": true,
@@ -641,7 +643,7 @@
     },
     {
       "id": 71,
-      "path": "docs/frontend/phases/PHASE_02_BEHAVIOUR_AND_MARKET_OVERLAY.md",
+      "path": "docs/frontend/deliverables/phase-02-behaviour-and-market-overlay.md",
       "status": "ARCHIVE",
       "batch": 8,
       "done": true,
@@ -650,7 +652,7 @@
     },
     {
       "id": 72,
-      "path": "docs/frontend/phases/PHASE_03_MARKET_OVERLAY.md",
+      "path": "docs/frontend/deliverables/phase-03-market-overlay.md",
       "status": "ARCHIVE",
       "batch": 8,
       "done": true,
@@ -659,7 +661,7 @@
     },
     {
       "id": 73,
-      "path": "docs/frontend/phases/PHASE_03_PATTERNS_LANGUAGE_AND_SYSTEM.md",
+      "path": "docs/frontend/deliverables/phase-03-patterns-language-and-system.md",
       "status": "ARCHIVE",
       "batch": 8,
       "done": true,
@@ -668,7 +670,7 @@
     },
     {
       "id": 74,
-      "path": "docs/frontend/phases/PHASE_04_IMPLEMENTATION_BLUEPRINT.md",
+      "path": "docs/frontend/deliverables/phase-04-implementation-blueprint.md",
       "status": "ARCHIVE",
       "batch": 8,
       "done": true,
@@ -677,7 +679,7 @@
     },
     {
       "id": 75,
-      "path": "docs/frontend/phases/PHASE_04_INSPIRATION_PATTERN_EXTRACTION.md",
+      "path": "docs/frontend/deliverables/phase-04-inspiration-pattern-extraction.md",
       "status": "ARCHIVE",
       "batch": 8,
       "done": true,
@@ -686,7 +688,7 @@
     },
     {
       "id": 76,
-      "path": "docs/frontend/phases/PHASE_04_INSPIRATION_VISUAL_AUDIT.md",
+      "path": "docs/frontend/deliverables/phase-04-inspiration-visual-audit.md",
       "status": "ARCHIVE",
       "batch": 8,
       "done": true,
@@ -695,7 +697,7 @@
     },
     {
       "id": 77,
-      "path": "docs/frontend/phases/PHASE_05_PATTERN_EXTRACTION_CHECKLIST.md",
+      "path": "docs/frontend/deliverables/phase-05-pattern-extraction-checklist.md",
       "status": "ARCHIVE",
       "batch": 8,
       "done": true,
@@ -704,7 +706,7 @@
     },
     {
       "id": 78,
-      "path": "docs/frontend/phases/PHASE_12_ITERATION_PASSES.md",
+      "path": "docs/frontend/deliverables/phase-12-iteration-passes.md",
       "status": "ARCHIVE",
       "batch": 8,
       "done": true,
@@ -713,7 +715,7 @@
     },
     {
       "id": 79,
-      "path": "docs/frontend/phases/PHASE_13_IMPLEMENTATION_SEQUENCE.md",
+      "path": "docs/frontend/deliverables/phase-13-implementation-sequence.md",
       "status": "ARCHIVE",
       "batch": 8,
       "done": true,
@@ -722,34 +724,34 @@
     },
     {
       "id": 80,
-      "path": "docs/frontend/archive/FRONTEND_CONTENT_SYSTEM.md",
+      "path": "docs/frontend/archive/frontend-content-system.md",
       "status": "ARCHIVE",
       "batch": 8,
       "done": true,
-      "purpose": "Original content system defining the signal→insight→priority→action flow, per-archetype content contracts, and pattern-level content rules; superseded by FRONTEND_CONTENT_FULL_SYSTEM.md but retained as the conceptual foundation record",
+      "purpose": "Original content system defining the signal→insight→priority→action flow, per-archetype content contracts, and pattern-level content rules; superseded by frontend-content-full-system.md but retained as the conceptual foundation record",
       "description": "Base content system spec — 4 content layers (Signal/Insight/Priority/Action); 5 system rules; per-archetype content contracts for 6 archetypes; pattern-level contracts; tone rules and anti-patterns"
     },
     {
       "id": 81,
-      "path": "docs/frontend/archive/FRONTEND_CONTENT_PATTERNS_BASE.md",
+      "path": "docs/frontend/archive/frontend-content-patterns-base.md",
       "status": "ARCHIVE",
       "batch": 9,
       "done": true,
-      "purpose": "Defines 4 system-native content patterns (Decision Insight, Reasoned Explanation, Executable Action, Decision Priority) with combination rules; superseded by FRONTEND_CONTENT_FULL_SYSTEM.md but retained as the pattern-level writing rules record",
+      "purpose": "Defines 4 system-native content patterns (Decision Insight, Reasoned Explanation, Executable Action, Decision Priority) with combination rules; superseded by frontend-content-full-system.md but retained as the pattern-level writing rules record",
       "description": "Base pattern rules — 4 patterns each with structure template, required/optional fields, usage rules, and native examples; combination rules for insight blocks, action queue items, alerts, and table rows"
     },
     {
       "id": 82,
-      "path": "docs/frontend/archive/FRONTEND_INSIGHT_STRUCTURE.md",
+      "path": "docs/frontend/archive/frontend-insight-structure.md",
       "status": "ARCHIVE",
       "batch": 9,
       "done": true,
-      "purpose": "Standardizes the 5 required insight fields (title, explanation, evidence, impact, action) with usage rules, 5 insight formats, and module-specific guidance; superseded by FRONTEND_CONTENT_FULL_SYSTEM.md but retained as the insight writing rules record",
+      "purpose": "Standardizes the 5 required insight fields (title, explanation, evidence, impact, action) with usage rules, 5 insight formats, and module-specific guidance; superseded by frontend-content-full-system.md but retained as the insight writing rules record",
       "description": "Insight structure spec — 5 required fields with rules and examples; 5 insight formats (Compact, Full, Row, Alert, Action Insight); module-specific guidance for all 5 active modules; impact expression and action structure rules"
     },
     {
       "id": 83,
-      "path": "docs/frontend/archive/PHASE_06_PATTERN_LIBRARY.md",
+      "path": "docs/frontend/archive/phase-06-pattern-library.md",
       "status": "ARCHIVE",
       "batch": 9,
       "done": true,
@@ -758,7 +760,7 @@
     },
     {
       "id": 84,
-      "path": "docs/frontend/archive/PHASE_09_SVG_ICON_LAYER.md",
+      "path": "docs/frontend/archive/phase-09-svg-icon-layer.md",
       "status": "ARCHIVE",
       "batch": 9,
       "done": true,
@@ -767,7 +769,7 @@
     },
     {
       "id": 85,
-      "path": "docs/frontend/archive/PHASE_10_COMPONENT_SYSTEM.md",
+      "path": "docs/frontend/archive/phase-10-component-system.md",
       "status": "ARCHIVE",
       "batch": 9,
       "done": true,
@@ -776,7 +778,7 @@
     },
     {
       "id": 86,
-      "path": "docs/frontend/archive/PHASE_11_ARCHETYPE_ASSEMBLY.md",
+      "path": "docs/frontend/archive/phase-11-archetype-assembly.md",
       "status": "ARCHIVE",
       "batch": 9,
       "done": true,
@@ -785,7 +787,7 @@
     },
     {
       "id": 87,
-      "path": "docs/frontend/logs/IMAGE_PROTOCOL.md",
+      "path": "docs/frontend/logs/image-protocol.md",
       "status": "DECISION",
       "batch": 9,
       "done": true,
@@ -803,7 +805,7 @@
     },
     {
       "id": 89,
-      "path": "scripts/CATALOGUE_AUDIT_PROCESS.md",
+      "path": "docs/audit/catalogue-audit-process.md",
       "status": "ARCHIVE",
       "batch": 10,
       "done": true,
@@ -812,7 +814,7 @@
     },
     {
       "id": 90,
-      "path": "scripts/CATALOGUE_VERIFICATION_LOG.md",
+      "path": "docs/audit/catalogue-verification-log.md",
       "status": "LOG",
       "batch": 10,
       "done": true,
@@ -821,7 +823,7 @@
     },
     {
       "id": 91,
-      "path": "ops/DOC_NORMALISATION_PLAN.md",
+      "path": "docs/audit/doc-normalisation-plan.md",
       "status": "LIVE",
       "batch": 11,
       "done": true,
@@ -830,12 +832,12 @@
     },
     {
       "id": 92,
-      "path": "ops/DOC_NORMALISATION_LOG.md",
+      "path": "docs/audit/doc-normalisation-log.md",
       "status": "LOG",
       "batch": 11,
       "done": true,
       "purpose": "Durable execution log for doc normalisation — records phase status, per-doc verdicts, Phase 7 rename map, and session resumption anchor across all 8 phases",
-      "description": "Phase 1–8 status tables (phases 1–5 DONE, 6–8 PENDING); legend for all verdict types; summary table; Phase 7 rename map section (pending); how-to-resume instructions at top"
+      "description": "Phase 1–8 status tables (phases 1–6 DONE, 7–8 IN PROGRESS/PENDING); legend for all verdict types; summary table; Phase 7 rename map section; how-to-resume instructions at top"
     }
   ]
 }
