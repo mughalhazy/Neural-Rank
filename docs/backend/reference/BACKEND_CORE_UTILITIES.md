@@ -5,7 +5,7 @@ Anchors:
 - [BACKEND_MASTER_SPEC.md](BACKEND_MASTER_SPEC.md)
 - [BACKEND_MODULE_BOUNDARIES.md](BACKEND_MODULE_BOUNDARIES.md)
 
-This document catalogs the fourteen core utility modules in `backend/src/core/`. These files are shared infrastructure consumed by modules, domains, orchestration, and persistence layers. They do not contain business logic specific to any one module.
+This document catalogs the seventeen core utility modules in `backend/src/core/`. These files are shared infrastructure consumed by modules, domains, orchestration, and persistence layers. They do not contain business logic specific to any one module.
 
 ---
 
@@ -265,3 +265,54 @@ This document catalogs the fourteen core utility modules in `backend/src/core/`.
 **Window cleanup:** A `setInterval` with `.unref()` runs every 5 minutes to evict expired window entries and prevent unbounded memory growth.
 
 **Consumed by:** `server.js` — `applyRateLimit()` calls `checkLimit` for every incoming request.
+
+---
+
+## 15. activation.js
+
+**File:** `backend/src/core/activation.js`
+
+**Purpose:** Defines the frozen activation model for all 18 modules. Holds `DEFAULT_ACTIVE_MODULES` (17 modules) and `BUILT_BUT_INACTIVE_MODULES` (`local_seo`). Resolves per-request activation state by applying caller-supplied overrides on top of the defaults, with an integrity check that asserts every module in the activation sets is present in `moduleCatalog` and vice versa.
+
+**Key exports:**
+
+- `getDefaultActivationState()` — runs `assertModuleCatalogIntegrity()` then returns an object mapping every module key to a boolean (`true` = active by default).
+- `resolveActivationState(overrides, options)` — merges overrides onto the default state; accepts `options.allowInactiveActivation` to permit activating `BUILT_BUT_INACTIVE_MODULES` modules on request.
+- `listModulesByActivation()` — returns `{ active: string[], inactive: string[] }` partitioned by default activation state.
+- `assertModuleCatalogIntegrity()` — throws if any module key in an activation set is absent from `moduleCatalog`, or if any key registered in `serviceRegistry` is absent from both activation sets.
+
+**Consumed by:** `orchestration/defaultMvpOrchestrator.js`, `orchestration/activationAwareOrchestrator.js`, `server.js` — all three resolve activation state before dispatching module runs.
+
+**Design decision:** Activation state is owned entirely in JS (this file + `moduleCatalog.js`) after T3-20 removed the `is_active` column from the database. The DB is no longer authoritative for activation; this file is the single source of truth.
+
+---
+
+## 16. metrics.js
+
+**File:** `backend/src/core/metrics.js`
+
+**Purpose:** In-process Prometheus-compatible metrics registry with no npm dependencies. Maintains counters and histograms in memory and serialises them to Prometheus text format on demand. State resets on server restart; a persistent store is deferred to T3-04.
+
+**Key exports:**
+
+- `increment(name, labels, amount)` — increments a counter series by `amount` (default 1). Creates the series if absent.
+- `observe(name, value, labels, buckets)` — records a histogram observation. Uses `DEFAULT_DURATION_BUCKETS` (`[10, 50, 100, 250, 500, 1000, 2500, 5000, 10000, 20000, 30000]` ms) when no custom buckets are supplied.
+- `getMetricsText()` — serialises all counters and histograms to Prometheus text format and returns the string.
+
+**Consumed by:** `server.js` — the `GET /v1/metrics` route calls `getMetricsText()` to serve the Prometheus scrape endpoint.
+
+---
+
+## 17. moduleCatalog.js
+
+**File:** `backend/src/core/moduleCatalog.js`
+
+**Purpose:** Frozen array of all 18 module definitions. Each entry carries `moduleKey`, `displayName`, `defaultActive`, `initialState`, and optionally `isWorkflowModule`. This file is the single authoritative source of module identity after T3-20 removed the `is_active` column from the database; `activation.js` reads it to build every activation state.
+
+**Key exports:**
+
+- `moduleCatalog` / `MODULE_CATALOG` — the frozen 18-entry array (same object exported under two names for compatibility).
+- `getModuleDefinition(moduleKey)` — returns the catalog entry for a given module key, or `null` if not found.
+- `getDefaultActiveModules()` — returns all entries where `defaultActive === true` (17 of 18; `local_seo` is the only opt-in module).
+
+**Consumed by:** `activation.js` (integrity checks and default state), `server.js` (GET /v1/modules response).

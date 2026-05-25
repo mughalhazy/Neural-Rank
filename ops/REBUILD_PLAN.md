@@ -1750,7 +1750,7 @@ Scan every internal link across all 90 docs. Verify each target path exists on d
 **See:** `ops/DOC_NORMALISATION_PLAN.md § Phase 1`
 **Log:** `ops/DOC_NORMALISATION_LOG.md § Phase 1`
 
-**Status:** `open`
+**Status:** `resolved` — 2026-05-25; 10 broken links fixed across 8 docs
 
 ---
 
@@ -1765,7 +1765,7 @@ Verify every LIVE / ARCHIVE / DECISION / LOG flag in DOC_CATALOGUE still reflect
 **See:** `ops/DOC_NORMALISATION_PLAN.md § Phase 2`
 **Log:** `ops/DOC_NORMALISATION_LOG.md § Phase 2`
 
-**Status:** `open`
+**Status:** `resolved` — 2026-05-25; 3 flags changed LIVE→ARCHIVE (GAP_REGISTER, SEO_OS_BACKEND_GAP_FILL_REPORT, SEO_OS_DELTA_ANALYSIS_REPORT)
 
 ---
 
@@ -1780,7 +1780,7 @@ Read all 42 LIVE docs in full. Check every factual claim (module counts, route c
 **See:** `ops/DOC_NORMALISATION_PLAN.md § Phase 3`
 **Log:** `ops/DOC_NORMALISATION_LOG.md § Phase 3`
 
-**Status:** `open`
+**Status:** `resolved` — 2026-05-25; BACKEND_CORE_UTILITIES.md corrected (14→17, 3 new sections); 4 other claims verified clean
 
 ---
 
@@ -1795,7 +1795,7 @@ Group all docs into topic clusters. Read across each cluster to find exact dupli
 **See:** `ops/DOC_NORMALISATION_PLAN.md § Phase 4`
 **Log:** `ops/DOC_NORMALISATION_LOG.md § Phase 4`
 
-**Status:** `open`
+**Status:** `resolved` — 2026-05-25; 2 docs archived via Phase 2; MASTER_BUILD_SPEC supersession already in DOC_CATALOGUE
 
 ---
 
@@ -1810,7 +1810,7 @@ Scan all docs for TODOs, stubs, broken "see X" pointers, and coverage gaps. Writ
 **See:** `ops/DOC_NORMALISATION_PLAN.md § Phase 5`
 **Log:** `ops/DOC_NORMALISATION_LOG.md § Phase 5`
 
-**Status:** `open`
+**Status:** `resolved` — 2026-05-25; FRONTEND_PHASE_INDEX.md filled (Phase 3B and 4B entries added)
 
 ---
 
@@ -1863,16 +1863,16 @@ Re-run the Phase 1 cross-reference scan after all Phase 7 renames and moves are 
 
 | ID | Item | Tier | Status | Effort |
 |---|---|---|---|---|
-| T4-01 | Phase 1 — Cross-reference integrity | 4 | `open` | S–M |
-| T4-02 | Phase 2 — Status flag audit | 4 | `open` | M |
-| T4-03 | Phase 3 — Stale content audit (LIVE docs) | 4 | `open` | L |
-| T4-04 | Phase 4 — Overlap, redundancy & duplication scan | 4 | `open` | L |
-| T4-05 | Phase 5 — Completeness & missing content | 4 | `open` | M |
+| T4-01 | Phase 1 — Cross-reference integrity | 4 | `resolved` | S–M |
+| T4-02 | Phase 2 — Status flag audit | 4 | `resolved` | M |
+| T4-03 | Phase 3 — Stale content audit (LIVE docs) | 4 | `resolved` | L |
+| T4-04 | Phase 4 — Overlap, redundancy & duplication scan | 4 | `resolved` | L |
+| T4-05 | Phase 5 — Completeness & missing content | 4 | `resolved` | M |
 | T4-06 | Phase 6 — Structural normalisation | 4 | `open` | M |
 | T4-07 | Phase 7 — Naming, folder structure & tree reorganisation | 4 | `open` | XL |
 | T4-08 | Phase 1 re-run — Final cross-reference verification | 4 | `open` | S |
 
-**Total T4: 8 items — 0 resolved · 0 owner-pending · 8 open**
+**Total T4: 8 items — 5 resolved · 0 owner-pending · 3 open**
 
 ---
 
