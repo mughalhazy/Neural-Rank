@@ -5,6 +5,8 @@ Anchors:
 - `MASTER_PRODUCT_BUILD_SPEC.md` as contained in [ops/MASTER_BUILD_SPEC.md](../../ops/MASTER_BUILD_SPEC.md)
 - [BACKEND_MASTER_SPEC.md](BACKEND_MASTER_SPEC.md)
 
+**Last updated:** 2026-05-17 — reflects 18-module state
+
 This document defines backend activation and gating for the current 18-module state. As of the SEO OS expansion (2026-05-15), `BUILT_BUT_INACTIVE_MODULES` is non-empty for the first time: `local_seo` is the sole opt-in module.
 
 ## Activation Model Overview

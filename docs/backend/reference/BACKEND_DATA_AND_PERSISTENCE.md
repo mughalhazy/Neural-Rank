@@ -6,6 +6,8 @@ Anchors:
 - [BACKEND_MASTER_SPEC.md](BACKEND_MASTER_SPEC.md)
 - [BACKEND_MODULE_BOUNDARIES.md](BACKEND_MODULE_BOUNDARIES.md)
 
+**Last updated:** 2026-05-17 — reflects 18-module state, 12-migration inventory
+
 This document defines the backend data and persistence model at an architectural level so later implementation can be done with low drift.
 
 ## Persistence Principles

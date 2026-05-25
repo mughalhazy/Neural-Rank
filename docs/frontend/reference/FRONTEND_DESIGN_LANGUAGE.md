@@ -1,5 +1,7 @@
 # Phase 7: Design Language
 
+**Last updated:** 2026-05-17 | **Status:** LIVE — frozen design language; consult before any screen or component work
+
 ## Objective
 Define a premium minimal visual language for the product based on direct inspiration-screen observation.
 

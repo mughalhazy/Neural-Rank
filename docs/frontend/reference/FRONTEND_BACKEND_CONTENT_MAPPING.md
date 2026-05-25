@@ -1,5 +1,7 @@
 ﻿# Frontend Backend Content Mapping
 
+**Last updated:** 2026-05-17 | **Status:** LIVE — consult before projecting any backend module output into UI screens
+
 ## Purpose
 This document defines how backend outputs become frontend content.
 

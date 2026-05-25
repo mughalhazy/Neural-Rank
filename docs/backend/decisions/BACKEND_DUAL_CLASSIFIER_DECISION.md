@@ -1,5 +1,7 @@
 # Backend Dual Classifier Decision
 
+**Last updated:** 2026-05-16 | **Status:** DECISION — dual-classifier architecture; consult before modifying either classifier or introducing a third
+
 Date: 2026-05-16
 Files: `src/core/intentClassifier.js`, `src/domains/search-intelligence/intentClassifier.js`
 
@@ -108,3 +110,26 @@ This is by design: the two layers have different intent taxonomies and the label
 **Monitoring flag:** If any new feature or API endpoint mixes outputs from both classifiers in a single response object, add a `classifierLayer` provenance field to distinguish them. Do not present `commercial` from the core layer and `comparison` from the domain layer as equivalent intent labels — they are calculated by different models with different taxonomies.
 
 This risk is low while the two layers remain separate in orchestration. It becomes a concrete concern if a future aggregation layer pulls from both without provenance tracking.
+
+---
+
+## Alternatives
+
+| Alternative | Reason rejected |
+|---|---|
+| Merge into single unified classifier | The module layer needs a 4-intent user-facing taxonomy; the domain layer needs a 7-intent SERP analysis taxonomy. One classifier cannot satisfy both without adding noise to one layer. |
+| Extend core classifier to 7 intents | `local`, `comparison`, and `investigative` are domain-layer SERP concepts — not meaningful for module-layer content format recommendations. |
+| Replace both with an LLM-based classifier | Adds latency and external dependency at classification time; heuristic and rule-based classifiers are sufficient and deterministic for both layers. |
+
+## Consequences
+
+- Two classifiers exist in the codebase; this is expected and must not be treated as duplication.
+- Any feature pulling from both classifiers in a single response must add a `classifierLayer` provenance field.
+- Intent labels from the two classifiers are not interchangeable — do not compare them as equivalent in product logic or UI output.
+- New modules requiring intent classification must use the core classifier; new domain services requiring richer SERP intent may use the domain classifier.
+
+## Review trigger
+
+- A new module or domain service is added that requires intent classification outside the two existing paths.
+- The product surface begins mixing outputs from both classifiers in a single view without provenance tracking.
+- Either classifier's taxonomy needs extension — evaluate which layer owns the extension before changing.

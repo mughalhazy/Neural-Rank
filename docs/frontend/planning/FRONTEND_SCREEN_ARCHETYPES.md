@@ -1,5 +1,7 @@
 ﻿# Frontend Screen Archetypes
 
+**Last updated:** 2026-05-17 | **Status:** LIVE — defines reusable screen templates; consult before building any module subpage
+
 Anchors:
 
 - `MASTER_PRODUCT_BUILD_SPEC.md` interpreted from [ops/MASTER_BUILD_SPEC.md](../../../ops/MASTER_BUILD_SPEC.md)

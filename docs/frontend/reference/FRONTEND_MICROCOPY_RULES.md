@@ -1,5 +1,7 @@
 # Frontend Microcopy Rules
 
+**Last updated:** 2026-05-17 | **Status:** LIVE — consult before writing or reviewing any UI copy
+
 ## Purpose
 This document defines how all UI content is written across the frontend.
 

@@ -1,5 +1,7 @@
 # Phase 8: Design System
 
+**Last updated:** 2026-05-17 | **Status:** LIVE — frozen design system; consult before building or modifying any shared component
+
 ## Objective
 Convert the premium-minimal design language into enforceable reusable implementation rules.
 

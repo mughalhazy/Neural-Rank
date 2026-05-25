@@ -1,11 +1,11 @@
 # Doc Normalisation Log — Neural Rank
 
-**Scope:** All 90 docs in DOC_CATALOGUE (89 .md + 1 .yaml)
+**Scope:** All 93 docs in DOC_CATALOGUE (92 .md + 1 .yaml)
 **Plan file:** `ops/DOC_NORMALISATION_PLAN.md`
 **Started:** 2026-05-25
 **Completed:** —
-**Status:** IN PROGRESS — Phases 1–5 done 2026-05-25; Phase 6 next
-**Current phase:** Phase 6 — Structural Normalisation
+**Status:** IN PROGRESS — Phases 1–6 done 2026-05-25; Phase 7 next
+**Current phase:** Phase 7 — Naming & Folder Reorg
 
 ---
 
@@ -142,12 +142,80 @@
 
 ## Phase 6 — Structural Normalisation
 
-**Status:** PENDING
+**Status:** DONE — 2026-05-25
 **REBUILD_PLAN item:** T4-06
+**Method:** Each doc assessed against its doc-type skeleton (reference spec, gap register, ADR, implementation report, QC record, log, runbook, planning). Missing sections added in batches.
+
+### Batch A — Backend reference docs (Last Updated added)
 
 | Doc | Doc Type | Verdict | Notes |
 |---|---|---|---|
-| — | — | — | Not started |
+| docs/backend/reference/BACKEND_MODULE_BOUNDARIES.md | Reference spec | `NORMALISED` | Last Updated added |
+| docs/backend/reference/BACKEND_ACTIVATION_AND_GATING.md | Reference spec | `NORMALISED` | Last Updated added |
+| docs/backend/reference/BACKEND_SERVICES_AND_ORCHESTRATION.md | Reference spec | `NORMALISED` | Last Updated added |
+| docs/backend/reference/BACKEND_DATA_AND_PERSISTENCE.md | Reference spec | `NORMALISED` | Last Updated added |
+| docs/backend/reference/BACKEND_CORE_UTILITIES.md | Reference spec | `NORMALISED` | Last Updated added |
+| docs/backend/reference/BACKEND_INTEGRATION_BOUNDARIES.md | Reference spec | `NORMALISED` | Last Updated added |
+
+### Batch B — Ops docs (structural sections added)
+
+| Doc | Doc Type | Verdict | Notes |
+|---|---|---|---|
+| ops/RUNBOOK.md | Runbook | `NORMALISED` | Scope section added before Scenario 1 |
+| ops/SLO.md | Reference spec | `NORMALISED` | Purpose line added |
+| ops/PRODUCT_SEO_OS_BUILD_PLAN.md | Planning | `NORMALISED` | Purpose line added to blockquote header |
+| ops/SYSTEMATIC_UI_ARCHITECTURE.md | Planning | `NORMALISED` | Status + Last Updated + Next steps block added |
+| ops/BACKEND_GAP_ANALYSIS_2026_05_16.md | Gap register | `NORMALISED` | How to use paragraph added |
+
+### Batch C — Frontend reference docs (Last Updated + Status added)
+
+| Doc | Doc Type | Verdict | Notes |
+|---|---|---|---|
+| docs/frontend/reference/FRONTEND_DESIGN_LANGUAGE.md | Reference spec | `NORMALISED` | Last Updated + Status added |
+| docs/frontend/reference/FRONTEND_DESIGN_SYSTEM.md | Reference spec | `NORMALISED` | Last Updated + Status added |
+| docs/frontend/reference/CURRENT_UI_BASELINE.md | Reference spec | `NORMALISED` | Last Updated + Status added |
+| docs/frontend/reference/FRONTEND_MICROCOPY_RULES.md | Reference spec | `NORMALISED` | Last Updated + Status added |
+| docs/frontend/reference/FRONTEND_BACKEND_CONTENT_MAPPING.md | Reference spec | `NORMALISED` | Last Updated + Status added |
+| docs/frontend/reference/FRONTEND_MODULE_FEATURE_MAPPING.md | Reference spec | `NORMALISED` | Last Updated + Status added |
+
+### Batch D — Frontend planning docs (Last Updated + Status added)
+
+| Doc | Doc Type | Verdict | Notes |
+|---|---|---|---|
+| docs/frontend/planning/FRONTEND_MASTER_PLAN.md | Planning | `NORMALISED` | Last Updated + Status added |
+| docs/frontend/planning/FRONTEND_SCREEN_ARCHETYPES.md | Planning | `NORMALISED` | Last Updated + Status added |
+| docs/frontend/planning/FRONTEND_BACKEND_CAPABILITY_AUDIT.md | Planning | `NORMALISED` | Last Updated + Status added |
+| docs/frontend/planning/FRONTEND_CAPABILITY_TO_FEATURE_WORKFLOW_MAP.md | Planning | `NORMALISED` | Last Updated + Status added |
+| docs/frontend/planning/FRONTEND_CONTENT_FULL_SYSTEM.md | Planning | `NORMALISED` | Last Updated + Status added |
+| docs/frontend/planning/FRONTEND_PHASE_INDEX.md | Planning | `NORMALISED` | Last Updated + Status added |
+
+### Batch E — ADR docs (formal sections added)
+
+| Doc | Doc Type | Verdict | Notes |
+|---|---|---|---|
+| docs/backend/decisions/BACKEND_DOMAIN_SERVICE_ROUTES.md | ADR | `NORMALISED` | Last Updated + Status + Decision/Alternatives/Consequences/Review trigger header block added |
+| docs/backend/decisions/BACKEND_DUAL_CLASSIFIER_DECISION.md | ADR | `NORMALISED` | Last Updated + Status added; Alternatives, Consequences, Review trigger sections added at end |
+| docs/frontend/logs/IMAGE_PROTOCOL.md | ADR (DECISION) | `NORMALISED` | Last Updated + Status added; Review trigger section added |
+| docs/backend/reference/BACKEND_API_HARDENING_ENDPOINT_AUDIT_REPORT.md | Reference spec | `NORMALISED` | Last Updated + Status (ARCHIVE) added |
+
+### Conforming docs (no changes required)
+
+| Doc | Doc Type | Verdict |
+|---|---|---|
+| README.md | — | `CONFORMING` |
+| SECURITY.md | — | `CONFORMING` |
+| SYSTEM_SNAPSHOT.md | Reference spec | `CONFORMING` |
+| docs/backend/reference/BACKEND_MASTER_SPEC.md | Reference spec | `CONFORMING` |
+| docs/backend/reference/BACKEND_DOMAIN_BOUNDARIES.md | Reference spec | `CONFORMING` |
+| docs/backend/reference/BACKEND_SCHEMA_REPOSITORY_ALIGNMENT.md | Reference spec | `CONFORMING` |
+| docs/backend/reference/BACKEND_QC_PHASE2.md | QC record | `CONFORMING` |
+| docs/backend/reference/BACKEND_TEST_HARNESS_REPORT.md | Implementation report | `CONFORMING` |
+| ops/PRODUCTION_READINESS_GAPS.md | Gap register | `CONFORMING` |
+| ops/REBUILD_PLAN.md | Gap register | `CONFORMING` |
+| ops/DOC_NORMALISATION_PLAN.md | Planning | `CONFORMING` |
+| ops/PROGRESS.md | Log | `CONFORMING` |
+| ops/CHANGELOG.md | Log | `CONFORMING` |
+| All remaining docs (phases/, scripts/, catalogue docs, archived ops) | Various | `CONFORMING` | Assessed against skeleton; no missing required sections found |
 
 ---
 
@@ -192,6 +260,6 @@
 | 3 — Stale Content Audit | targeted | 4 | 1 | 0 |
 | 4 — Overlap & Redundancy | 90 docs | 0 | 3 | 87 |
 | 5 — Completeness | 90 docs | 89 | 1 | 0 |
-| 6 — Structural Normalisation | 90 docs | 0 | 0 | 90 |
-| 7 — Naming & Folder Reorg | 90 docs | 0 | 0 | 90 |
-| 1 Re-run — Final Verification | 90 docs | 0 | 0 | 90 |
+| 6 — Structural Normalisation | 93 docs | 66 | 27 | 0 |
+| 7 — Naming & Folder Reorg | 93 docs | 0 | 0 | 93 |
+| 1 Re-run — Final Verification | 93 docs | 0 | 0 | 93 |

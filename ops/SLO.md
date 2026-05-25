@@ -4,6 +4,7 @@
 **Effective date:** 2026-05-19
 **Review date:** 2026-06-19 (30 days of production data)
 
+**Purpose:** Define measurable uptime, latency, and error-rate targets for the production backend and the consequences of breaching them.
 **Depends on:** T3-03 (Prometheus metrics for measurement), T3-08 (staging), T2-17 (UptimeRobot uptime data)
 
 ---

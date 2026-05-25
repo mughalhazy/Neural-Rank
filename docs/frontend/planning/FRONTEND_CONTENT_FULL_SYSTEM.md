@@ -1,5 +1,7 @@
 ﻿# Frontend Content Full System
 
+**Last updated:** 2026-05-19 | **Status:** LIVE — defines content blocks per module; consult before writing any screen content
+
 ## Purpose
 This document applies the frontend content system across the full product surface.
 

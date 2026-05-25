@@ -1,5 +1,7 @@
 # IMAGE PROTOCOL
 
+**Last updated:** 2026-05-17 | **Status:** DECISION — governs all inspiration image review work; this file overrides session drift unless the user explicitly changes the protocol
+
 ## Purpose
 
 Define the exact end-to-end process for creating clean inspiration image review pages with zero drift.
@@ -197,3 +199,11 @@ Any new session continuing inspiration image work must follow this order:
 5. Present only after final visual check.
 
 If a future session deviates from this, this file overrides that drift unless the user explicitly changes the protocol.
+
+## Review trigger
+
+Update this protocol when:
+- the approved image source types change (e.g. a new design tool is added)
+- the local workspace structure for image assets changes
+- a new step is needed in the verification or presentation workflow
+- the user explicitly authorises a new review method that replaces any step above

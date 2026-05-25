@@ -6,6 +6,10 @@
 **Supabase:** `https://supabase.com/dashboard/project/bvujfwwwwzlpsxbshxyn`
 **On-call contact:** `synteracloud@gmail.com`
 
+## Scope
+
+Stack: Render free tier (Node.js) + Supabase (Postgres). Covers all expected failure modes for the current production deployment. For open gaps and planned improvements see `ops/REBUILD_PLAN.md`.
+
 ---
 
 ## Scenario 1 — Cold-start latency (high response time on first request)

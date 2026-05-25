@@ -1,6 +1,8 @@
 # Backend Gap Analysis — Code vs Docs
 > Date: 2026-05-16 | Scope: D:\Neural Rank\backend vs D:\Neural Rank\docs\backend
 
+**How to use:** Cross-reference stale claims against the current doc state. Each entry in the stale-claim table records what the doc says vs. what the code actually shows. Note: analysis was performed before the Phase 2 SEO OS expansion — module count, route count, and adapter figures reflect the pre-expansion state.
+
 ---
 
 ## 1. Doc Inventory

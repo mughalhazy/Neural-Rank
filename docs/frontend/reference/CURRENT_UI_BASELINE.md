@@ -1,5 +1,7 @@
 # Current UI Baseline
 
+**Last updated:** 2026-05-17 | **Status:** LIVE — overrides older visual assumptions where conflicts exist
+
 ## Purpose
 This document is the current source of truth for the frontend baseline.
 

@@ -1,5 +1,7 @@
 ﻿# Frontend Master Plan
 
+**Last updated:** 2026-05-17 | **Status:** LIVE — governing UI build plan; consult before any module implementation
+
 ## Goal
 Build a Flutter-first UI system for Neural Rank that follows `ops/SYSTEMATIC_UI_ARCHITECTURE.md`, honors `ops/MASTER_BUILD_SPEC.md`, and `ops/MARKET_RESEARCH_PLAYSTORE.md`, and uses the backend module boundaries as the product surface contract.
 

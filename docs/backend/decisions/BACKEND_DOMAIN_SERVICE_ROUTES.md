@@ -1,5 +1,12 @@
 ﻿# Backend Domain Service Routes
 
+**Last updated:** 2026-05-15 | **Status:** DECISION — domain service route allocation; consult before adding or removing domain HTTP routes
+
+**Decision:** Expose all four domain services via direct HTTP routes under `/v1/` once identity infrastructure matures. Original routeless design was intentional and is preserved for historical context.
+**Alternatives considered:** Keep domain services routeless and route all access through orchestration modules — rejected when frontend integration required direct domain access.
+**Consequences:** 26 active routes (as of 2026-05-15); domain services are now first-class HTTP actors; any new domain must follow the same route versioning contract.
+**Review trigger:** A new domain service is added, an existing domain route is deprecated, or the identity/authentication layer changes the request scoping contract.
+
 Anchors:
 
 - [BACKEND_MASTER_SPEC.md](../reference/BACKEND_MASTER_SPEC.md)

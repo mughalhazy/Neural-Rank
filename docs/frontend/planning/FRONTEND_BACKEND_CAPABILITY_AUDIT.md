@@ -1,5 +1,7 @@
 ﻿# Frontend Backend Capability Audit
 
+**Last updated:** 2026-05-19 | **Status:** LIVE — authoritative capability extraction; consult before projecting any module into UI
+
 ## Purpose
 This document is the deterministic source of truth for backend capability extraction before UI projection.
 

@@ -1,3 +1,9 @@
+**Status:** LIVE — governing reference for all frontend work; consult before any UI session
+**Last updated:** 2026-05-17
+**Next steps:** N/A — this is a governance document; execution tracked in `docs/frontend/planning/FRONTEND_PHASE_INDEX.md`
+
+---
+
 GOAL:
 Build UI system for unified SEO platform using layered architecture, not screen-by-screen design.
 

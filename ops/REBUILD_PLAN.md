@@ -1825,7 +1825,7 @@ Define a consistent section skeleton per doc type (reference spec, ADR, gap regi
 **See:** `ops/DOC_NORMALISATION_PLAN.md § Phase 6`
 **Log:** `ops/DOC_NORMALISATION_LOG.md § Phase 6`
 
-**Status:** `open`
+**Status:** `resolved` — 2026-05-25; 27 docs normalised across 5 batches (backend reference, ops, frontend reference, frontend planning, ADR); 66 docs already conforming
 
 ---
 
@@ -1868,11 +1868,11 @@ Re-run the Phase 1 cross-reference scan after all Phase 7 renames and moves are 
 | T4-03 | Phase 3 — Stale content audit (LIVE docs) | 4 | `resolved` | L |
 | T4-04 | Phase 4 — Overlap, redundancy & duplication scan | 4 | `resolved` | L |
 | T4-05 | Phase 5 — Completeness & missing content | 4 | `resolved` | M |
-| T4-06 | Phase 6 — Structural normalisation | 4 | `open` | M |
+| T4-06 | Phase 6 — Structural normalisation | 4 | `resolved` | M |
 | T4-07 | Phase 7 — Naming, folder structure & tree reorganisation | 4 | `open` | XL |
 | T4-08 | Phase 1 re-run — Final cross-reference verification | 4 | `open` | S |
 
-**Total T4: 8 items — 5 resolved · 0 owner-pending · 3 open**
+**Total T4: 8 items — 6 resolved · 0 owner-pending · 2 open**
 
 ---
 

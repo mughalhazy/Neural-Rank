@@ -2,6 +2,7 @@
 
 > Generated: 2026-05-15
 > Status: Approved for implementation
+> Purpose: Full 18-module expansion build plan — authoritative planning reference for all new modules, enhancements, adapter roadmap, schema additions, and 6-phase implementation sequence; supersedes MASTER_BUILD_SPEC.md for active planning decisions
 
 ---
 

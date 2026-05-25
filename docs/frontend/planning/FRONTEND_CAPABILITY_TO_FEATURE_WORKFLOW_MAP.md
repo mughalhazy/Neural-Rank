@@ -1,5 +1,7 @@
 # Frontend Capability To Feature Workflow Map
 
+**Last updated:** 2026-05-19 | **Status:** LIVE — maps audited capabilities to UI features; update after each capability audit
+
 ## Purpose
 This document turns audited backend capabilities into deterministic frontend features, archetype subpages, workflows, and outcomes.
 
