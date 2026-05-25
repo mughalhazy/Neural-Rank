@@ -73,7 +73,7 @@ Record the UI implementation path so future sessions can resume without drift.
 - Foundational layers now exist before future content-system and polish expansion.
 
 ## Final UI Closure State
-- The active baseline is documented in `CURRENT_UI_BASELINE.md`.
+- The active baseline is documented in `current-ui-baseline.md`.
 - Parent pages are now simple module overviews, not detailed workflow screens.
 - Design language and design system are now anchored to premium-minimal inspiration analysis.
 - Validation passed after the latest UI correction:

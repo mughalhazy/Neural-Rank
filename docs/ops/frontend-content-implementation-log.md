@@ -70,7 +70,7 @@ No metric, trend, or insight block should appear as raw data only. Each visible 
 - Added `CommercialFeatureData` and `CommercialFeatureList`.
 - Parent screens now describe feature names and one-line user-facing functions only.
 - Capability depth, evidence, actions, samples, and workflows are reserved for later archetype subpages.
-- The current active visual/design baseline is now defined in `CURRENT_UI_BASELINE.md`.
+- The current active visual/design baseline is now defined in `current-ui-baseline.md`.
 - Future content work must respect the premium-minimal parent-page baseline and place depth in subpages.
 
 ## Validation Status

@@ -135,7 +135,7 @@
 | 67 | docs/frontend/planning/frontend-capability-to-feature-workflow-map.md | 1469 | VERIFIED | |
 | 68 | docs/frontend/planning/frontend-content-full-system.md | 1932 | VERIFIED | |
 | 69 | docs/frontend/planning/frontend-phase-index.md | 38 | VERIFIED | |
-| 70 | docs/frontend/deliverables/PHASE_01_ARCHETYPES_AND_MAPPING.md | 67 | VERIFIED | |
+| 70 | docs/frontend/deliverables/phase-01-archetypes-and-mapping.md | 67 | VERIFIED | |
 
 ---
 
@@ -143,15 +143,15 @@
 
 | ID | Path | Lines Read | Purpose Verdict | Notes |
 |----|------|-----------|----------------|-------|
-| 71 | docs/frontend/deliverables/PHASE_02_BEHAVIOUR_AND_MARKET_OVERLAY.md | 77 | VERIFIED | |
-| 72 | docs/frontend/deliverables/PHASE_03_MARKET_OVERLAY.md | 57 | VERIFIED | |
-| 73 | docs/frontend/deliverables/PHASE_03_PATTERNS_LANGUAGE_AND_SYSTEM.md | 77 | VERIFIED | |
-| 74 | docs/frontend/deliverables/PHASE_04_IMPLEMENTATION_BLUEPRINT.md | 64 | VERIFIED | |
-| 75 | docs/frontend/deliverables/PHASE_04_INSPIRATION_PATTERN_EXTRACTION.md | 114 | VERIFIED | |
-| 76 | docs/frontend/deliverables/PHASE_04_INSPIRATION_VISUAL_AUDIT.md | 137 | VERIFIED | |
-| 77 | docs/frontend/deliverables/PHASE_05_PATTERN_EXTRACTION_CHECKLIST.md | 146 | VERIFIED | |
-| 78 | docs/frontend/deliverables/PHASE_12_ITERATION_PASSES.md | 98 | VERIFIED | |
-| 79 | docs/frontend/deliverables/PHASE_13_IMPLEMENTATION_SEQUENCE.md | 32 | VERIFIED | |
+| 71 | docs/frontend/deliverables/phase-02-behaviour-and-market-overlay.md | 77 | VERIFIED | |
+| 72 | docs/frontend/deliverables/phase-03-market-overlay.md | 57 | VERIFIED | |
+| 73 | docs/frontend/deliverables/phase-03-patterns-language-and-system.md | 77 | VERIFIED | |
+| 74 | docs/frontend/deliverables/phase-04-implementation-blueprint.md | 64 | VERIFIED | |
+| 75 | docs/frontend/deliverables/phase-04-inspiration-pattern-extraction.md | 114 | VERIFIED | |
+| 76 | docs/frontend/deliverables/phase-04-inspiration-visual-audit.md | 137 | VERIFIED | |
+| 77 | docs/frontend/deliverables/phase-05-pattern-extraction-checklist.md | 146 | VERIFIED | |
+| 78 | docs/frontend/deliverables/phase-12-iteration-passes.md | 98 | VERIFIED | |
+| 79 | docs/frontend/deliverables/phase-13-implementation-sequence.md | 32 | VERIFIED | |
 | 80 | docs/frontend/archive/frontend-content-system.md | 484 | VERIFIED | |
 
 ---

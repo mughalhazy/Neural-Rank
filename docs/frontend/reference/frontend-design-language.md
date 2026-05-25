@@ -8,7 +8,7 @@ Define a premium minimal visual language for the product based on direct inspira
 This phase replaces the earlier dark command-center drift.
 
 ## Anchor
-- `docs/frontend/deliverables/PHASE_04_INSPIRATION_VISUAL_AUDIT.md`
+- `docs/frontend/deliverables/phase-04-inspiration-visual-audit.md`
 
 ## Design Language Axes
 - visual tone

@@ -6,7 +6,7 @@
 Convert the premium-minimal design language into enforceable reusable implementation rules.
 
 ## Anchor
-- `docs/frontend/deliverables/PHASE_04_INSPIRATION_VISUAL_AUDIT.md`
+- `docs/frontend/deliverables/phase-04-inspiration-visual-audit.md`
 - `docs/frontend/reference/frontend-design-language.md`
 
 ## Rule Categories

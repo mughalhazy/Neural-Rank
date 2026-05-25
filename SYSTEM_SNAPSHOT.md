@@ -67,7 +67,7 @@
 | File | Purpose |
 |---|---|
 | `SYSTEM_SNAPSHOT.md` | This file — read first every session |
-| `DOC_CATALOGUE.md` | Master index — all 92 docs with status + purpose |
+| `DOC_CATALOGUE.md` | Master index — all 93 docs (92 .md + 1 .yaml) with status + purpose |
 | `docs/ops/rebuild-plan.md` | Full T-tier gap register — source of truth for all work items |
 | `docs/audit/doc-normalisation-plan.md` | Phase 7/re-run methodology + session resumption protocol |
 | `docs/audit/doc-normalisation-log.md` | Normalisation execution log — current phase evidence |

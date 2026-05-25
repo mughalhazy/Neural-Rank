@@ -82,7 +82,7 @@ Build a Flutter-first UI system for Neural Rank that follows `docs/ops/systemati
 - No speculative state-management, charting, SVG, or animation packages unless Flutter core is insufficient
 
 ## Current Closure State
-- Current UI baseline is defined in `CURRENT_UI_BASELINE.md`.
+- Current UI baseline is defined in `current-ui-baseline.md`.
 - Parent pages are simplified commercial module overviews.
 - Design language and design system have been overhauled to match premium-minimal inspiration direction.
 - Next planned layer: capability-driven archetype subpages.

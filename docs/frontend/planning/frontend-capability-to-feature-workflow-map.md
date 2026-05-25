@@ -10,7 +10,7 @@ It must be updated after each module capability audit and before any UI implemen
 ## Anchors
 - `docs/frontend/planning/frontend-backend-capability-audit.md`
 - `docs/frontend/reference/frontend-module-feature-mapping.md`
-- `docs/frontend/deliverables/PHASE_01_ARCHETYPES_AND_MAPPING.md`
+- `docs/frontend/deliverables/phase-01-archetypes-and-mapping.md`
 - `docs/frontend/planning/frontend-content-full-system.md`
 
 ## Mapping Rule
@@ -44,7 +44,7 @@ Before capability subpages are implemented, each module page should show only:
 
 No backend language, action type names, scoring formulas, or process chains should appear on parent screens.
 
-The current visual/system baseline for those parent screens is defined in `CURRENT_UI_BASELINE.md`.
+The current visual/system baseline for those parent screens is defined in `current-ui-baseline.md`.
 
 ## Module 1: Review Analysis
 

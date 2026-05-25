@@ -1,7 +1,7 @@
 # Doc Normalisation Plan — Neural Rank
 
-**Scope:** All 90 docs in DOC_CATALOGUE (89 .md + 1 .yaml)
-**Status:** PENDING — Phase 1 not yet started
+**Scope:** All 93 docs in DOC_CATALOGUE (92 .md + 1 .yaml)
+**Status:** IN PROGRESS — Phases 1–7 complete; Phase 1 re-run pending
 **Started:** 2026-05-25
 **Completed:** —
 **Log file:** `docs/audit/doc-normalisation-log.md`

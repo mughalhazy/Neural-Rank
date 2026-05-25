@@ -357,16 +357,16 @@
 
 | Old path | New path |
 |---|---|
-| docs/frontend/deliverables/PHASE_01_ARCHETYPES_AND_MAPPING.md | docs/frontend/deliverables/phase-01-archetypes-and-mapping.md |
-| docs/frontend/deliverables/PHASE_02_BEHAVIOUR_AND_MARKET_OVERLAY.md | docs/frontend/deliverables/phase-02-behaviour-and-market-overlay.md |
-| docs/frontend/deliverables/PHASE_03_MARKET_OVERLAY.md | docs/frontend/deliverables/phase-03-market-overlay.md |
-| docs/frontend/deliverables/PHASE_03_PATTERNS_LANGUAGE_AND_SYSTEM.md | docs/frontend/deliverables/phase-03-patterns-language-and-system.md |
-| docs/frontend/deliverables/PHASE_04_IMPLEMENTATION_BLUEPRINT.md | docs/frontend/deliverables/phase-04-implementation-blueprint.md |
-| docs/frontend/deliverables/PHASE_04_INSPIRATION_PATTERN_EXTRACTION.md | docs/frontend/deliverables/phase-04-inspiration-pattern-extraction.md |
-| docs/frontend/deliverables/PHASE_04_INSPIRATION_VISUAL_AUDIT.md | docs/frontend/deliverables/phase-04-inspiration-visual-audit.md |
-| docs/frontend/deliverables/PHASE_05_PATTERN_EXTRACTION_CHECKLIST.md | docs/frontend/deliverables/phase-05-pattern-extraction-checklist.md |
-| docs/frontend/deliverables/PHASE_12_ITERATION_PASSES.md | docs/frontend/deliverables/phase-12-iteration-passes.md |
-| docs/frontend/deliverables/PHASE_13_IMPLEMENTATION_SEQUENCE.md | docs/frontend/deliverables/phase-13-implementation-sequence.md |
+| docs/frontend/deliverables/phase-01-archetypes-and-mapping.md | docs/frontend/deliverables/phase-01-archetypes-and-mapping.md |
+| docs/frontend/deliverables/phase-02-behaviour-and-market-overlay.md | docs/frontend/deliverables/phase-02-behaviour-and-market-overlay.md |
+| docs/frontend/deliverables/phase-03-market-overlay.md | docs/frontend/deliverables/phase-03-market-overlay.md |
+| docs/frontend/deliverables/phase-03-patterns-language-and-system.md | docs/frontend/deliverables/phase-03-patterns-language-and-system.md |
+| docs/frontend/deliverables/phase-04-implementation-blueprint.md | docs/frontend/deliverables/phase-04-implementation-blueprint.md |
+| docs/frontend/deliverables/phase-04-inspiration-pattern-extraction.md | docs/frontend/deliverables/phase-04-inspiration-pattern-extraction.md |
+| docs/frontend/deliverables/phase-04-inspiration-visual-audit.md | docs/frontend/deliverables/phase-04-inspiration-visual-audit.md |
+| docs/frontend/deliverables/phase-05-pattern-extraction-checklist.md | docs/frontend/deliverables/phase-05-pattern-extraction-checklist.md |
+| docs/frontend/deliverables/phase-12-iteration-passes.md | docs/frontend/deliverables/phase-12-iteration-passes.md |
+| docs/frontend/deliverables/phase-13-implementation-sequence.md | docs/frontend/deliverables/phase-13-implementation-sequence.md |
 
 #### docs/frontend/archive/ — RENAMED (7 files, same folder)
 

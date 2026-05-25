@@ -51,7 +51,7 @@ Neural Rank/
 ├── CONTRIBUTING.md       Branch naming, commit style, doc update rules
 ├── docker-compose.yml    Local dev — api + postgres:16-alpine
 ├── Dockerfile            Production image — node:20-alpine, non-root user
-├── DOC_CATALOGUE.md      Index of all 88 docs — ops section + repo/code section
+├── DOC_CATALOGUE.md      Index of all 93 docs (92 .md + 1 .yaml) — ops section + repo/code section
 ├── SECURITY.md           Responsible disclosure policy
 ├── package.json          Root scripts — start, check, lint, test, ci, scaffold, db:dump
 └── render.yaml           Render free-tier deployment blueprint (env vars via dashboard)

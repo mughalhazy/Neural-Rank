@@ -14,10 +14,10 @@ This register is the authority for pre-polish remediation. No refinement or poli
 ## Audit Scope
 - Frontend docs:
   - `docs/frontend/planning/frontend-master-plan.md`
-  - `docs/frontend/deliverables/PHASE_01_ARCHETYPES_AND_MAPPING.md`
-  - `docs/frontend/deliverables/PHASE_02_BEHAVIOUR_AND_MARKET_OVERLAY.md`
-  - `docs/frontend/deliverables/PHASE_03_PATTERNS_LANGUAGE_AND_SYSTEM.md`
-  - `docs/frontend/deliverables/PHASE_04_IMPLEMENTATION_BLUEPRINT.md`
+  - `docs/frontend/deliverables/phase-01-archetypes-and-mapping.md`
+  - `docs/frontend/deliverables/phase-02-behaviour-and-market-overlay.md`
+  - `docs/frontend/deliverables/phase-03-patterns-language-and-system.md`
+  - `docs/frontend/deliverables/phase-04-implementation-blueprint.md`
 - Frontend code:
   - `ui/lib/app`
   - `ui/lib/core`
@@ -407,7 +407,7 @@ This register is the authority for pre-polish remediation. No refinement or poli
   - Inspiration extraction records now exist
   - Pattern checklist records now include allowed variants and anti-patterns for implemented patterns
 - Evidence:
-  - `docs/frontend/deliverables/PHASE_03_PATTERNS_LANGUAGE_AND_SYSTEM.md`
+  - `docs/frontend/deliverables/phase-03-patterns-language-and-system.md`
 - Risk:
   - Pattern reuse may drift during later implementation
 - Required remediation:
@@ -432,7 +432,7 @@ This register is the authority for pre-polish remediation. No refinement or poli
   - Readiness rules are defined in the phase anchor
   - A dedicated pass log template exists for later execution
 - Evidence:
-  - `docs/frontend/deliverables/PHASE_12_ITERATION_PASSES.md`
+  - `docs/frontend/deliverables/phase-12-iteration-passes.md`
   - `ITERATION_PASS_LOG.md`
 - Risk:
   - Refinement could become ad hoc without architectural checkpoints

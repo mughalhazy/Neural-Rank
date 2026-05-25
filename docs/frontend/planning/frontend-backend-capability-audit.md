@@ -11,7 +11,7 @@ The frontend must not invent module capabilities. Each capability must be extrac
 - `docs/ops/master-build-spec.md`
 - `docs/backend/reference/backend-master-spec.md`
 - `docs/backend/reference/backend-module-boundaries.md`
-- `docs/frontend/deliverables/PHASE_01_ARCHETYPES_AND_MAPPING.md`
+- `docs/frontend/deliverables/phase-01-archetypes-and-mapping.md`
 - `docs/frontend/reference/frontend-module-feature-mapping.md`
 - `docs/frontend/planning/frontend-content-full-system.md`
 

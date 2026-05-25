@@ -26,7 +26,7 @@ This is structure only. It does not redesign the UI.
 - `docs/frontend/reference/frontend-backend-content-mapping.md`
 - `docs/frontend/reference/frontend-microcopy-rules.md`
 - `docs/frontend/planning/frontend-screen-archetypes.md`
-- `docs/frontend/deliverables/PHASE_01_ARCHETYPES_AND_MAPPING.md`
+- `docs/frontend/deliverables/phase-01-archetypes-and-mapping.md`
 - `docs/frontend/archive/phase-06-pattern-library.md`
 
 ## Global Product Content Rule
