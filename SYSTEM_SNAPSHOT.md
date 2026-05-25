@@ -1,4 +1,4 @@
-# SESSION ANCHOR — Neural Rank
+# SYSTEM SNAPSHOT — Neural Rank
 
 > Read this first. ~60 seconds. Everything else is detail.
 > **Update `## Last Session` and commit before ending every session.**
@@ -66,7 +66,7 @@
 
 | File | Purpose |
 |---|---|
-| `SESSION_ANCHOR.md` | This file — read first every session |
+| `SYSTEM_SNAPSHOT.md` | This file — read first every session |
 | `DOC_CATALOGUE.md` | Master index — all 92 docs with status + purpose |
 | `ops/REBUILD_PLAN.md` | Full T-tier gap register — source of truth for all work items |
 | `ops/DOC_NORMALISATION_PLAN.md` | Phase 6/7 methodology + session resumption protocol |
