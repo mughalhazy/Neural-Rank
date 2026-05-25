@@ -1,12 +1,12 @@
 ﻿# Backend Services And Orchestration
 
+**Last updated:** 2026-05-17 — reflects 18-module state
+
 Anchors:
 
 - `MASTER_PRODUCT_BUILD_SPEC.md` as contained in [ops/MASTER_BUILD_SPEC.md](../../ops/MASTER_BUILD_SPEC.md)
 - [BACKEND_MASTER_SPEC.md](BACKEND_MASTER_SPEC.md)
 - [BACKEND_MODULE_BOUNDARIES.md](BACKEND_MODULE_BOUNDARIES.md)
-
-**Last updated:** 2026-05-17 — reflects 18-module state
 
 This document defines backend service structure and orchestration boundaries for the current 18-module state. It covers the module service layer, both orchestrators, and the parallel domain service layer.
 

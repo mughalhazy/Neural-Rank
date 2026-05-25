@@ -1,5 +1,7 @@
 ﻿# Frontend Module Feature Mapping
 
+**Last updated:** 2026-05-17 | **Status:** LIVE — consult before implementing or updating any module screen
+
 ## Anchors
 - `ops/MASTER_BUILD_SPEC.md`
 - `ops/MARKET_RESEARCH_PLAYSTORE.md`
@@ -7,8 +9,6 @@
 - `docs/backend/reference/BACKEND_MODULE_BOUNDARIES.md`
 - `docs/frontend/planning/FRONTEND_CONTENT_FULL_SYSTEM.md`
 - `docs/frontend/reference/FRONTEND_BACKEND_CONTENT_MAPPING.md`
-
-**Last updated:** 2026-05-17 | **Status:** LIVE — consult before implementing or updating any module screen
 
 ## Purpose
 This document converts backend module capability into frontend feature surfaces with clear commercial value.

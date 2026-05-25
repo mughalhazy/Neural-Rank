@@ -1,11 +1,11 @@
 # Backend Core Utilities
 
+**Last updated:** 2026-05-25 — updated to seventeen utilities (activation.js, metrics.js, moduleCatalog.js added)
+
 Anchors:
 
 - [BACKEND_MASTER_SPEC.md](BACKEND_MASTER_SPEC.md)
 - [BACKEND_MODULE_BOUNDARIES.md](BACKEND_MODULE_BOUNDARIES.md)
-
-**Last updated:** 2026-05-25 — updated to seventeen utilities (activation.js, metrics.js, moduleCatalog.js added)
 
 This document catalogs the seventeen core utility modules in `backend/src/core/`. These files are shared infrastructure consumed by modules, domains, orchestration, and persistence layers. They do not contain business logic specific to any one module.
 

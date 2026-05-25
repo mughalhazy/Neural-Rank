@@ -1,6 +1,6 @@
 # Backend API Hardening Endpoint Audit Report
 
-**Last updated:** 2026-05-16 | **Status:** ARCHIVE — hardening implementation complete; route count may have grown since audit
+**Last updated:** 2026-05-16 | **Status:** LIVE — active reference; consult before adding new routes to confirm envelope, validation, and actor-identity pattern
 
 ## Scope
 - Issue 10: Backend API Hardening

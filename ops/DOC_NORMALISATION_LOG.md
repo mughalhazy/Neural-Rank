@@ -196,7 +196,7 @@
 | docs/backend/decisions/BACKEND_DOMAIN_SERVICE_ROUTES.md | ADR | `NORMALISED` | Last Updated + Status + Decision/Alternatives/Consequences/Review trigger header block added |
 | docs/backend/decisions/BACKEND_DUAL_CLASSIFIER_DECISION.md | ADR | `NORMALISED` | Last Updated + Status added; Alternatives, Consequences, Review trigger sections added at end |
 | docs/frontend/logs/IMAGE_PROTOCOL.md | ADR (DECISION) | `NORMALISED` | Last Updated + Status added; Review trigger section added |
-| docs/backend/reference/BACKEND_API_HARDENING_ENDPOINT_AUDIT_REPORT.md | Reference spec | `NORMALISED` | Last Updated + Status (ARCHIVE) added |
+| docs/backend/reference/BACKEND_API_HARDENING_ENDPOINT_AUDIT_REPORT.md | Reference spec | `NORMALISED` | Last Updated + Status (LIVE) added; ARCHIVE label corrected post-audit |
 
 ### Conforming docs (no changes required)
 

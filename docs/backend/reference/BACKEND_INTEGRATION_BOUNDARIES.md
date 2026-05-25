@@ -1,11 +1,11 @@
 ﻿# Backend Integration Boundaries
 
+**Last updated:** 2026-05-17 — reflects 18-boundary catalog (5 implemented, 13 stubs)
+
 Anchors:
 
 - `MASTER_PRODUCT_BUILD_SPEC.md` as contained in [ops/MASTER_BUILD_SPEC.md](../../ops/MASTER_BUILD_SPEC.md)
 - [BACKEND_MASTER_SPEC.md](BACKEND_MASTER_SPEC.md)
-
-**Last updated:** 2026-05-17 — reflects 18-boundary catalog (5 implemented, 13 stubs)
 
 This document defines clean backend integration boundaries so external providers and future data sources can be added later without structural rewrite.
 

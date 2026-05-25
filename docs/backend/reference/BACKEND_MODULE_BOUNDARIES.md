@@ -1,11 +1,11 @@
 ﻿# Backend Module Boundaries
 
+**Last updated:** 2026-05-17 — reflects 18-module state
+
 Anchors:
 
 - `MASTER_PRODUCT_BUILD_SPEC.md` as contained in [ops/MASTER_BUILD_SPEC.md](../../ops/MASTER_BUILD_SPEC.md)
 - [BACKEND_MASTER_SPEC.md](BACKEND_MASTER_SPEC.md)
-
-**Last updated:** 2026-05-17 — reflects 18-module state
 
 This document defines explicit backend module boundaries so implementation does not drift, merge modules, or collapse into a monolith. It covers all 18 modules: the original 8 plus the 10 SEO OS expansion modules added 2026-05-15.
 
