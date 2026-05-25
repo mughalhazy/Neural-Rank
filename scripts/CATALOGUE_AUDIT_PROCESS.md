@@ -48,11 +48,12 @@ If a session ends mid-audit:
 | 7 | 61–70 | docs/frontend/reference/ (last 3) + docs/frontend/planning/ + phases (first 1) | **DONE** (2026-05-23) |
 | 8 | 71–80 | docs/frontend/phases/ (last 9) + docs/frontend/archive/ (first 1) | **DONE** (2026-05-23) |
 | 9 | 81–88 | docs/frontend/archive/ (last 6) + logs + app/README.md | **DONE** (2026-05-23) |
+| 10 | 89–90 | scripts/ audit support docs | **DONE** (2026-05-25) |
 
 ---
 
 ## Progress tracker
 
-- Entries done: **88 / 88** — COMPLETE
-- Batches done: **9 / 9** — COMPLETE
-- Last commit: Batch 9 · All 9 batches done (2026-05-23)
+- Entries done: **90 / 90** — COMPLETE
+- Batches done: **10 / 10** — COMPLETE
+- Last commit: Batch 10 · scripts/ audit support docs added (2026-05-25)

@@ -2,11 +2,11 @@
   "meta": {
     "created": "2026-05-23",
     "process": "scripts/CATALOGUE_AUDIT_PROCESS.md",
-    "total": 88,
+    "total": 90,
     "batch_size": 10,
-    "batches_total": 9,
-    "batches_done": 9,
-    "entries_done": 88
+    "batches_total": 10,
+    "batches_done": 10,
+    "entries_done": 90
   },
   "entries": [
     {
@@ -800,6 +800,24 @@
       "done": true,
       "purpose": "Primary entry point for developers and stakeholders opening the Flutter app repository — provides product positioning, module structure, tech stack, design system summary, and Play Store build instructions",
       "description": "SEOSync product overview — MVP/full-suite module list; tech stack table (Flutter/BLoC/go_router/Supabase/Hive/fl_chart); design system summary; primary INPUT→ACTION flow; flutter build appbundle instructions; future expansion notes"
+    },
+    {
+      "id": 89,
+      "path": "scripts/CATALOGUE_AUDIT_PROCESS.md",
+      "status": "ARCHIVE",
+      "batch": 10,
+      "done": true,
+      "purpose": "Records the batch-by-batch methodology that governed the DOC_CATALOGUE Purpose audit — retained as the process authority; read if the audit ever needs to be re-run or extended for new docs",
+      "description": "Audit process doc — column definitions (Purpose vs Description distinction), 9-batch plan with IDs/sections/status, per-batch step sequence, resume protocol for mid-session handoff; all 9 batches DONE 2026-05-23"
+    },
+    {
+      "id": 90,
+      "path": "scripts/CATALOGUE_VERIFICATION_LOG.md",
+      "status": "LOG",
+      "batch": 10,
+      "done": true,
+      "purpose": "Durable evidence log proving every DOC_CATALOGUE Purpose statement was verified by reading the source file in full before verdict was recorded — survives session boundaries; the audit authority for the 88-entry verification",
+      "description": "Verification log — batches 1–9 (entries 1–88); each row records file path, line count read, and VERIFIED/CORRECTED verdict; summary table 88/88 VERIFIED, 0 corrected, 0 pending; completed 2026-05-25"
     }
   ]
 }

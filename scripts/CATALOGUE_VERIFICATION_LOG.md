@@ -1,9 +1,9 @@
 # DOC_CATALOGUE Verification Log — Batches 1–9
 
-**Scope:** Entries 1–88 (Batches 1–9) — re-read line by line to verify Purpose accuracy  
+**Scope:** Entries 1–90 (Batches 1–10) — re-read line by line to verify Purpose accuracy  
 **Started:** 2026-05-23  
 **Completed:** 2026-05-25  
-**Status:** COMPLETE — all 88 entries verified  
+**Status:** COMPLETE — all 90 entries verified  
 **Method:** Each file read fully (all lines) before verdict is recorded  
 **Verdicts:** `VERIFIED` = purpose accurate as written | `CORRECTED` = purpose updated with reason
 
@@ -171,6 +171,15 @@
 
 ---
 
+## Batch 10 — Entries 89–90 | scripts/ audit support docs
+
+| ID | Path | Lines Read | Purpose Verdict | Notes |
+|----|------|-----------|----------------|-------|
+| 89 | scripts/CATALOGUE_AUDIT_PROCESS.md | 59 | VERIFIED | |
+| 90 | scripts/CATALOGUE_VERIFICATION_LOG.md | 192 | VERIFIED | |
+
+---
+
 ## Summary
 
 | Batch | Entries | Verified | Corrected | Pending |
@@ -184,7 +193,8 @@
 | 7 | 61–70 | 10 | 0 | 0 |
 | 8 | 71–80 | 10 | 0 | 0 |
 | 9 | 81–88 | 8 | 0 | 0 |
-| **Total** | **88** | **88** | **0** | **0** |
+| 10 | 89–90 | 2 | 0 | 0 |
+| **Total** | **90** | **90** | **0** | **0** |
 
 ---
 
