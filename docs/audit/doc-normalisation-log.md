@@ -390,26 +390,26 @@
 
 | Action | Files affected | Commit SHA | Status |
 |---|---|---|---|
-| Updated DOC_CATALOGUE.md paths (all 86 renamed entries) | DOC_CATALOGUE.md | pending | DONE |
-| Updated catalogue-audit.json paths (all 92 entries) | scripts/catalogue-audit.json | pending | DONE |
-| git mv — ops/ → docs/ops/ (18 files) | see rename map §docs/ops/ | pending | DONE |
-| git mv — ops/DOC_NORMALISATION_*.md → docs/audit/ (2 files) | doc-normalisation-log.md, doc-normalisation-plan.md | pending | DONE |
-| git mv — scripts/*.md → docs/audit/ (2 files) | catalogue-audit-process.md, catalogue-verification-log.md | pending | DONE |
-| git mv — docs/frontend/phases/ → docs/frontend/deliverables/ (10 files) | see rename map §deliverables | pending | DONE |
-| git mv — backend reference docs (9 files, in-place kebab rename) | see rename map §backend/reference | pending | DONE |
-| git mv — backend decisions ADRs (5 files, renamed + 2 re-keyed) | see rename map §backend/decisions | pending | DONE |
-| git mv — backend implementation docs (10 files) | see rename map §backend/implementation | pending | DONE |
-| git mv — backend archive docs (10 files) | see rename map §backend/archive | pending | DONE |
-| git mv — frontend reference docs (6 files) | see rename map §frontend/reference | pending | DONE |
-| git mv — frontend planning docs (6 files) | see rename map §frontend/planning | pending | DONE |
-| git mv — frontend archive docs (3 files) | see rename map §frontend/archive | pending | DONE |
-| git mv — frontend logs (1 file) | image-protocol.md | pending | DONE |
-| Bulk sed — ops/ path prefix updates (22 patterns) | all .md files | pending | DONE |
-| Bulk sed — backend/frontend SCREAMING_SNAKE filename refs (4 passes) | all .md files | pending | DONE |
-| Updated SYSTEM_SNAPSHOT.md key files table | SYSTEM_SNAPSHOT.md | pending | DONE |
-| Updated CONTRIBUTING.md doc update rules | CONTRIBUTING.md | pending | DONE |
-| Updated README.md tree + key docs table | README.md | pending | DONE |
-| Updated 6 backend reference doc Anchors sections | backend-master-spec.md + 5 others | pending | DONE |
+| Updated DOC_CATALOGUE.md paths (all 86 renamed entries) | DOC_CATALOGUE.md |  1a2cd92 | DONE |
+| Updated catalogue-audit.json paths (all 92 entries) | scripts/catalogue-audit.json |  1a2cd92 | DONE |
+| git mv — ops/ → docs/ops/ (18 files) | see rename map §docs/ops/ |  1a2cd92 | DONE |
+| git mv — ops/DOC_NORMALISATION_*.md → docs/audit/ (2 files) | doc-normalisation-log.md, doc-normalisation-plan.md |  1a2cd92 | DONE |
+| git mv — scripts/*.md → docs/audit/ (2 files) | catalogue-audit-process.md, catalogue-verification-log.md |  1a2cd92 | DONE |
+| git mv — docs/frontend/phases/ → docs/frontend/deliverables/ (10 files) | see rename map §deliverables |  1a2cd92 | DONE |
+| git mv — backend reference docs (9 files, in-place kebab rename) | see rename map §backend/reference |  1a2cd92 | DONE |
+| git mv — backend decisions ADRs (5 files, renamed + 2 re-keyed) | see rename map §backend/decisions |  1a2cd92 | DONE |
+| git mv — backend implementation docs (10 files) | see rename map §backend/implementation |  1a2cd92 | DONE |
+| git mv — backend archive docs (10 files) | see rename map §backend/archive |  1a2cd92 | DONE |
+| git mv — frontend reference docs (6 files) | see rename map §frontend/reference |  1a2cd92 | DONE |
+| git mv — frontend planning docs (6 files) | see rename map §frontend/planning |  1a2cd92 | DONE |
+| git mv — frontend archive docs (3 files) | see rename map §frontend/archive |  1a2cd92 | DONE |
+| git mv — frontend logs (1 file) | image-protocol.md |  1a2cd92 | DONE |
+| Bulk sed — ops/ path prefix updates (22 patterns) | all .md files |  1a2cd92 | DONE |
+| Bulk sed — backend/frontend SCREAMING_SNAKE filename refs (4 passes) | all .md files |  1a2cd92 | DONE |
+| Updated SYSTEM_SNAPSHOT.md key files table | SYSTEM_SNAPSHOT.md |  1a2cd92 | DONE |
+| Updated CONTRIBUTING.md doc update rules | CONTRIBUTING.md |  1a2cd92 | DONE |
+| Updated README.md tree + key docs table | README.md |  1a2cd92 | DONE |
+| Updated 6 backend reference doc Anchors sections | backend-master-spec.md + 5 others |  1a2cd92 | DONE |
 
 **Phase 7 verdict:** COMPLETE — 86 files renamed/moved · 7 unchanged · cross-references swept across all .md files
 

@@ -81,7 +81,7 @@
 
 **Date:** 2026-05-25
 
-- Executed Phase 7 — Naming, Folder Structure & Tree Reorganisation — T4-07 resolved
+- Executed Phase 7 — Naming, Folder Structure & Tree Reorganisation — T4-07 resolved — commit `1a2cd92`
   - 86 files renamed/moved via `git mv`; 7 unchanged (GitHub specials + project anchors)
   - ops/ (18 files) → docs/ops/; ops/DOC_NORMALISATION_*.md → docs/audit/; scripts/*.md → docs/audit/
   - docs/frontend/phases/ → docs/frontend/deliverables/ (10 files)
