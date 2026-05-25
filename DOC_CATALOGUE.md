@@ -1,7 +1,7 @@
 # DOC_CATALOGUE — Neural Rank
 
 All `.md` files in the repository, indexed with purpose and status.
-**Last updated:** 2026-05-25 | **Total documents:** 91 (.md) + 1 (.yaml) | **Purpose audit:** 90 / 92 done — 2 pending (entries 91–92)
+**Last updated:** 2026-05-25 | **Total documents:** 91 (.md) + 1 (.yaml) | **Purpose audit:** 92 / 92 done
 
 ---
 

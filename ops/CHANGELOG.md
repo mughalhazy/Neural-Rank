@@ -5,6 +5,19 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [2026-05-25] — Doc Normalisation Phases 1–5 Executed (T4-01 → T4-05)
+
+### Changed
+- **Phase 1 — Cross-Reference Integrity:** 10 broken links fixed across 8 docs; all 6 backend reference docs had `../../product/ops/MASTER_BUILD_SPEC.md` → `../../ops/MASTER_BUILD_SPEC.md`; `FRONTEND_SCREEN_ARCHETYPES.md` 2 links fixed; `FRONTEND_PHASE_INDEX.md` 2 links fixed
+- **Phase 2 — Status Flag Audit:** 3 docs reclassified LIVE → ARCHIVE in DOC_CATALOGUE (`ops/GAP_REGISTER.md`, `ops/SEO_OS_BACKEND_GAP_FILL_REPORT.md`, `ops/SEO_OS_DELTA_ANALYSIS_REPORT.md`)
+- **Phase 3 — Stale Content:** `docs/backend/reference/BACKEND_CORE_UTILITIES.md` corrected "fourteen" → "seventeen"; 3 new sections added for `activation.js`, `metrics.js`, `moduleCatalog.js`
+- **Phase 4 — Overlap:** No edits required; `MASTER_BUILD_SPEC.md` supersession already documented in DOC_CATALOGUE
+- **Phase 5 — Completeness:** `docs/frontend/planning/FRONTEND_PHASE_INDEX.md` filled — Phase 3B (`PHASE_03_PATTERNS_LANGUAGE_AND_SYSTEM.md`) and Phase 4B (`PHASE_04_IMPLEMENTATION_BLUEPRINT.md`) entries added
+- `ops/REBUILD_PLAN.md` — T4-01 through T4-05 marked resolved
+- `ops/DOC_NORMALISATION_LOG.md` — all 5 phases recorded with full evidence
+
+---
+
 ## [2026-05-25] — Doc Normalisation Plan Introduced (T4)
 
 ### Added

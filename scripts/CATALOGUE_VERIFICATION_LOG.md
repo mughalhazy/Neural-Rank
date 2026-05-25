@@ -1,9 +1,9 @@
-# DOC_CATALOGUE Verification Log — Batches 1–9
+# DOC_CATALOGUE Verification Log — Batches 1–11
 
-**Scope:** Entries 1–90 (Batches 1–10) — re-read line by line to verify Purpose accuracy  
+**Scope:** Entries 1–92 (Batches 1–11) — re-read line by line to verify Purpose accuracy  
 **Started:** 2026-05-23  
 **Completed:** 2026-05-25  
-**Status:** COMPLETE — all 90 entries verified  
+**Status:** COMPLETE — all 92 entries verified  
 **Method:** Each file read fully (all lines) before verdict is recorded  
 **Verdicts:** `VERIFIED` = purpose accurate as written | `CORRECTED` = purpose updated with reason
 
@@ -180,6 +180,15 @@
 
 ---
 
+## Batch 11 — Entries 91–92 | ops/ normalisation plan + log
+
+| ID | Path | Lines Read | Purpose Verdict | Notes |
+|----|------|-----------|----------------|-------|
+| 91 | ops/DOC_NORMALISATION_PLAN.md | 350 | VERIFIED | |
+| 92 | ops/DOC_NORMALISATION_LOG.md | 197 | VERIFIED | |
+
+---
+
 ## Summary
 
 | Batch | Entries | Verified | Corrected | Pending |
@@ -194,7 +203,8 @@
 | 8 | 71–80 | 10 | 0 | 0 |
 | 9 | 81–88 | 8 | 0 | 0 |
 | 10 | 89–90 | 2 | 0 | 0 |
-| **Total** | **90** | **90** | **0** | **0** |
+| 11 | 91–92 | 2 | 0 | 0 |
+| **Total** | **92** | **92** | **0** | **0** |
 
 ---
 

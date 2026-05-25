@@ -824,18 +824,18 @@
       "path": "ops/DOC_NORMALISATION_PLAN.md",
       "status": "LIVE",
       "batch": 11,
-      "done": false,
-      "purpose": "",
-      "description": ""
+      "done": true,
+      "purpose": "Master plan for 8-phase doc normalisation — defines methodology, batch strategy, verdict types, session resumption protocol, and completion criteria for all phases",
+      "description": "Phase 1–8 methodology specs; 8-step session resumption protocol; per-phase: method, verdict types, batch strategy, cross-references to log; Phase 7 freeze-before-rename rule; completion criteria"
     },
     {
       "id": 92,
       "path": "ops/DOC_NORMALISATION_LOG.md",
       "status": "LOG",
       "batch": 11,
-      "done": false,
-      "purpose": "",
-      "description": ""
+      "done": true,
+      "purpose": "Durable execution log for doc normalisation — records phase status, per-doc verdicts, Phase 7 rename map, and session resumption anchor across all 8 phases",
+      "description": "Phase 1–8 status tables (phases 1–5 DONE, 6–8 PENDING); legend for all verdict types; summary table; Phase 7 rename map section (pending); how-to-resume instructions at top"
     }
   ]
 }
