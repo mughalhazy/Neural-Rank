@@ -5,6 +5,29 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [2026-05-25] — Doc Normalisation Phase 6 Audit Fixes (commit `90c7dfc`)
+
+### Fixed
+- `docs/backend/reference/BACKEND_API_HARDENING_ENDPOINT_AUDIT_REPORT.md` — Status corrected ARCHIVE → LIVE (catalogue classifies it LIVE; active reference before adding routes)
+- `docs/frontend/reference/FRONTEND_MODULE_FEATURE_MAPPING.md` — Last Updated moved from line 11 to line 3 (was placed after ## Anchors block)
+- 6 Batch A backend reference docs — Last Updated moved from lines 8–9 (after Anchors block) to line 3 (immediately after title) for consistency with all other normalised docs
+- `ops/DOC_NORMALISATION_LOG.md` — Batch E note corrected from "(ARCHIVE)" to "(LIVE)"
+
+---
+
+## [2026-05-25] — Doc Normalisation Phase 6 Executed (T4-06, commit `cdd50fd`)
+
+### Changed
+- **Batch A — Backend reference (6 docs):** Last Updated added to `BACKEND_MODULE_BOUNDARIES.md`, `BACKEND_ACTIVATION_AND_GATING.md`, `BACKEND_SERVICES_AND_ORCHESTRATION.md`, `BACKEND_DATA_AND_PERSISTENCE.md`, `BACKEND_CORE_UTILITIES.md`, `BACKEND_INTEGRATION_BOUNDARIES.md`
+- **Batch B — Ops docs (5 docs):** Structural sections added — Scope to `RUNBOOK.md`; Purpose to `SLO.md`; Purpose to `PRODUCT_SEO_OS_BUILD_PLAN.md`; Status + Last Updated + Next steps to `SYSTEMATIC_UI_ARCHITECTURE.md`; How to use to `BACKEND_GAP_ANALYSIS_2026_05_16.md`
+- **Batch C — Frontend reference (6 docs):** Last Updated + Status added to `FRONTEND_DESIGN_LANGUAGE.md`, `FRONTEND_DESIGN_SYSTEM.md`, `CURRENT_UI_BASELINE.md`, `FRONTEND_MICROCOPY_RULES.md`, `FRONTEND_BACKEND_CONTENT_MAPPING.md`, `FRONTEND_MODULE_FEATURE_MAPPING.md`
+- **Batch D — Frontend planning (6 docs):** Last Updated + Status added to `FRONTEND_MASTER_PLAN.md`, `FRONTEND_SCREEN_ARCHETYPES.md`, `FRONTEND_BACKEND_CAPABILITY_AUDIT.md`, `FRONTEND_CAPABILITY_TO_FEATURE_WORKFLOW_MAP.md`, `FRONTEND_CONTENT_FULL_SYSTEM.md`, `FRONTEND_PHASE_INDEX.md`
+- **Batch E — ADR/decision (4 docs):** Formal Decision/Alternatives/Consequences/Review-trigger sections added to `BACKEND_DOMAIN_SERVICE_ROUTES.md`, `BACKEND_DUAL_CLASSIFIER_DECISION.md`, `IMAGE_PROTOCOL.md`; Last Updated + Status added to `BACKEND_API_HARDENING_ENDPOINT_AUDIT_REPORT.md`
+- `ops/REBUILD_PLAN.md` — T4-06 marked resolved (6/8 T4 items done)
+- `ops/DOC_NORMALISATION_LOG.md` — Phase 6 section filled with full batch evidence tables
+
+---
+
 ## [2026-05-25] — Doc Normalisation Phases 1–5 Executed (T4-01 → T4-05)
 
 ### Changed

@@ -81,11 +81,15 @@
 
 **Date:** 2026-05-25
 
-- Executed Phase 6 — Structural Normalisation: 27 docs normalised in 5 batches (A–E)
+- Executed Phase 6 — Structural Normalisation: 27 docs normalised in 5 batches (A–E) — commit `cdd50fd`
   - Batch A: 6 backend reference docs — Last Updated added
   - Batch B: 5 ops docs — Scope / Purpose / Status / How to use sections added
   - Batch C: 6 frontend reference docs — Last Updated + Status added
   - Batch D: 6 frontend planning docs — Last Updated + Status added
   - Batch E: 4 ADR/decision docs — formal ADR sections added (Decision, Alternatives, Consequences, Review trigger)
-- DOC_NORMALISATION_LOG.md Phase 6 section filled; REBUILD_PLAN.md T4-06 marked resolved
+- Phase 6 audit run; 3 findings fixed — commit `90c7dfc`
+  - F1: BACKEND_API_HARDENING_ENDPOINT_AUDIT_REPORT.md Status ARCHIVE → LIVE
+  - F2: FRONTEND_MODULE_FEATURE_MAPPING.md Last Updated moved to line 3
+  - F3: 6 Batch A docs Last Updated moved to line 3
+- DOC_NORMALISATION_LOG.md, REBUILD_PLAN.md, CHANGELOG.md, PROGRESS.md all current
 - T4: 6 resolved · 2 open (T4-07 Phase 7 rename/reorg · T4-08 Phase 1 re-run)

@@ -8,11 +8,32 @@
 - backend modules: 18 total — 17 default-active, 1 opt-in (`local_seo`)
 - backend QC: Phase 1 `10/10` · Phase 2 `60/60 PASS` · tests `30/30` · coverage 85%
 - backend freeze status: Phase 1 (8 modules) FROZEN — Phase 2 (10 modules) DEPLOYED
-- doc health status: IN PROGRESS — normalisation phases 1–5 done 2026-05-25 · 92 docs · DOC_CATALOGUE purpose audit complete (92/92 entries, 0 corrections) · phases 6–7 pending
+- doc health status: IN PROGRESS — normalisation phases 1–6 done 2026-05-25 · 93 docs · DOC_CATALOGUE purpose audit complete (92/92 entries, 0 corrections) · phase 7 pending
 - workspace structure: restructured 2026-05-18 (4 folder renames) + 2026-05-21 (ops/ folder, docs/product/ + docs/backend/analysis/ removed)
-- REBUILD_PLAN: T1 complete (18/18) · T2 complete (23/26, 3 owner-pending) · T3 in progress (25/33 resolved, 8 owner-pending, 0 open) · T4 in progress (5/8 resolved, 3 open)
+- REBUILD_PLAN: T1 complete (18/18) · T2 complete (23/26, 3 owner-pending) · T3 in progress (25/33 resolved, 8 owner-pending, 0 open) · T4 in progress (6/8 resolved, 2 open)
 
 ## Core Milestones Achieved
+
+### 17. Doc Normalisation — Phase 6 Structural Normalisation (2026-05-25)
+
+27 docs normalised across 5 batches. 66 docs assessed and confirmed conforming.
+
+| Batch | Scope | Action |
+|---|---|---|
+| A | 6 backend reference docs | Last Updated added (line 3) |
+| B | 5 ops docs | Scope / Purpose / Status / How to use sections added |
+| C | 6 frontend reference docs | Last Updated + Status added (line 3) |
+| D | 6 frontend planning docs | Last Updated + Status added (line 3) |
+| E | 3 ADR docs + 1 audit report | Formal Decision/Alternatives/Consequences/Review-trigger sections added |
+
+Post-commit audit found 3 issues — all corrected in `90c7dfc`:
+- BACKEND_API_HARDENING_ENDPOINT_AUDIT_REPORT.md Status ARCHIVE → LIVE
+- FRONTEND_MODULE_FEATURE_MAPPING.md Last Updated repositioned to line 3
+- 6 Batch A docs Last Updated repositioned to line 3
+
+T4-06 resolved. T4 total: 6/8 resolved · 2 open.
+
+---
 
 ### 16. DOC_CATALOGUE Purpose Verification — Batches 1–6 (2026-05-23)
 
