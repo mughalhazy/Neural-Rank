@@ -8,15 +8,15 @@ const integrationCatalog = {
   },
   content_listing_insights: {
     moduleKey: "content_listing_insights",
-    adapterName: "contentListingInsightsAdapterBoundary",
+    adapterName: "contentListingInsightsAdapter",
     supportsCollection: true,
-    isImplemented: false,
+    isImplemented: true,
   },
   keyword_analysis: {
     moduleKey: "keyword_analysis",
-    adapterName: "keywordAnalysisAdapterBoundary",
+    adapterName: "keywordAnalysisAdapter",
     supportsCollection: true,
-    isImplemented: false,
+    isImplemented: true,
   },
   rank_tracking: {
     moduleKey: "rank_tracking",
@@ -26,15 +26,15 @@ const integrationCatalog = {
   },
   competitor_analysis: {
     moduleKey: "competitor_analysis",
-    adapterName: "competitorAnalysisAdapterBoundary",
+    adapterName: "competitorAnalysisAdapter",
     supportsCollection: true,
-    isImplemented: false,
+    isImplemented: true,
   },
   optimization_layer: {
     moduleKey: "optimization_layer",
-    adapterName: "optimizationLayerAdapterBoundary",
+    adapterName: "optimizationLayerAdapter",
     supportsCollection: true,
-    isImplemented: false,
+    isImplemented: true,
   },
   creative_messaging_layer: {
     moduleKey: "creative_messaging_layer",
@@ -59,9 +59,9 @@ const integrationCatalog = {
   },
   on_page_seo_scorer: {
     moduleKey: "on_page_seo_scorer",
-    adapterName: "onPageSeoScorerAdapterBoundary",
+    adapterName: "onPageSeoScorerAdapter",
     supportsCollection: true,
-    isImplemented: false,
+    isImplemented: true,
   },
   backlink_intelligence: {
     moduleKey: "backlink_intelligence",
@@ -71,15 +71,15 @@ const integrationCatalog = {
   },
   eeat_signals: {
     moduleKey: "eeat_signals",
-    adapterName: "eeatSignalsAdapterBoundary",
+    adapterName: "eeatSignalsAdapter",
     supportsCollection: true,
-    isImplemented: false,
+    isImplemented: true,
   },
   search_intent_classifier: {
     moduleKey: "search_intent_classifier",
-    adapterName: "searchIntentClassifierAdapterBoundary",
+    adapterName: "searchIntentClassifierAdapter",
     supportsCollection: true,
-    isImplemented: false,
+    isImplemented: true,
   },
   serp_feature_analyzer: {
     moduleKey: "serp_feature_analyzer",
@@ -89,15 +89,15 @@ const integrationCatalog = {
   },
   topical_authority: {
     moduleKey: "topical_authority",
-    adapterName: "topicalAuthorityAdapterBoundary",
+    adapterName: "topicalAuthorityAdapter",
     supportsCollection: true,
-    isImplemented: false,
+    isImplemented: true,
   },
   site_architecture: {
     moduleKey: "site_architecture",
-    adapterName: "siteArchitectureAdapterBoundary",
+    adapterName: "siteArchitectureAdapter",
     supportsCollection: true,
-    isImplemented: false,
+    isImplemented: true,
   },
   analytics_integration: {
     moduleKey: "analytics_integration",

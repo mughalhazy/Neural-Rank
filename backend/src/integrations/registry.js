@@ -1,5 +1,25 @@
 const { integrationCatalog = {} } = require("./catalog");
 const { createProviderAdapter } = require("../core/createProviderAdapter");
+const adapterImplementations = require("./adapters");
+
+// Maps each module key to its concrete adapter implementation.
+// Modules not listed here fall back to createProviderAdapter (stub).
+const ADAPTER_MAP = {
+  rank_tracking: adapterImplementations.googleSearchConsole,
+  technical_seo_audit: adapterImplementations.pageSpeedInsights,
+  backlink_intelligence: adapterImplementations.backlinkProvider,
+  serp_feature_analyzer: adapterImplementations.serpProvider,
+  analytics_integration: adapterImplementations.googleAnalytics4,
+  keyword_analysis: adapterImplementations.keywordAnalysis,
+  search_intent_classifier: adapterImplementations.searchIntentClassifier,
+  content_listing_insights: adapterImplementations.contentListingInsights,
+  on_page_seo_scorer: adapterImplementations.onPageSeoScorer,
+  eeat_signals: adapterImplementations.eeatSignals,
+  site_architecture: adapterImplementations.siteArchitecture,
+  topical_authority: adapterImplementations.topicalAuthority,
+  competitor_analysis: adapterImplementations.competitorAnalysis,
+  optimization_layer: adapterImplementations.optimizationLayer,
+};
 
 function resolveIntegrationSource(context = {}) {
   return (
@@ -93,24 +113,21 @@ function normalizeRuntimeAdapter(moduleKey, runtimeAdapter, catalogEntry = {}) {
 function getModuleAdapter(moduleKey, context = {}) {
   const integrationSource = resolveIntegrationSource(context);
   const catalogEntry = integrationCatalog[moduleKey];
+
+  // 1. Runtime override (highest priority — allows per-request injection)
   const runtimeAdapter = normalizeRuntimeAdapter(
     moduleKey,
     integrationSource[moduleKey],
     catalogEntry,
   );
+  if (runtimeAdapter) return runtimeAdapter;
 
-  if (runtimeAdapter) {
-    return runtimeAdapter;
-  }
+  // 2. Concrete adapter implementation
+  if (ADAPTER_MAP[moduleKey]) return ADAPTER_MAP[moduleKey];
 
-  if (!catalogEntry) {
-    return null;
-  }
-
-  return createProviderAdapter({
-    moduleKey,
-    ...catalogEntry,
-  });
+  // 3. Stub (returns integration_incomplete / integration_not_connected)
+  if (!catalogEntry) return null;
+  return createProviderAdapter({ moduleKey, ...catalogEntry });
 }
 
 function getIntegrationRegistry(context = {}) {
