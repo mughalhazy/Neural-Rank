@@ -318,7 +318,7 @@ These do not block launch but must be resolved before public scale.
 |----|---------|---------|-----|
 | P2-1 | ~~No `.env.example`~~ **RESOLVED (2026-05-18)** — `.env.example` created documenting all env vars; expanded 2026-05-19 with `NODE_ENV`, `ALLOWED_ORIGIN`, `TRUSTED_PROXY_COUNT` (T1-04, T1-09, T1-10, T1-14) | root | ✅ |
 | P2-2 | ~~No database backup strategy~~ **RESOLVED (2026-05-19)** — `npm run db:dump` script added; backup procedure documented in `README.md` (Operations section) and `RUNBOOK.md` (Scenario 7); Supabase Pro PITR noted as upgrade path (T3-27) | none | ✅ |
-| P2-3 | ~~No API versioning strategy~~ **RESOLVED (2026-05-19)** — all 26 routes under `/v1/`; legacy paths redirect 301 with `Deprecation: true`; `/v1/openapi.json` + `/v1/docs` added (T2-02, T2-06) | `server.js` | ✅ |
+| P2-3 | ~~No API versioning strategy~~ **RESOLVED (2026-05-19)** — all 25 routes under `/v1/`; legacy paths redirect 301 with `Deprecation: true`; `/v1/openapi.json` + `/v1/docs` added (T2-02, T2-06) | `server.js` | ✅ |
 | P2-4 | Dual intent classifiers undocumented for future integrators | `docs/backend/decisions/adr-005-dual-classifier.md` | Already has a decision doc — add explicit warning about not exposing both in a single aggregated response |
 | P2-5 | ~~`assertModuleCatalogIntegrity()` is unidirectional~~ **RESOLVED (2026-05-19)** — reverse check added: registry keys not in either activation set raise an error (T2-26) | `core/activation.js` | ✅ |
 | P2-6 | No Play Store assets | `app/` | Create branded app icon (1024×1024), splash screen, and privacy policy URL before submission |

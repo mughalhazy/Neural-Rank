@@ -4,7 +4,7 @@
 
 **Decision:** Expose all four domain services via direct HTTP routes under `/v1/` once identity infrastructure matures. Original routeless design was intentional and is preserved for historical context.
 **Alternatives considered:** Keep domain services routeless and route all access through orchestration modules — rejected when frontend integration required direct domain access.
-**Consequences:** 26 active routes (as of 2026-05-15); domain services are now first-class HTTP actors; any new domain must follow the same route versioning contract.
+**Consequences:** 25 active routes (as of 2026-05-15); domain services are now first-class HTTP actors; any new domain must follow the same route versioning contract.
 **Review trigger:** A new domain service is added, an existing domain route is deprecated, or the identity/authentication layer changes the request scoping contract.
 
 Anchors:
@@ -20,7 +20,7 @@ This document describes the four domain services and their current HTTP route ex
 
 ## Current HTTP Route Inventory (server.js)
 
-All 26 routes are versioned under `/v1/`. Legacy unversioned paths redirect 301 with `Deprecation: true`.
+All 25 routes are versioned under `/v1/`. Legacy unversioned paths redirect 301 with `Deprecation: true`.
 
 | Method | Path | Description |
 |---|---|---|

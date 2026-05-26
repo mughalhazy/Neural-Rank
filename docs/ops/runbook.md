@@ -20,16 +20,16 @@ Stack: Render free tier (Node.js) + Supabase (Postgres). Covers all expected fai
 
 **Resolution:**
 1. This is expected on free tier. Upgrade to Render Starter ($7/month) to eliminate spin-down.
-2. To mitigate: configure UptimeRobot (T2-17) to ping `/health` every 5 minutes — prevents spin-down and keeps Supabase from pausing.
+2. To mitigate: configure UptimeRobot (T2-17) to ping `/v1/health` every 5 minutes — prevents spin-down and keeps Supabase from pausing.
 3. If UptimeRobot is already configured and latency still occurs: check Render logs for `db_connect_failed` which would indicate DB cold-start adding to the delay.
 
-**Note:** The `/health` DB probe (`SELECT 1`) also prevents Supabase from pausing after 7 days of inactivity. **Do not disable the UptimeRobot monitor.**
+**Note:** The `/v1/health` DB probe (`SELECT 1`) also prevents Supabase from pausing after 7 days of inactivity. **Do not disable the UptimeRobot monitor.**
 
 ---
 
 ## Scenario 2 — DB unreachable (`/health` returns 503)
 
-**Symptom:** `GET /health` returns `{ "data": { "deployable": false, "checks": { "db": "fail" } } }` with HTTP 503.
+**Symptom:** `GET /v1/health` returns `{ "data": { "deployable": false, "checks": { "db": "fail" } } }` with HTTP 503.
 
 **Cause:** Supabase DB is paused, unreachable, or connection pool exhausted.
 
@@ -38,7 +38,7 @@ Stack: Render free tier (Node.js) + Supabase (Postgres). Covers all expected fai
 2. Supabase pauses free tier projects after 7 days of inactivity. UptimeRobot pings should prevent this. If UptimeRobot was disabled, resume manually.
 3. If not paused: check Render logs (`Logs` tab in Render dashboard) for `db_connect_failed` with a reason string.
 4. If reason is `too many connections`: the pool (max 5) is exhausted. Restart the Render service via Render dashboard → Manual Deploy → `Restart`.
-5. After resume: `GET /health` should return `{ "checks": { "db": "pass" } }` within 30 seconds.
+5. After resume: `GET /v1/health` should return `{ "checks": { "db": "pass" } }` within 30 seconds.
 
 **When DB is down:** The server continues to run in in-memory mode. Execution data created during the outage is NOT persisted — it is lost on restart.
 
@@ -80,7 +80,7 @@ Stack: Render free tier (Node.js) + Supabase (Postgres). Covers all expected fai
 2. Click **Manual Deploy** → **Deploy latest commit** (re-runs build + start).
 3. Or use the Render API: `curl -X POST https://api.render.com/v1/services/<serviceId>/deploys -H "Authorization: Bearer <render-api-key>"`.
 4. Monitor the deploy logs for `db_connected` or `db_skipped` to confirm DB status.
-5. Verify with `GET /health` returning `{ "deployable": true }`.
+5. Verify with `GET /v1/health` returning `{ "deployable": true }`.
 
 ---
 

@@ -98,7 +98,7 @@ Neural Rank/
 | Unified Workflow Layer | ✅ |
 | Local SEO | opt-in |
 
-### API surface (27 routes — all under `/v1/`)
+### API surface (25 routes — all under `/v1/`)
 
 All routes are versioned under `/v1/`. Legacy unversioned paths (e.g. `/health`) redirect 301 → `/v1/health`.
 
@@ -120,7 +120,8 @@ All routes are versioned under `/v1/`. Legacy unversioned paths (e.g. `/health`)
 | `GET /v1/execution/audit-logs` | Audit log |
 | `GET /v1/measurement/metrics` | Metric source registry |
 | `POST /v1/measurement/snapshots` | Record baseline / post-change snapshot |
-| `POST/GET /v1/measurement/attributions` | Attribution links |
+| `POST /v1/measurement/attributions` | Record attribution link |
+| `GET /v1/measurement/attributions/:id` | Get attribution by ID |
 | `POST /v1/technical-operations/audit` | Source HTML audit |
 | `POST /v1/search-intelligence/classify` | Intent classification |
 | `POST /v1/search-intelligence/analyze` | Full SERP query analysis |

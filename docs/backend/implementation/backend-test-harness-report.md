@@ -52,4 +52,4 @@
 - critical P0 backend flows are covered
 
 ## Notes
-- `typecheck` and `lint` scripts are still not available in the current [package.json](../../../package.json)
+- `lint` script added 2026-05-18: `eslint backend/src --ext .js` wired into the `ci` script (P1-11 resolved). `typecheck` is not available (project is plain JS, no TypeScript).

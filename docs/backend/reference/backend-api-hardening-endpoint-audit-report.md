@@ -118,8 +118,8 @@
   - validated: request body schema
   - auditable mutation: yes
   - envelope: yes
-- `GET /v1/measurement/attributions`
-  - validated: method + pagination params
+- `GET /v1/measurement/attributions/:attributionId`
+  - validated: method only
   - auditable mutation: no
   - envelope: yes
 - `POST /v1/technical-operations/audit`
@@ -150,6 +150,10 @@
   - validated: method only
   - auditable mutation: no
   - envelope: no (raw HTML)
+- `GET /v1/metrics`
+  - validated: method only
+  - auditable mutation: no
+  - envelope: no (Prometheus text format)
 
 ## Notes
 - no raw stack traces are exposed through API responses

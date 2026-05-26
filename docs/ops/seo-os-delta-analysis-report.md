@@ -21,11 +21,11 @@ Evidence anchors used most heavily:
 - [backend/src/modules/competitor-analysis/analysis.js](../../backend/src/modules/competitor-analysis/analysis.js)
 - [backend/src/modules/optimization-layer/analysis.js](../../backend/src/modules/optimization-layer/analysis.js)
 - [backend/src/modules/unified-workflow-layer/analysis.js](../../backend/src/modules/unified-workflow-layer/analysis.js)
-- [ui/lib/demo_data/app_demo_data.dart](../../ui/lib/demo_data/app_demo_data.dart)
-- [ui/lib/core/models/module_registry.dart](../../ui/lib/core/models/module_registry.dart)
-- [ui/lib/core/constants/module_constants.dart](../../ui/lib/core/constants/module_constants.dart)
-- [ui/lib/features/dashboard/dashboard_screen.dart](../../ui/lib/features/dashboard/dashboard_screen.dart)
-- [ui/lib/features/settings/settings_screen.dart](../../ui/lib/features/settings/settings_screen.dart)
+- `ui/lib/demo_data/app_demo_data.dart` *(deleted — ui/ restructured to app/)*
+- `ui/lib/core/models/module_registry.dart` *(deleted — ui/ restructured to app/)*
+- `ui/lib/core/constants/module_constants.dart` *(deleted — ui/ restructured to app/)*
+- `ui/lib/features/dashboard/dashboard_screen.dart` *(deleted — ui/ restructured to app/)*
+- `ui/lib/features/settings/settings_screen.dart` *(deleted — ui/ restructured to app/)*
 - [supabase/migrations/20260422020600_backend_foundation.sql](../../supabase/migrations/20260422020600_backend_foundation.sql)
 - [docs/backend/reference/backend-master-spec.md](../backend/reference/backend-master-spec.md)
 
@@ -199,7 +199,7 @@ Percentages below are estimated from counted implemented items versus the listed
 - Implemented items:
   - none as runtime business intelligence
 - Partial items:
-  - demo/frontend copy references business framing, value, trust, and conversion in [ui/lib/demo_data/app_demo_data.dart](../../ui/lib/demo_data/app_demo_data.dart)
+  - demo/frontend copy references business framing, value, trust, and conversion in `ui/lib/demo_data/app_demo_data.dart` *(deleted — ui/ restructured to app/)*
   - keyword opportunity and review severity heuristics loosely imply business value, but no business model exists
 - Missing items:
   - revenue pages
@@ -216,9 +216,9 @@ Percentages below are estimated from counted implemented items versus the listed
 ### H. Product / UX Layer
 - Implemented: `30%`
 - Implemented items:
-  - multiple role-like module screens exist in Flutter under [ui/lib/features](../../ui/lib/features)
-  - priority-first dashboard copy exists in [dashboard_screen.dart](../../ui/lib/features/dashboard/dashboard_screen.dart)
-  - opportunity queue/workflow language exists in [app_demo_data.dart](../../ui/lib/demo_data/app_demo_data.dart)
+  - multiple role-like module screens exist in Flutter under `ui/lib/features` *(deleted — ui/ restructured to app/)*
+  - priority-first dashboard copy exists in `dashboard_screen.dart` *(deleted — ui/ restructured to app/)*
+  - opportunity queue/workflow language exists in `app_demo_data.dart` *(deleted — ui/ restructured to app/)*
   - non-technical summaries are strongly represented in frontend copy
 - Partial items:
   - mission-based workflows exist as static content, not real workflow execution
@@ -229,7 +229,7 @@ Percentages below are estimated from counted implemented items versus the listed
   - client-ready reporting
   - live opportunity queue connected to backend state
 - UNCLEAR:
-  - self-serve usability under real data is UNCLEAR because screens are driven by [ui/lib/demo_data/app_demo_data.dart](../../ui/lib/demo_data/app_demo_data.dart), not backend APIs
+  - self-serve usability under real data is UNCLEAR because screens are driven by `ui/lib/demo_data/app_demo_data.dart` *(deleted — ui/ restructured to app/)*, not backend APIs
 
 ### I. Governance / Memory Layer
 - Implemented: `0%`
@@ -278,8 +278,8 @@ Percentages below are estimated from counted implemented items versus the listed
 - Implementation dependency: high
 - Safety risk: low
 - Evidence:
-  - feature screens import [app_demo_data.dart](../../ui/lib/demo_data/app_demo_data.dart) directly
-  - [dashboard_screen.dart](../../ui/lib/features/dashboard/dashboard_screen.dart) and [settings_screen.dart](../../ui/lib/features/settings/settings_screen.dart) render static content only
+  - feature screens import `app_demo_data.dart` *(deleted — ui/ restructured to app/)* directly
+  - `dashboard_screen.dart` *(deleted — ui/ restructured to app/)* and `settings_screen.dart` *(deleted — ui/ restructured to app/)* render static content only
 
 ### P0. Search/site/technical intelligence is far below target model
 - Commercial impact: high
@@ -306,7 +306,7 @@ Percentages below are estimated from counted implemented items versus the listed
 - Safety risk: medium
 - Evidence:
   - backend runtime activates all eight modules in [core/activation.js](../../backend/src/core/activation.js)
-  - frontend still hardcodes gated modules in [module_registry.dart](../../ui/lib/core/models/module_registry.dart) and [module_constants.dart](../../ui/lib/core/constants/module_constants.dart)
+  - frontend still hardcodes gated modules in `module_registry.dart` *(deleted — ui/ restructured to app/)* and `module_constants.dart` *(deleted — ui/ restructured to app/)*
   - backend master spec still says built inactive in [backend-master-spec.md](../backend/reference/backend-master-spec.md)
 
 ## 4. Architecture Findings
@@ -346,7 +346,7 @@ Percentages below are estimated from counted implemented items versus the listed
 
 ## 5. UX Findings
 - User-friendly:
-  - frontend copy is non-technical and commercially framed in [ui/lib/demo_data/app_demo_data.dart](../../ui/lib/demo_data/app_demo_data.dart)
+  - frontend copy is non-technical and commercially framed in `ui/lib/demo_data/app_demo_data.dart` *(deleted — ui/ restructured to app/)*
   - screens are structured to lead with action-oriented language
 - Semi-technical:
   - module-level outputs are still exposed as insight/priority/action payloads with backend-centric naming

@@ -77,19 +77,20 @@
 
 ## Last Session
 
-**Date:** 2026-05-26
+**Date:** 2026-05-26 (alignment sweep)
 
-- Executed Phase 1 Re-run — Final Cross-Reference Verification — T4-08 resolved
-  - Full link scan across all 93 docs; 21 docs had broken links; 20 fully fixed; 1 flagged (seo-os-delta, 16 ui/ links pointing to deleted directory — per Phase 1 methodology)
-  - Fixed Phase 7 regressions: master-build-spec (1 link), mvp-to-full-suite-rollout (1 link), progress.md (~30 links)
-  - Fixed implementation/reference docs: 9 docs with `/D:/Neural%20Rank/` absolute paths → `../../../` relative
-  - Fixed archive docs: 6 docs with `</D:/Neural Rank/...>` angle-bracket absolute paths → proper relative paths
-  - Fixed ops docs: seo-os-backend-gap-fill-report (~40 links), seo-os-delta-analysis-report (31 angle-bracket links)
-  - **Doc normalisation COMPLETE — all 8 phases done**
+**Route count corrected to 25** across 7 docs (README, adr-004 × 2, DOC_CATALOGUE × 4, production-readiness-gaps):
+- README route table: split merged `POST/GET /v1/measurement/attributions` into two correct rows
+- backend-api-hardening-endpoint-audit-report: fixed attributions path + added missing `/v1/metrics` entry
+- runbook: 4 bare `/health` → `/v1/health`
+- backend-test-harness-report: stale lint note corrected
+- seo-os-delta-analysis-report: 16 broken ui/ links → prose (prior session carry-over)
+
+**Verified CLEAN — Track 1 (7 backend LIVE docs), Track 3 (4 ops LIVE docs), Track 2 (5 frontend docs)**
+
+**Previous session (2026-05-26 session 1):**
+- Executed Phase 1 Re-run — T4-08 resolved; **Doc normalisation COMPLETE**
 - T4: 8 resolved · 0 open — Tier 4 fully closed
 
 **Previous session (2026-05-25):**
-- Phase 7 — Naming, Folder Structure & Tree Reorganisation — T4-07 resolved — commit `1a2cd92`
-  - 86 files renamed/moved via `git mv`; 7 unchanged (GitHub specials + project anchors)
-  - Cross-reference sweep committed — `0e5dfe9` — 16 docs updated
-- T4: 7 resolved · 1 open (T4-08 Phase 1 re-run)
+- Phase 7 — 86 files renamed/moved via `git mv` — T4-07 resolved — commits `1a2cd92` + `0e5dfe9`

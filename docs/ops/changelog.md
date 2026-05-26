@@ -5,6 +5,23 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [2026-05-26] — Alignment Sweep: Backend, Ops, and Frontend Docs vs Code
+
+### Fixed
+- **Route count corrected to 25** in README.md (was 27), adr-004 (was 26 × 2), DOC_CATALOGUE OPENAPI entry (was 27), DOC_CATALOGUE README entry (was 27), DOC_CATALOGUE hardening entry (was 27 × 2), production-readiness-gaps.md P2-3 (was 26)
+- **README route table:** split merged `POST/GET /v1/measurement/attributions` row into two correct rows (`POST /v1/measurement/attributions` + `GET /v1/measurement/attributions/:id`)
+- **backend-api-hardening-endpoint-audit-report.md:** fixed `GET /v1/measurement/attributions` → `GET /v1/measurement/attributions/:attributionId`; added missing `GET /v1/metrics` (Prometheus) entry
+- **runbook.md:** corrected 4 bare `/health` references to canonical `/v1/health`
+- **backend-test-harness-report.md:** corrected stale note claiming lint unavailable (ESLint added 2026-05-18)
+- **seo-os-delta-analysis-report.md:** 16 broken `ui/lib/` markdown links converted to prose with deletion note (carried over from Phase 1 re-run session)
+
+### Verified CLEAN (no changes needed)
+- Track 1 backend LIVE docs: CONTRIBUTING.md, backend-activation-and-gating.md, backend-master-spec.md, backend-services-and-orchestration.md, backend-domain-boundaries.md, backend-qc-phase2.md, backend-schema-repository-alignment.md
+- Track 3 ops LIVE docs: slo.md, backend-gap-analysis-2026-05-16.md (LIVE status confirmed correct)
+- Track 2 frontend docs: current-ui-baseline.md, frontend-backend-content-mapping.md, frontend-module-feature-mapping.md, frontend-screen-archetypes.md, frontend-backend-capability-audit.md
+
+---
+
 ## [2026-05-26] — Doc Normalisation Phase 1 Re-run Complete (T4-08) — Normalisation DONE
 
 ### Changed
