@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useOutletContext } from 'react-router-dom';
 import { api } from '../api.js';
 import { ALL_MODULES, findModule } from '../moduleConfig.js';
 import ResultRenderer from '../components/ResultRenderer.jsx';
@@ -8,6 +9,7 @@ const KEYWORD_KEY = 'nr_keyword';
 const CACHE_KEY = 'nr_last_run';
 
 export default function RunAll() {
+  const { backendOnline = true } = useOutletContext() || {};
   const [siteUrl, setSiteUrl] = useState(() => localStorage.getItem(SITE_URL_KEY) || '');
   const [keyword, setKeyword] = useState(() => localStorage.getItem(KEYWORD_KEY) || '');
   const [loading, setLoading] = useState(false);
@@ -132,11 +134,12 @@ export default function RunAll() {
           </div>
         </div>
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-          <button className="btn btn-primary btn-lg" onClick={runAll} disabled={loading}>
+          <button className="btn btn-primary btn-lg" onClick={runAll} disabled={loading || !backendOnline}
+            title={!backendOnline ? 'Backend is offline — start the server first' : undefined}>
             {loading && <span className="spin" />}
-            {loading ? 'Running all modules…' : 'Run Default Flow'}
+            {loading ? 'Running all modules…' : !backendOnline ? 'Backend offline' : 'Run Default Flow'}
           </button>
-          <button className="btn btn-secondary" onClick={runActivationAware} disabled={loading}>
+          <button className="btn btn-secondary" onClick={runActivationAware} disabled={loading || !backendOnline}>
             Run Activation-Aware Flow
           </button>
           {Object.keys(results).length > 0 && (

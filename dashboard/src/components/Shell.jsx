@@ -1,7 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { MODULE_GROUPS } from '../moduleConfig.js';
 import { api } from '../api.js';
+
+const POLL_INTERVAL = 15000;
 
 function BrandIcon() {
   return (
@@ -17,18 +19,30 @@ export default function Shell() {
   const [health, setHealth] = useState(null);
   const [checking, setChecking] = useState(true);
 
-  useEffect(() => {
-    let cancelled = false;
-    setChecking(true);
+  const fetchHealth = useCallback(() => {
     api.health()
-      .then(d => { if (!cancelled) { setHealth(d); setChecking(false); } })
-      .catch(() => { if (!cancelled) { setHealth(null); setChecking(false); } });
-    return () => { cancelled = true; };
+      .then(d => { setHealth(d); setChecking(false); })
+      .catch(() => { setHealth(null); setChecking(false); });
   }, []);
 
-  const backendStatus = checking ? 'checking' : health ? (health.status === 'ok' ? 'ok' : 'degraded') : 'offline';
+  useEffect(() => {
+    fetchHealth();
+    const id = setInterval(fetchHealth, POLL_INTERVAL);
+    return () => clearInterval(id);
+  }, [fetchHealth]);
 
-  const statusLabel = { ok: 'Backend online', degraded: 'Degraded', checking: 'Connecting…', offline: 'Backend offline' }[backendStatus];
+  const backendStatus = checking ? 'checking'
+    : health ? (health.status === 'ok' ? 'ok' : 'degraded')
+    : 'offline';
+
+  const backendOnline = backendStatus === 'ok' || backendStatus === 'degraded';
+
+  const statusLabel = {
+    ok: 'Backend online',
+    degraded: 'Degraded',
+    checking: 'Connecting…',
+    offline: 'Backend offline',
+  }[backendStatus];
 
   const currentTitle = (() => {
     if (location.pathname === '/') return 'Dashboard';
@@ -36,8 +50,8 @@ export default function Shell() {
     if (location.pathname === '/settings') return 'Settings';
     const seg = location.pathname.split('/modules/')[1];
     if (seg) {
-      const grp = MODULE_GROUPS.flatMap(g => g.modules).find(m => m.key === seg);
-      return grp ? grp.name : seg;
+      const mod = MODULE_GROUPS.flatMap(g => g.modules).find(m => m.key === seg);
+      return mod ? mod.name : seg;
     }
     return 'Neural Rank';
   })();
@@ -96,13 +110,39 @@ export default function Shell() {
             <span>{statusLabel}</span>
             {health && (
               <span style={{ color: 'var(--text-3)', marginLeft: 4 }}>
-                · {health.activeModuleCount}/{health.activeModules?.length + (health.inactiveModules?.length || 0) || 18} active
+                · {health.activeModuleCount} modules active
+              </span>
+            )}
+            {!backendOnline && !checking && (
+              <span style={{ marginLeft: 8, fontSize: 11, color: 'var(--c-error)', fontWeight: 600 }}>
+                — run: node backend/src/server.js
               </span>
             )}
           </div>
         </header>
+
+        {/* Offline banner */}
+        {!backendOnline && !checking && (
+          <div style={{
+            background: 'var(--c-error-bg)',
+            borderBottom: '1px solid #fecaca',
+            padding: '10px 32px',
+            fontSize: 13,
+            color: 'var(--c-error)',
+            display: 'flex',
+            alignItems: 'center',
+            gap: 10,
+          }}>
+            <strong>Backend offline.</strong>
+            Start it with: <code style={{ background: '#fee2e2', padding: '2px 8px', borderRadius: 4, fontSize: 12 }}>
+              node backend/src/server.js
+            </code>
+            — then this banner clears automatically.
+          </div>
+        )}
+
         <main style={{ flex: 1 }}>
-          <Outlet context={{ health, checking }} />
+          <Outlet context={{ health, checking, backendOnline }} />
         </main>
       </div>
     </div>

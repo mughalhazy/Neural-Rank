@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, useOutletContext } from 'react-router-dom';
 import { findModule, KEYWORD_MODULES, STUB_MODULES, MODULE_ENV_HINTS } from '../moduleConfig.js';
 import { api } from '../api.js';
 import ResultRenderer from '../components/ResultRenderer.jsx';
@@ -31,6 +31,7 @@ const MODULE_DESCRIPTIONS = {
 
 export default function ModulePage() {
   const { moduleKey } = useParams();
+  const { backendOnline = true } = useOutletContext() || {};
   const mod = findModule(moduleKey);
   const isStub = STUB_MODULES.has(moduleKey);
   const needsKeyword = KEYWORD_MODULES.has(moduleKey);
@@ -161,9 +162,10 @@ export default function ModulePage() {
           )}
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <button className="btn btn-primary" onClick={run} disabled={loading}>
+          <button className="btn btn-primary" onClick={run} disabled={loading || !backendOnline}
+            title={!backendOnline ? 'Backend is offline — start the server first' : undefined}>
             {loading && <span className="spin" />}
-            {loading ? 'Running…' : `Run ${mod.name}`}
+            {loading ? 'Running…' : !backendOnline ? 'Backend offline' : `Run ${mod.name}`}
           </button>
           {result && (
             <button
