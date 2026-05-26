@@ -38,15 +38,15 @@ const integrationCatalog = {
   },
   creative_messaging_layer: {
     moduleKey: "creative_messaging_layer",
-    adapterName: "creativeMessagingLayerAdapterBoundary",
+    adapterName: "creativeMessagingLayerAdapter",
     supportsCollection: true,
-    isImplemented: false,
+    isImplemented: true,
   },
   unified_workflow_layer: {
     moduleKey: "unified_workflow_layer",
-    adapterName: "unifiedWorkflowLayerAdapterBoundary",
+    adapterName: "unifiedWorkflowLayerAdapter",
     supportsCollection: false,
-    isImplemented: false,
+    isImplemented: true,
   },
 
   // ── Phase 6 — new module boundaries ──────────────────────────────────────

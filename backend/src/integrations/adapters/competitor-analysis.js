@@ -11,16 +11,14 @@ function extractDomain(url) {
   }
 }
 
-function estimateScore(rank) {
-  // Rough SERP visibility score based on position
-  if (rank <= 3) return 85;
-  if (rank <= 5) return 70;
-  if (rank <= 10) return 50;
+function estimateScore(position) {
+  if (position <= 3) return 85;
+  if (position <= 5) return 70;
+  if (position <= 10) return 50;
   return 30;
 }
 
 async function collect(context = {}, request = {}) {
-  // Fetch SERP results for the target keyword(s)
   const query = request.query || context.targetQuery || context.primaryKeyword || null;
 
   if (!query) {
@@ -32,7 +30,8 @@ async function collect(context = {}, request = {}) {
     };
   }
 
-  const serpResult = await serpProvider.collect(context, { query, rowLimit: 10 });
+  // serpProvider expects request.keywords as an array
+  const serpResult = await serpProvider.collect(context, { keywords: [query] });
 
   if (serpResult.status !== "integration_connected") {
     return {
@@ -42,10 +41,10 @@ async function collect(context = {}, request = {}) {
     };
   }
 
-  const serpData = serpResult.normalizedPayload?.serpData || {};
-  const organicResults = serpData.organicResults || [];
+  // serpProvider returns normalizedPayload.serpEntries — array of per-keyword results
+  const serpEntries = serpResult.normalizedPayload?.serpEntries || [];
+  const organicResults = serpEntries[0]?.organicResults || [];
 
-  // Exclude the target site itself
   const targetHost = context.siteUrl
     ? extractDomain(context.siteUrl)
     : process.env.SITE_URL
@@ -59,19 +58,22 @@ async function collect(context = {}, request = {}) {
       return !targetHost || domain !== targetHost;
     })
     .slice(0, 8)
-    .map((r, i) => ({
-      competitorRef: extractDomain(r.url),
-      sourceType: "serp",
-      keywordCoverageScore: estimateScore(r.rank || i + 1),
-      contentCoverageScore: 50,
-      rankVisibilityScore: estimateScore(r.rank || i + 1),
-      reviewSignalScore: 0,
-      domainAuthority: 0,
-      topicCount: 0,
-      serpOverlapScore: estimateScore(r.rank || i + 1),
-      contentVelocity: null,
-      notes: r.title ? [`SERP title: ${r.title.slice(0, 80)}`] : [],
-    }));
+    .map((r, i) => {
+      const position = r.position || r.rank || i + 1;
+      return {
+        competitorRef: extractDomain(r.url),
+        sourceType: "serp",
+        keywordCoverageScore: estimateScore(position),
+        contentCoverageScore: 50,
+        rankVisibilityScore: estimateScore(position),
+        reviewSignalScore: 0,
+        domainAuthority: 0,
+        topicCount: 0,
+        serpOverlapScore: estimateScore(position),
+        contentVelocity: null,
+        notes: r.title ? [`SERP title: ${r.title.slice(0, 80)}`] : [],
+      };
+    });
 
   return {
     status: "integration_connected",

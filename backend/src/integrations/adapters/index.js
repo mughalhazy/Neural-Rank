@@ -12,6 +12,8 @@ const siteArchitecture = require("./site-architecture");
 const topicalAuthority = require("./topical-authority");
 const competitorAnalysis = require("./competitor-analysis");
 const optimizationLayer = require("./optimization-layer");
+const creativeMessagingLayer = require("./creative-messaging-layer");
+const unifiedWorkflowLayer = require("./unified-workflow-layer");
 
 module.exports = {
   googleSearchConsole,
@@ -28,4 +30,6 @@ module.exports = {
   topicalAuthority,
   competitorAnalysis,
   optimizationLayer,
+  creativeMessagingLayer,
+  unifiedWorkflowLayer,
 };

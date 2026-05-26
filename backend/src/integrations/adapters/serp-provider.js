@@ -2,7 +2,7 @@ const https = require("node:https");
 
 const ADAPTER_NAME = "serpProviderAdapter";
 
-const SUPPORTED_PROVIDERS = new Set(["serpapi", "dataforseo"]);
+const SUPPORTED_PROVIDERS = new Set(["serpapi", "dataforseo", "serperdev"]);
 
 const KNOWN_SERP_FEATURES = new Set([
   "featured_snippet",
@@ -199,6 +199,74 @@ function normalizeDataForSeoResult(task) {
   };
 }
 
+// ── Serper.dev ────────────────────────────────────────────────────────────────
+// Free tier: 2,500 searches/month. Sign up at https://serper.dev
+
+async function fetchSerperDev(apiKey, keyword, options = {}) {
+  const payload = JSON.stringify({
+    q: keyword,
+    gl: options.country || "us",
+    hl: options.language || "en",
+    num: 10,
+  });
+
+  const result = await httpsRequest(
+    {
+      hostname: "google.serper.dev",
+      path: "/search",
+      method: "POST",
+      headers: {
+        "X-API-KEY": apiKey,
+        "Content-Type": "application/json",
+        "Content-Length": Buffer.byteLength(payload),
+      },
+    },
+    payload,
+  );
+
+  if (result.statusCode !== 200) {
+    throw new Error(`Serper.dev error for "${keyword}": ${result.statusCode}`);
+  }
+
+  return normalizeSerperDevResult(keyword, result.body);
+}
+
+function normalizeSerperDevResult(keyword, data) {
+  const features = [];
+
+  if (data.answerBox) features.push("featured_snippet");
+  if (data.localResults?.length) features.push("local_pack");
+  if (data.images?.length) features.push("image_pack");
+  if (data.knowledgeGraph) features.push("knowledge_panel");
+  if (data.peopleAlsoAsk?.length) features.push("people_also_ask");
+  if (data.videos?.length) features.push("video_carousel");
+  if (data.topStories?.length) features.push("top_stories");
+  if (data.shopping?.length) features.push("shopping_results");
+  if (data.twitterResults) features.push("tweet_box");
+
+  const organicResults = (data.organic || []).map((r, i) => ({
+    position: r.position || i + 1,
+    url: r.link || "",
+    title: r.title || "",
+    displayUrl: r.displayedLink || "",
+    hasSitelinks: !!(r.siteLinks?.length),
+  }));
+
+  if (organicResults.some((r) => r.hasSitelinks)) features.push("sitelinks");
+
+  return {
+    keyword,
+    features: [...new Set(features)].filter((f) => KNOWN_SERP_FEATURES.has(f)),
+    organicResults,
+    totalResults: data.searchInformation?.totalResults || null,
+    searchMetadata: {
+      engine: "google",
+      country: data.searchParameters?.gl || "us",
+      language: data.searchParameters?.hl || "en",
+    },
+  };
+}
+
 // ── Batch fetcher ─────────────────────────────────────────────────────────────
 
 async function fetchBatch(provider, apiKey, keywords, options = {}) {
@@ -207,6 +275,18 @@ async function fetchBatch(provider, apiKey, keywords, options = {}) {
     for (const keyword of keywords) {
       try {
         results.push(await fetchSerpApi(apiKey, keyword, options));
+      } catch {
+        results.push({ keyword, features: [], organicResults: [], error: true });
+      }
+    }
+    return results;
+  }
+
+  if (provider === "serperdev") {
+    const results = [];
+    for (const keyword of keywords) {
+      try {
+        results.push(await fetchSerperDev(apiKey, keyword, options));
       } catch {
         results.push({ keyword, features: [], organicResults: [], error: true });
       }

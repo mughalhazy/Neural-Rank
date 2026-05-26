@@ -178,7 +178,7 @@ function parsePage(html, url) {
   const imageAlts = extractImageAlts(html);
   const totalImages = countImages(html);
 
-  return { url, title, metaDescription, h1, h2s, h3s, bodyContent, wordCount, internalLinks, imageAlts, totalImages };
+  return { url, title, metaDescription, h1, h2s, h3s, bodyContent, wordCount, internalLinks, imageAlts, totalImages, rawHtml: html };
 }
 
 async function fetchSitemapUrls(siteUrl, maxUrls = 100) {

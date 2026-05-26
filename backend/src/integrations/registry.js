@@ -19,6 +19,8 @@ const ADAPTER_MAP = {
   topical_authority: adapterImplementations.topicalAuthority,
   competitor_analysis: adapterImplementations.competitorAnalysis,
   optimization_layer: adapterImplementations.optimizationLayer,
+  creative_messaging_layer: adapterImplementations.creativeMessagingLayer,
+  unified_workflow_layer: adapterImplementations.unifiedWorkflowLayer,
 };
 
 function resolveIntegrationSource(context = {}) {
