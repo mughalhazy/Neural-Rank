@@ -8,26 +8,26 @@ Scope:
 - evidence taken from code, docs, schema, routes, tests, and frontend components present in `D:\Neural Rank`
 
 Evidence anchors used most heavily:
-- [backend/src/server.js](backend/src/server.js)
-- [backend/src/core/activation.js](backend/src/core/activation.js)
-- [backend/src/core/moduleCatalog.js](backend/src/core/moduleCatalog.js)
-- [backend/src/core/prioritization.js](backend/src/core/prioritization.js)
-- [backend/src/integrations/catalog.js](backend/src/integrations/catalog.js)
-- [backend/src/integrations/registry.js](backend/src/integrations/registry.js)
-- [backend/src/modules/review-analysis/analysis.js](backend/src/modules/review-analysis/analysis.js)
-- [backend/src/modules/content-listing-insights/analysis.js](backend/src/modules/content-listing-insights/analysis.js)
-- [backend/src/modules/keyword-analysis/analysis.js](backend/src/modules/keyword-analysis/analysis.js)
-- [backend/src/modules/rank-tracking/analysis.js](backend/src/modules/rank-tracking/analysis.js)
-- [backend/src/modules/competitor-analysis/analysis.js](backend/src/modules/competitor-analysis/analysis.js)
-- [backend/src/modules/optimization-layer/analysis.js](backend/src/modules/optimization-layer/analysis.js)
-- [backend/src/modules/unified-workflow-layer/analysis.js](backend/src/modules/unified-workflow-layer/analysis.js)
-- [ui/lib/demo_data/app_demo_data.dart](ui/lib/demo_data/app_demo_data.dart)
-- [ui/lib/core/models/module_registry.dart](ui/lib/core/models/module_registry.dart)
-- [ui/lib/core/constants/module_constants.dart](ui/lib/core/constants/module_constants.dart)
-- [ui/lib/features/dashboard/dashboard_screen.dart](ui/lib/features/dashboard/dashboard_screen.dart)
-- [ui/lib/features/settings/settings_screen.dart](ui/lib/features/settings/settings_screen.dart)
-- [supabase/migrations/20260422020600_backend_foundation.sql](supabase/migrations/20260422020600_backend_foundation.sql)
-- [docs/backend/reference/backend-master-spec.md](docs/backend/reference/backend-master-spec.md)
+- [backend/src/server.js](../../backend/src/server.js)
+- [backend/src/core/activation.js](../../backend/src/core/activation.js)
+- [backend/src/core/moduleCatalog.js](../../backend/src/core/moduleCatalog.js)
+- [backend/src/core/prioritization.js](../../backend/src/core/prioritization.js)
+- [backend/src/integrations/catalog.js](../../backend/src/integrations/catalog.js)
+- [backend/src/integrations/registry.js](../../backend/src/integrations/registry.js)
+- [backend/src/modules/review-analysis/analysis.js](../../backend/src/modules/review-analysis/analysis.js)
+- [backend/src/modules/content-listing-insights/analysis.js](../../backend/src/modules/content-listing-insights/analysis.js)
+- [backend/src/modules/keyword-analysis/analysis.js](../../backend/src/modules/keyword-analysis/analysis.js)
+- [backend/src/modules/rank-tracking/analysis.js](../../backend/src/modules/rank-tracking/analysis.js)
+- [backend/src/modules/competitor-analysis/analysis.js](../../backend/src/modules/competitor-analysis/analysis.js)
+- [backend/src/modules/optimization-layer/analysis.js](../../backend/src/modules/optimization-layer/analysis.js)
+- [backend/src/modules/unified-workflow-layer/analysis.js](../../backend/src/modules/unified-workflow-layer/analysis.js)
+- [ui/lib/demo_data/app_demo_data.dart](../../ui/lib/demo_data/app_demo_data.dart)
+- [ui/lib/core/models/module_registry.dart](../../ui/lib/core/models/module_registry.dart)
+- [ui/lib/core/constants/module_constants.dart](../../ui/lib/core/constants/module_constants.dart)
+- [ui/lib/features/dashboard/dashboard_screen.dart](../../ui/lib/features/dashboard/dashboard_screen.dart)
+- [ui/lib/features/settings/settings_screen.dart](../../ui/lib/features/settings/settings_screen.dart)
+- [supabase/migrations/20260422020600_backend_foundation.sql](../../supabase/migrations/20260422020600_backend_foundation.sql)
+- [docs/backend/reference/backend-master-spec.md](../backend/reference/backend-master-spec.md)
 
 Percentages below are estimated from counted implemented items versus the listed target items in each section.
 
@@ -45,9 +45,9 @@ Percentages below are estimated from counted implemented items versus the listed
 ### A. Site Intelligence
 - Implemented: `12%`
 - Implemented items:
-  - page-level presence/coverage heuristics for website and listing content in [content-listing-insights/analysis.js](</D:/Neural Rank/backend/src/modules/content-listing-insights/analysis.js>)
-  - section-level content/metadata checks in [optimization-layer/analysis.js](</D:/Neural Rank/backend/src/modules/optimization-layer/analysis.js>)
-  - simple priority ordering in [core/prioritization.js](</D:/Neural Rank/backend/src/core/prioritization.js>)
+  - page-level presence/coverage heuristics for website and listing content in [content-listing-insights/analysis.js](../../backend/src/modules/content-listing-insights/analysis.js)
+  - section-level content/metadata checks in [optimization-layer/analysis.js](../../backend/src/modules/optimization-layer/analysis.js)
+  - simple priority ordering in [core/prioritization.js](../../backend/src/core/prioritization.js)
 - Partial items:
   - page audit is heuristic only: title/summary/body presence, thin content, keyword coverage
   - section-level audit is heuristic only: metadata completeness, content length, keyword match
@@ -69,9 +69,9 @@ Percentages below are estimated from counted implemented items versus the listed
 ### B. Search Intelligence
 - Implemented: `15%`
 - Implemented items:
-  - basic keyword opportunity scoring in [keyword-analysis/analysis.js](</D:/Neural Rank/backend/src/modules/keyword-analysis/analysis.js>)
-  - basic rank movement detection in [rank-tracking/analysis.js](</D:/Neural Rank/backend/src/modules/rank-tracking/analysis.js>)
-  - basic competitor comparison via score deltas in [competitor-analysis/analysis.js](</D:/Neural Rank/backend/src/modules/competitor-analysis/analysis.js>)
+  - basic keyword opportunity scoring in [keyword-analysis/analysis.js](../../backend/src/modules/keyword-analysis/analysis.js)
+  - basic rank movement detection in [rank-tracking/analysis.js](../../backend/src/modules/rank-tracking/analysis.js)
+  - basic competitor comparison via score deltas in [competitor-analysis/analysis.js](../../backend/src/modules/competitor-analysis/analysis.js)
 - Partial items:
   - competitor comparison is generic score comparison, not SERP-aware
   - opportunity scoring exists, but only through handcrafted heuristics on position/difficulty/volume
@@ -95,8 +95,8 @@ Percentages below are estimated from counted implemented items versus the listed
 ### C. Content Operations
 - Implemented: `12%`
 - Implemented items:
-  - content/listing gap heuristics in [content-listing-insights/analysis.js](</D:/Neural Rank/backend/src/modules/content-listing-insights/analysis.js>)
-  - section optimization heuristics in [optimization-layer/analysis.js](</D:/Neural Rank/backend/src/modules/optimization-layer/analysis.js>)
+  - content/listing gap heuristics in [content-listing-insights/analysis.js](../../backend/src/modules/content-listing-insights/analysis.js)
+  - section optimization heuristics in [optimization-layer/analysis.js](../../backend/src/modules/optimization-layer/analysis.js)
   - messaging critique/rewrite suggestion surface exists in backend modules plus demo UI
 - Partial items:
   - gap detection exists but is narrow and keyword/metadata-focused
@@ -120,8 +120,8 @@ Percentages below are estimated from counted implemented items versus the listed
 ### D. Technical Operations
 - Implemented: `5%`
 - Implemented items:
-  - light metadata completeness checks in [optimization-layer/analysis.js](</D:/Neural Rank/backend/src/modules/optimization-layer/analysis.js>)
-  - heading/body presence can be inferred from content/listing heuristics in [content-listing-insights/analysis.js](</D:/Neural Rank/backend/src/modules/content-listing-insights/analysis.js>)
+  - light metadata completeness checks in [optimization-layer/analysis.js](../../backend/src/modules/optimization-layer/analysis.js)
+  - heading/body presence can be inferred from content/listing heuristics in [content-listing-insights/analysis.js](../../backend/src/modules/content-listing-insights/analysis.js)
 - Partial items:
   - metadata analysis is shallow and not a technical SEO system
 - Missing items:
@@ -148,8 +148,8 @@ Percentages below are estimated from counted implemented items versus the listed
 ### E. Execution System
 - Implemented: `3%`
 - Implemented items:
-  - deployable run endpoints exist in [backend/src/server.js](</D:/Neural Rank/backend/src/server.js>)
-  - cross-module consolidation exists in [unified-workflow-layer/analysis.js](</D:/Neural Rank/backend/src/modules/unified-workflow-layer/analysis.js>)
+  - deployable run endpoints exist in [backend/src/server.js](../../backend/src/server.js)
+  - cross-module consolidation exists in [unified-workflow-layer/analysis.js](../../backend/src/modules/unified-workflow-layer/analysis.js)
 - Partial items:
   - verification exists only as developer test coverage, not execution verification
 - Missing items:
@@ -172,7 +172,7 @@ Percentages below are estimated from counted implemented items versus the listed
 ### F. Measurement System
 - Implemented: `6%`
 - Implemented items:
-  - rank movement deltas in [rank-tracking/analysis.js](</D:/Neural Rank/backend/src/modules/rank-tracking/analysis.js>)
+  - rank movement deltas in [rank-tracking/analysis.js](../../backend/src/modules/rank-tracking/analysis.js)
 - Partial items:
   - competitor pressure scores act like coarse visibility comparison, not real visibility share or movement history
   - created/updated timestamps exist in schema, but not before/after attribution
@@ -199,7 +199,7 @@ Percentages below are estimated from counted implemented items versus the listed
 - Implemented items:
   - none as runtime business intelligence
 - Partial items:
-  - demo/frontend copy references business framing, value, trust, and conversion in [ui/lib/demo_data/app_demo_data.dart](</D:/Neural Rank/ui/lib/demo_data/app_demo_data.dart>)
+  - demo/frontend copy references business framing, value, trust, and conversion in [ui/lib/demo_data/app_demo_data.dart](../../ui/lib/demo_data/app_demo_data.dart)
   - keyword opportunity and review severity heuristics loosely imply business value, but no business model exists
 - Missing items:
   - revenue pages
@@ -216,9 +216,9 @@ Percentages below are estimated from counted implemented items versus the listed
 ### H. Product / UX Layer
 - Implemented: `30%`
 - Implemented items:
-  - multiple role-like module screens exist in Flutter under [ui/lib/features](</D:/Neural Rank/ui/lib/features>)
-  - priority-first dashboard copy exists in [dashboard_screen.dart](</D:/Neural Rank/ui/lib/features/dashboard/dashboard_screen.dart>)
-  - opportunity queue/workflow language exists in [app_demo_data.dart](</D:/Neural Rank/ui/lib/demo_data/app_demo_data.dart>)
+  - multiple role-like module screens exist in Flutter under [ui/lib/features](../../ui/lib/features)
+  - priority-first dashboard copy exists in [dashboard_screen.dart](../../ui/lib/features/dashboard/dashboard_screen.dart)
+  - opportunity queue/workflow language exists in [app_demo_data.dart](../../ui/lib/demo_data/app_demo_data.dart)
   - non-technical summaries are strongly represented in frontend copy
 - Partial items:
   - mission-based workflows exist as static content, not real workflow execution
@@ -229,7 +229,7 @@ Percentages below are estimated from counted implemented items versus the listed
   - client-ready reporting
   - live opportunity queue connected to backend state
 - UNCLEAR:
-  - self-serve usability under real data is UNCLEAR because screens are driven by [ui/lib/demo_data/app_demo_data.dart](</D:/Neural Rank/ui/lib/demo_data/app_demo_data.dart>), not backend APIs
+  - self-serve usability under real data is UNCLEAR because screens are driven by [ui/lib/demo_data/app_demo_data.dart](../../ui/lib/demo_data/app_demo_data.dart), not backend APIs
 
 ### I. Governance / Memory Layer
 - Implemented: `0%`
@@ -260,7 +260,7 @@ Percentages below are estimated from counted implemented items versus the listed
 - Implementation dependency: highest
 - Safety risk: highest
 - Evidence:
-  - [backend/src/server.js](</D:/Neural Rank/backend/src/server.js>) exposes only run endpoints
+  - [backend/src/server.js](../../backend/src/server.js) exposes only run endpoints
   - no task registry, approval service, rollback system, audit log, or changeset schema found
 
 ### P0. Persistence layer is structurally inconsistent
@@ -269,8 +269,8 @@ Percentages below are estimated from counted implemented items versus the listed
 - Implementation dependency: highest
 - Safety risk: medium
 - Evidence:
-  - repositories write `target_ref`, `target_type`, `product_target_id`, `module_key` in files like [review-analysis/repository.js](</D:/Neural Rank/backend/src/modules/review-analysis/repository.js>)
-  - schema defines `canonical_ref`, `target_kind`, `target_id`, and no `module_key` column in [20260422020600_backend_foundation.sql](</D:/Neural Rank/supabase/migrations/20260422020600_backend_foundation.sql>)
+  - repositories write `target_ref`, `target_type`, `product_target_id`, `module_key` in files like [review-analysis/repository.js](../../backend/src/modules/review-analysis/repository.js)
+  - schema defines `canonical_ref`, `target_kind`, `target_id`, and no `module_key` column in [20260422020600_backend_foundation.sql](../../supabase/migrations/20260422020600_backend_foundation.sql)
 
 ### P0. Frontend is demo-driven and not wired to backend
 - Commercial impact: high
@@ -278,8 +278,8 @@ Percentages below are estimated from counted implemented items versus the listed
 - Implementation dependency: high
 - Safety risk: low
 - Evidence:
-  - feature screens import [app_demo_data.dart](</D:/Neural Rank/ui/lib/demo_data/app_demo_data.dart>) directly
-  - [dashboard_screen.dart](</D:/Neural Rank/ui/lib/features/dashboard/dashboard_screen.dart>) and [settings_screen.dart](</D:/Neural Rank/ui/lib/features/settings/settings_screen.dart>) render static content only
+  - feature screens import [app_demo_data.dart](../../ui/lib/demo_data/app_demo_data.dart) directly
+  - [dashboard_screen.dart](../../ui/lib/features/dashboard/dashboard_screen.dart) and [settings_screen.dart](../../ui/lib/features/settings/settings_screen.dart) render static content only
 
 ### P0. Search/site/technical intelligence is far below target model
 - Commercial impact: high
@@ -297,7 +297,7 @@ Percentages below are estimated from counted implemented items versus the listed
 - Safety risk: medium
 - Evidence:
   - no before/after tables, change attribution, business impact metrics, or confidence/causality models found
-  - rank tracking only compares current vs previous positions in [rank-tracking/analysis.js](</D:/Neural Rank/backend/src/modules/rank-tracking/analysis.js>)
+  - rank tracking only compares current vs previous positions in [rank-tracking/analysis.js](../../backend/src/modules/rank-tracking/analysis.js)
 
 ### P1. Runtime activation and product UX are contradictory
 - Commercial impact: medium
@@ -305,9 +305,9 @@ Percentages below are estimated from counted implemented items versus the listed
 - Implementation dependency: medium
 - Safety risk: medium
 - Evidence:
-  - backend runtime activates all eight modules in [core/activation.js](</D:/Neural Rank/backend/src/core/activation.js>)
-  - frontend still hardcodes gated modules in [module_registry.dart](</D:/Neural Rank/ui/lib/core/models/module_registry.dart>) and [module_constants.dart](</D:/Neural Rank/ui/lib/core/constants/module_constants.dart>)
-  - backend master spec still says built inactive in [backend-master-spec.md](</D:/Neural Rank/docs/backend/reference/backend-master-spec.md>)
+  - backend runtime activates all eight modules in [core/activation.js](../../backend/src/core/activation.js)
+  - frontend still hardcodes gated modules in [module_registry.dart](../../ui/lib/core/models/module_registry.dart) and [module_constants.dart](../../ui/lib/core/constants/module_constants.dart)
+  - backend master spec still says built inactive in [backend-master-spec.md](../backend/reference/backend-master-spec.md)
 
 ## 4. Architecture Findings
 - Scattered logic:
@@ -346,7 +346,7 @@ Percentages below are estimated from counted implemented items versus the listed
 
 ## 5. UX Findings
 - User-friendly:
-  - frontend copy is non-technical and commercially framed in [ui/lib/demo_data/app_demo_data.dart](</D:/Neural Rank/ui/lib/demo_data/app_demo_data.dart>)
+  - frontend copy is non-technical and commercially framed in [ui/lib/demo_data/app_demo_data.dart](../../ui/lib/demo_data/app_demo_data.dart)
   - screens are structured to lead with action-oriented language
 - Semi-technical:
   - module-level outputs are still exposed as insight/priority/action payloads with backend-centric naming
@@ -369,7 +369,7 @@ Percentages below are estimated from counted implemented items versus the listed
 - Redirect risks:
   - no redirect system or dangerous-redirect prevention engine were found
 - Missing approval gates:
-  - [backend/src/server.js](</D:/Neural Rank/backend/src/server.js>) has no auth, approval, or human-review gates on run endpoints
+  - [backend/src/server.js](../../backend/src/server.js) has no auth, approval, or human-review gates on run endpoints
 
 ## 7. Measurement Findings
 - What changed: `NO`

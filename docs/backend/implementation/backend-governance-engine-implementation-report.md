@@ -8,17 +8,17 @@
 
 ## Implemented
 - governance policy registry:
-  - [policyRegistry.js](/D:/Neural%20Rank/backend/src/domains/governance/policyRegistry.js)
+  - [policyRegistry.js](../../../backend/src/domains/governance/policyRegistry.js)
 - governance result model:
-  - [resultModel.js](/D:/Neural%20Rank/backend/src/domains/governance/resultModel.js)
+  - [resultModel.js](../../../backend/src/domains/governance/resultModel.js)
 - governance evaluation service:
-  - [service.js](/D:/Neural%20Rank/backend/src/domains/governance/service.js)
+  - [service.js](../../../backend/src/domains/governance/service.js)
 - execution lifecycle integration:
-  - [execution/service.js](/D:/Neural%20Rank/backend/src/domains/execution/service.js)
-  - [execution/models.js](/D:/Neural%20Rank/backend/src/domains/execution/models.js)
-  - [execution/repository.js](/D:/Neural%20Rank/backend/src/domains/execution/repository.js)
+  - [execution/service.js](../../../backend/src/domains/execution/service.js)
+  - [execution/models.js](../../../backend/src/domains/execution/models.js)
+  - [execution/repository.js](../../../backend/src/domains/execution/repository.js)
 - persistence update:
-  - [20260506133000_governance_engine_foundation.sql](/D:/Neural%20Rank/supabase/migrations/20260506133000_governance_engine_foundation.sql)
+  - [20260506133000_governance_engine_foundation.sql](../../../supabase/migrations/20260506133000_governance_engine_foundation.sql)
 
 ## Guardrails Covered
 - keyword stuffing risk
@@ -54,15 +54,15 @@
 
 ## Verification
 - direct governance tests:
-  - [governance-engine.test.js](/D:/Neural%20Rank/backend/src/governance-engine.test.js)
+  - [governance-engine.test.js](../../../backend/src/governance-engine.test.js)
 - execution lifecycle tests:
-  - [execution-lifecycle.test.js](/D:/Neural%20Rank/backend/src/execution-lifecycle.test.js)
+  - [execution-lifecycle.test.js](../../../backend/src/execution-lifecycle.test.js)
 - server route tests:
-  - [server.test.js](/D:/Neural%20Rank/backend/src/server.test.js)
+  - [server.test.js](../../../backend/src/server.test.js)
 - aggregate validation:
-  - [full-backend-validation.test.js](/D:/Neural%20Rank/backend/src/full-backend-validation.test.js)
+  - [full-backend-validation.test.js](../../../backend/src/full-backend-validation.test.js)
 
 ## Notes
 - the engine is intentionally conservative
 - governance evaluates and gates lifecycle progression; it does not generate SEO changes
-- `typecheck` and `lint` scripts are not available in the current [package.json](/D:/Neural%20Rank/package.json)
+- `typecheck` and `lint` scripts are not available in the current [package.json](../../../package.json)

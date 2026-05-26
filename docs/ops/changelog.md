@@ -5,6 +5,17 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [2026-05-26] — Doc Normalisation Phase 1 Re-run Complete (T4-08) — Normalisation DONE
+
+### Changed
+- **Phase 1 re-run (T4-08) complete** — full link scan across all 93 docs post-Phase-7 renames
+- **20 docs fixed:** Phase 7 regressions (master-build-spec, mvp-rollout, progress.md); 9 implementation/reference docs with Windows absolute paths → relative; 6 archive docs with angle-bracket absolute paths → relative; seo-os-backend-gap-fill-report and seo-os-delta-analysis-report
+- **1 doc flagged:** seo-os-delta-analysis-report — 16 links to deleted `ui/` directory (expected per Phase 1 methodology); all other links in that doc fixed
+- **Zero broken doc-to-doc links** across all 93 docs
+- **Doc normalisation COMPLETE** — T4-01 through T4-08 all resolved; Tier 4 fully closed
+
+---
+
 ## [2026-05-25] — Doc Normalisation Phase 7 Complete (T4-07)
 
 ### Changed

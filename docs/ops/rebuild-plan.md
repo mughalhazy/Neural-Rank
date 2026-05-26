@@ -1855,7 +1855,7 @@ Re-run the Phase 1 cross-reference scan after all Phase 7 renames and moves are 
 **See:** `docs/audit/doc-normalisation-plan.md § Phase 1 Re-run`
 **Log:** `docs/audit/doc-normalisation-log.md § Phase 1 Re-run`
 
-**Status:** `open`
+**Status:** `resolved` — 2026-05-26 — 20 docs fixed · 72 clean · 1 flagged (ui/ deleted directory per methodology)
 
 ---
 
@@ -1870,9 +1870,9 @@ Re-run the Phase 1 cross-reference scan after all Phase 7 renames and moves are 
 | T4-05 | Phase 5 — Completeness & missing content | 4 | `resolved` | M |
 | T4-06 | Phase 6 — Structural normalisation | 4 | `resolved` | M |
 | T4-07 | Phase 7 — Naming, folder structure & tree reorganisation | 4 | `resolved` | XL |
-| T4-08 | Phase 1 re-run — Final cross-reference verification | 4 | `open` | S |
+| T4-08 | Phase 1 re-run — Final cross-reference verification | 4 | `resolved` | S |
 
-**Total T4: 8 items — 7 resolved · 0 owner-pending · 1 open**
+**Total T4: 8 items — 8 resolved · 0 owner-pending · 0 open**
 
 ---
 

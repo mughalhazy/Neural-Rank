@@ -6,36 +6,36 @@
 - no live external API dependency
 
 ## CI-Compatible Command
-- [package.json](/D:/Neural%20Rank/package.json)
+- [package.json](../../../package.json)
   - `npm run test:backend`
   - `npm run test:backend:ci`
 
 ## Covered Test Areas
 - schema/repository persistence
-  - [persistence-alignment.test.js](/D:/Neural%20Rank/backend/src/persistence-alignment.test.js)
+  - [persistence-alignment.test.js](../../../backend/src/persistence-alignment.test.js)
 - governance blocking
-  - [governance-engine.test.js](/D:/Neural%20Rank/backend/src/governance-engine.test.js)
+  - [governance-engine.test.js](../../../backend/src/governance-engine.test.js)
 - execution lifecycle
-  - [execution-lifecycle.test.js](/D:/Neural%20Rank/backend/src/execution-lifecycle.test.js)
+  - [execution-lifecycle.test.js](../../../backend/src/execution-lifecycle.test.js)
 - recommendation scoring
-  - [recommendation-scoring.test.js](/D:/Neural%20Rank/backend/src/recommendation-scoring.test.js)
+  - [recommendation-scoring.test.js](../../../backend/src/recommendation-scoring.test.js)
 - measurement attribution
-  - [measurement-foundation.test.js](/D:/Neural%20Rank/backend/src/measurement-foundation.test.js)
+  - [measurement-foundation.test.js](../../../backend/src/measurement-foundation.test.js)
 - technical analyzer fixtures
-  - [technical-operations.test.js](/D:/Neural%20Rank/backend/src/technical-operations.test.js)
-  - [audit-page.html](/D:/Neural%20Rank/backend/src/domains/technical-operations/__fixtures__/audit-page.html)
+  - [technical-operations.test.js](../../../backend/src/technical-operations.test.js)
+  - [audit-page.html](../../../backend/src/domains/technical-operations/__fixtures__/audit-page.html)
 - search intent classifier
-  - [search-intelligence.test.js](/D:/Neural%20Rank/backend/src/search-intelligence.test.js)
+  - [search-intelligence.test.js](../../../backend/src/search-intelligence.test.js)
 - API validation
-  - [server.test.js](/D:/Neural%20Rank/backend/src/server.test.js)
+  - [server.test.js](../../../backend/src/server.test.js)
 
 ## Full Harness Entry Point
-- [full-backend-validation.test.js](/D:/Neural%20Rank/backend/src/full-backend-validation.test.js)
+- [full-backend-validation.test.js](../../../backend/src/full-backend-validation.test.js)
 
 ## External Dependency Policy
 - no live external APIs are required
 - provider-backed tests use explicit mocks:
-  - [search-intelligence.test.js](/D:/Neural%20Rank/backend/src/search-intelligence.test.js)
+  - [search-intelligence.test.js](../../../backend/src/search-intelligence.test.js)
 - technical SEO tests use local fixtures only
 
 ## P0 Flow Coverage
@@ -52,4 +52,4 @@
 - critical P0 backend flows are covered
 
 ## Notes
-- `typecheck` and `lint` scripts are still not available in the current [package.json](/D:/Neural%20Rank/package.json)
+- `typecheck` and `lint` scripts are still not available in the current [package.json](../../../package.json)

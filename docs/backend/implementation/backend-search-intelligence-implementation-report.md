@@ -8,18 +8,18 @@
 
 ## Implemented
 - search intelligence contracts:
-  - [contract.js](/D:/Neural%20Rank/backend/src/domains/search-intelligence/contract.js)
-  - [models.js](/D:/Neural%20Rank/backend/src/domains/search-intelligence/models.js)
+  - [contract.js](../../../backend/src/domains/search-intelligence/contract.js)
+  - [models.js](../../../backend/src/domains/search-intelligence/models.js)
 - provider interface:
-  - [providerInterface.js](/D:/Neural%20Rank/backend/src/domains/search-intelligence/providerInterface.js)
+  - [providerInterface.js](../../../backend/src/domains/search-intelligence/providerInterface.js)
 - heuristic intent classifier v1:
-  - [intentClassifier.js](/D:/Neural%20Rank/backend/src/domains/search-intelligence/intentClassifier.js)
+  - [intentClassifier.js](../../../backend/src/domains/search-intelligence/intentClassifier.js)
 - opportunity scoring model v1:
-  - [opportunityScoring.js](/D:/Neural%20Rank/backend/src/domains/search-intelligence/opportunityScoring.js)
+  - [opportunityScoring.js](../../../backend/src/domains/search-intelligence/opportunityScoring.js)
 - search intelligence service:
-  - [service.js](/D:/Neural%20Rank/backend/src/domains/search-intelligence/service.js)
+  - [service.js](../../../backend/src/domains/search-intelligence/service.js)
 - schema foundation:
-  - [20260506170000_search_intelligence_foundation.sql](/D:/Neural%20Rank/supabase/migrations/20260506170000_search_intelligence_foundation.sql)
+  - [20260506170000_search_intelligence_foundation.sql](../../../supabase/migrations/20260506170000_search_intelligence_foundation.sql)
 - compatibility preserved:
   - keyword analysis adapter
   - rank tracking adapter
@@ -44,11 +44,11 @@
 
 ## Verification
 - direct tests:
-  - [search-intelligence.test.js](/D:/Neural%20Rank/backend/src/search-intelligence.test.js)
+  - [search-intelligence.test.js](../../../backend/src/search-intelligence.test.js)
 - aggregate validation:
-  - [full-backend-validation.test.js](/D:/Neural%20Rank/backend/src/full-backend-validation.test.js)
+  - [full-backend-validation.test.js](../../../backend/src/full-backend-validation.test.js)
 
 ## Notes
 - no SERP data is hardcoded as if it were real provider output
 - missing providers return explicit unavailable status instead of fake data
-- `typecheck` and `lint` scripts are not available in the current [package.json](/D:/Neural%20Rank/package.json)
+- `typecheck` and `lint` scripts are not available in the current [package.json](../../../package.json)

@@ -8,14 +8,14 @@
 
 ## Implemented
 - technical operations service:
-  - [service.js](/D:/Neural%20Rank/backend/src/domains/technical-operations/service.js)
+  - [service.js](../../../backend/src/domains/technical-operations/service.js)
 - analyzer contract:
-  - [analyzerContract.js](/D:/Neural%20Rank/backend/src/domains/technical-operations/analyzerContract.js)
+  - [analyzerContract.js](../../../backend/src/domains/technical-operations/analyzerContract.js)
 - source HTML analyzers:
-  - [sourceHtmlAnalyzers.js](/D:/Neural%20Rank/backend/src/domains/technical-operations/sourceHtmlAnalyzers.js)
+  - [sourceHtmlAnalyzers.js](../../../backend/src/domains/technical-operations/sourceHtmlAnalyzers.js)
 - fixture-based tests:
-  - [technical-operations.test.js](/D:/Neural%20Rank/backend/src/technical-operations.test.js)
-  - [audit-page.html](/D:/Neural%20Rank/backend/src/domains/technical-operations/__fixtures__/audit-page.html)
+  - [technical-operations.test.js](../../../backend/src/technical-operations.test.js)
+  - [audit-page.html](../../../backend/src/domains/technical-operations/__fixtures__/audit-page.html)
 
 ## Analyzer Coverage
 - metadata
@@ -48,11 +48,11 @@ Every finding includes:
 
 ## Verification
 - direct tests:
-  - [technical-operations.test.js](/D:/Neural%20Rank/backend/src/technical-operations.test.js)
+  - [technical-operations.test.js](../../../backend/src/technical-operations.test.js)
 - aggregate validation:
-  - [full-backend-validation.test.js](/D:/Neural%20Rank/backend/src/full-backend-validation.test.js)
+  - [full-backend-validation.test.js](../../../backend/src/full-backend-validation.test.js)
 
 ## Notes
 - no renderer or Playwright implementation was faked
 - no unsafe recommendation bypasses governance in the technical findings output
-- `typecheck` and `lint` scripts are not available in the current [package.json](/D:/Neural%20Rank/package.json)
+- `typecheck` and `lint` scripts are not available in the current [package.json](../../../package.json)

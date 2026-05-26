@@ -22,8 +22,8 @@ Date:
 - preserved existing server routes and module execution behavior
 
 ## Boundary Map
-- primary map: [docs/backend/archive/backend-domain-boundary-map.md](</D:/Neural Rank/docs/backend/archive/backend-domain-boundary-map.md>)
-- runtime registry: [backend/src/domains/index.js](</D:/Neural Rank/backend/src/domains/index.js>)
+- primary map: [docs/backend/archive/backend-domain-boundary-map.md](../archive/backend-domain-boundary-map.md)
+- runtime registry: [backend/src/domains/index.js](../../../backend/src/domains/index.js)
 
 Compatibility mapping:
 - `review_analysis` -> `site-intelligence`
@@ -37,9 +37,9 @@ Compatibility mapping:
 
 ## Shared Core Changes
 - centralized target normalization:
-  - [backend/src/core/targeting.js](</D:/Neural Rank/backend/src/core/targeting.js>)
+  - [backend/src/core/targeting.js](../../../backend/src/core/targeting.js)
 - shared domain contract helper:
-  - [backend/src/core/domainContracts.js](</D:/Neural Rank/backend/src/core/domainContracts.js>)
+  - [backend/src/core/domainContracts.js](../../../backend/src/core/domainContracts.js)
 
 ## Compatibility Adapters
 - existing module behavior remains behind adapter boundaries in the new domain folders
@@ -53,24 +53,24 @@ Compatibility mapping:
   - `normalizeProductTarget`
 
 File:
-- [backend/src/index.js](</D:/Neural Rank/backend/src/index.js>)
+- [backend/src/index.js](../../../backend/src/index.js)
 
 ## Centralization Result
 - duplicated target normalization was removed from:
-  - [backend/src/modules/review-analysis/analysis.js](</D:/Neural Rank/backend/src/modules/review-analysis/analysis.js>)
-  - [backend/src/modules/content-listing-insights/analysis.js](</D:/Neural Rank/backend/src/modules/content-listing-insights/analysis.js>)
-  - [backend/src/modules/keyword-analysis/analysis.js](</D:/Neural Rank/backend/src/modules/keyword-analysis/analysis.js>)
-  - [backend/src/modules/rank-tracking/analysis.js](</D:/Neural Rank/backend/src/modules/rank-tracking/analysis.js>)
-  - [backend/src/modules/competitor-analysis/analysis.js](</D:/Neural Rank/backend/src/modules/competitor-analysis/analysis.js>)
-  - [backend/src/modules/optimization-layer/analysis.js](</D:/Neural Rank/backend/src/modules/optimization-layer/analysis.js>)
-  - [backend/src/modules/creative-messaging-layer/analysis.js](</D:/Neural Rank/backend/src/modules/creative-messaging-layer/analysis.js>)
-  - [backend/src/modules/unified-workflow-layer/analysis.js](</D:/Neural Rank/backend/src/modules/unified-workflow-layer/analysis.js>)
+  - [backend/src/modules/review-analysis/analysis.js](../../../backend/src/modules/review-analysis/analysis.js)
+  - [backend/src/modules/content-listing-insights/analysis.js](../../../backend/src/modules/content-listing-insights/analysis.js)
+  - [backend/src/modules/keyword-analysis/analysis.js](../../../backend/src/modules/keyword-analysis/analysis.js)
+  - [backend/src/modules/rank-tracking/analysis.js](../../../backend/src/modules/rank-tracking/analysis.js)
+  - [backend/src/modules/competitor-analysis/analysis.js](../../../backend/src/modules/competitor-analysis/analysis.js)
+  - [backend/src/modules/optimization-layer/analysis.js](../../../backend/src/modules/optimization-layer/analysis.js)
+  - [backend/src/modules/creative-messaging-layer/analysis.js](../../../backend/src/modules/creative-messaging-layer/analysis.js)
+  - [backend/src/modules/unified-workflow-layer/analysis.js](../../../backend/src/modules/unified-workflow-layer/analysis.js)
 
 ## Verification
 - domain boundary verification:
-  - [backend/src/domain-boundaries.test.js](</D:/Neural Rank/backend/src/domain-boundaries.test.js>)
+  - [backend/src/domain-boundaries.test.js](../../../backend/src/domain-boundaries.test.js)
 - full backend validation:
-  - [backend/src/full-backend-validation.test.js](</D:/Neural Rank/backend/src/full-backend-validation.test.js>)
+  - [backend/src/full-backend-validation.test.js](../../../backend/src/full-backend-validation.test.js)
 - server start verification:
   - local start/stop check passed
 

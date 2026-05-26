@@ -59,12 +59,12 @@ Observed runtime facts:
   - `creative_messaging_layer`
   - `unified_workflow_layer`
 - executable shared backend QC script passed:
-  - [backend/src/shared-backend.test.js](</D:/Neural Rank/backend/src/shared-backend.test.js>)
+  - [backend/src/shared-backend.test.js](../../../backend/src/shared-backend.test.js)
 - executable backend server validation script passed:
-  - [backend/src/server.test.js](</D:/Neural Rank/backend/src/server.test.js>)
+  - [backend/src/server.test.js](../../../backend/src/server.test.js)
   - this script validates the deployable HTTP server entrypoint and route behavior
 - executable full backend validation script passed:
-  - [backend/src/full-backend-validation.test.js](</D:/Neural Rank/backend/src/full-backend-validation.test.js>)
+  - [backend/src/full-backend-validation.test.js](../../../backend/src/full-backend-validation.test.js)
   - this script runs all eight module test scripts plus the shared backend QC script and server validation under one consistent validation path
   - this validation path covers core execution, insight/action generation, prioritization behavior, shared orchestration coverage, and deployable HTTP server behavior
 
@@ -79,8 +79,8 @@ Reasons:
 - executable backend tests cover direct input, adapter fallback, and persistence path
 
 Files:
-- [backend/src/modules/review-analysis/service.js](</D:/Neural Rank/backend/src/modules/review-analysis/service.js>)
-- [backend/src/modules/review-analysis/service.test.js](</D:/Neural Rank/backend/src/modules/review-analysis/service.test.js>)
+- [backend/src/modules/review-analysis/service.js](../../../backend/src/modules/review-analysis/service.js)
+- [backend/src/modules/review-analysis/service.test.js](../../../backend/src/modules/review-analysis/service.test.js)
 
 ### Content / Listing Insights
 Status: `PASS`
@@ -91,8 +91,8 @@ Reasons:
 - executable backend tests cover direct input, adapter fallback, and persistence path
 
 Files:
-- [backend/src/modules/content-listing-insights/service.js](</D:/Neural Rank/backend/src/modules/content-listing-insights/service.js>)
-- [backend/src/modules/content-listing-insights/service.test.js](</D:/Neural Rank/backend/src/modules/content-listing-insights/service.test.js>)
+- [backend/src/modules/content-listing-insights/service.js](../../../backend/src/modules/content-listing-insights/service.js)
+- [backend/src/modules/content-listing-insights/service.test.js](../../../backend/src/modules/content-listing-insights/service.test.js)
 
 ### Keyword Analysis
 Status: `PASS`
@@ -103,8 +103,8 @@ Reasons:
 - executable backend tests cover direct input, adapter fallback, and persistence path
 
 Files:
-- [backend/src/modules/keyword-analysis/service.js](</D:/Neural Rank/backend/src/modules/keyword-analysis/service.js>)
-- [backend/src/modules/keyword-analysis/service.test.js](</D:/Neural Rank/backend/src/modules/keyword-analysis/service.test.js>)
+- [backend/src/modules/keyword-analysis/service.js](../../../backend/src/modules/keyword-analysis/service.js)
+- [backend/src/modules/keyword-analysis/service.test.js](../../../backend/src/modules/keyword-analysis/service.test.js)
 
 ### Rank Tracking
 Status: `PASS`
@@ -115,8 +115,8 @@ Reasons:
 - executable backend tests cover direct input, adapter fallback, and persistence path
 
 Files:
-- [backend/src/modules/rank-tracking/service.js](</D:/Neural Rank/backend/src/modules/rank-tracking/service.js>)
-- [backend/src/modules/rank-tracking/service.test.js](</D:/Neural Rank/backend/src/modules/rank-tracking/service.test.js>)
+- [backend/src/modules/rank-tracking/service.js](../../../backend/src/modules/rank-tracking/service.js)
+- [backend/src/modules/rank-tracking/service.test.js](../../../backend/src/modules/rank-tracking/service.test.js)
 
 ### Competitor Analysis
 Status: `PASS`
@@ -127,8 +127,8 @@ Reasons:
 - executable backend tests cover direct input, adapter fallback, persistence path, and default activation state
 
 Files:
-- [backend/src/modules/competitor-analysis/service.js](</D:/Neural Rank/backend/src/modules/competitor-analysis/service.js>)
-- [backend/src/modules/competitor-analysis/service.test.js](</D:/Neural Rank/backend/src/modules/competitor-analysis/service.test.js>)
+- [backend/src/modules/competitor-analysis/service.js](../../../backend/src/modules/competitor-analysis/service.js)
+- [backend/src/modules/competitor-analysis/service.test.js](../../../backend/src/modules/competitor-analysis/service.test.js)
 
 ### Optimization Layer
 Status: `PASS`
@@ -139,8 +139,8 @@ Reasons:
 - executable backend tests cover direct input, adapter fallback, persistence path, and default activation state
 
 Files:
-- [backend/src/modules/optimization-layer/service.js](</D:/Neural Rank/backend/src/modules/optimization-layer/service.js>)
-- [backend/src/modules/optimization-layer/service.test.js](</D:/Neural Rank/backend/src/modules/optimization-layer/service.test.js>)
+- [backend/src/modules/optimization-layer/service.js](../../../backend/src/modules/optimization-layer/service.js)
+- [backend/src/modules/optimization-layer/service.test.js](../../../backend/src/modules/optimization-layer/service.test.js)
 
 ### Creative / Messaging Layer
 Status: `PASS`
@@ -151,8 +151,8 @@ Reasons:
 - executable backend tests cover direct input, adapter fallback, persistence path, and default activation state
 
 Files:
-- [backend/src/modules/creative-messaging-layer/service.js](</D:/Neural Rank/backend/src/modules/creative-messaging-layer/service.js>)
-- [backend/src/modules/creative-messaging-layer/service.test.js](</D:/Neural Rank/backend/src/modules/creative-messaging-layer/service.test.js>)
+- [backend/src/modules/creative-messaging-layer/service.js](../../../backend/src/modules/creative-messaging-layer/service.js)
+- [backend/src/modules/creative-messaging-layer/service.test.js](../../../backend/src/modules/creative-messaging-layer/service.test.js)
 
 ### Unified Workflow Layer
 Status: `PASS`
@@ -164,8 +164,8 @@ Reasons:
 - ordered cross-module priority and action consolidation are verified
 
 Files:
-- [backend/src/modules/unified-workflow-layer/service.js](</D:/Neural Rank/backend/src/modules/unified-workflow-layer/service.js>)
-- [backend/src/modules/unified-workflow-layer/service.test.js](</D:/Neural Rank/backend/src/modules/unified-workflow-layer/service.test.js>)
+- [backend/src/modules/unified-workflow-layer/service.js](../../../backend/src/modules/unified-workflow-layer/service.js)
+- [backend/src/modules/unified-workflow-layer/service.test.js](../../../backend/src/modules/unified-workflow-layer/service.test.js)
 
 ## Residual Incorrect MVP/Inactive Logic
 None in backend runtime after the current corrected-rule-set fixes.

@@ -2,13 +2,13 @@
 
 Anchors:
 
-- `MASTER_PRODUCT_BUILD_SPEC.md` as contained in [MASTER BUILD SPEC.md](</D:/Neural Rank/MASTER BUILD SPEC.md>)
-- [docs/backend/reference/backend-master-spec.md](</D:/Neural Rank/docs/backend/reference/backend-master-spec.md>)
-- [docs/backend/reference/backend-module-boundaries.md](</D:/Neural Rank/docs/backend/reference/backend-module-boundaries.md>)
-- [docs/backend/reference/backend-activation-and-gating.md](</D:/Neural Rank/docs/backend/reference/backend-activation-and-gating.md>)
-- [docs/backend/reference/backend-data-and-persistence.md](</D:/Neural Rank/docs/backend/reference/backend-data-and-persistence.md>)
-- [docs/backend/reference/backend-services-and-orchestration.md](</D:/Neural Rank/docs/backend/reference/backend-services-and-orchestration.md>)
-- [docs/backend/reference/backend-integration-boundaries.md](</D:/Neural Rank/docs/backend/reference/backend-integration-boundaries.md>)
+- `MASTER_PRODUCT_BUILD_SPEC.md` as contained in [MASTER BUILD SPEC.md](../../ops/master-build-spec.md)
+- [docs/backend/reference/backend-master-spec.md](../reference/backend-master-spec.md)
+- [docs/backend/reference/backend-module-boundaries.md](../reference/backend-module-boundaries.md)
+- [docs/backend/reference/backend-activation-and-gating.md](../reference/backend-activation-and-gating.md)
+- [docs/backend/reference/backend-data-and-persistence.md](../reference/backend-data-and-persistence.md)
+- [docs/backend/reference/backend-services-and-orchestration.md](../reference/backend-services-and-orchestration.md)
+- [docs/backend/reference/backend-integration-boundaries.md](../reference/backend-integration-boundaries.md)
 
 This document defines the backend build sequence that should anchor later implementation work. It does not start backend implementation.
 

@@ -7,13 +7,13 @@
 
 ## Implemented
 - scoring service:
-  - [recommendationScoring.js](/D:/Neural%20Rank/backend/src/core/recommendationScoring.js)
+  - [recommendationScoring.js](../../../backend/src/core/recommendationScoring.js)
 - execution lifecycle score persistence:
-  - [execution/models.js](/D:/Neural%20Rank/backend/src/domains/execution/models.js)
-  - [execution/repository.js](/D:/Neural%20Rank/backend/src/domains/execution/repository.js)
-  - [execution/service.js](/D:/Neural%20Rank/backend/src/domains/execution/service.js)
+  - [execution/models.js](../../../backend/src/domains/execution/models.js)
+  - [execution/repository.js](../../../backend/src/domains/execution/repository.js)
+  - [execution/service.js](../../../backend/src/domains/execution/service.js)
 - migration:
-  - [20260506193000_recommendation_scoring_foundation.sql](/D:/Neural%20Rank/supabase/migrations/20260506193000_recommendation_scoring_foundation.sql)
+  - [20260506193000_recommendation_scoring_foundation.sql](../../../supabase/migrations/20260506193000_recommendation_scoring_foundation.sql)
 
 ## Score Dimensions
 - severity
@@ -35,11 +35,11 @@
 
 ## Verification
 - direct tests:
-  - [recommendation-scoring.test.js](/D:/Neural%20Rank/backend/src/recommendation-scoring.test.js)
-  - [execution-lifecycle.test.js](/D:/Neural%20Rank/backend/src/execution-lifecycle.test.js)
+  - [recommendation-scoring.test.js](../../../backend/src/recommendation-scoring.test.js)
+  - [execution-lifecycle.test.js](../../../backend/src/execution-lifecycle.test.js)
 - aggregate validation:
-  - [full-backend-validation.test.js](/D:/Neural%20Rank/backend/src/full-backend-validation.test.js)
+  - [full-backend-validation.test.js](../../../backend/src/full-backend-validation.test.js)
 
 ## Notes
 - recommendation score is auditable through stored score payload plus execution audit logs
-- `typecheck` and `lint` scripts are not available in the current [package.json](/D:/Neural%20Rank/package.json)
+- `typecheck` and `lint` scripts are not available in the current [package.json](../../../package.json)

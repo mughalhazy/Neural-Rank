@@ -9,18 +9,18 @@
 
 ## Implemented
 - execution schema migration:
-  - [20260506120000_execution_lifecycle_foundation.sql](/D:/Neural%20Rank/supabase/migrations/20260506120000_execution_lifecycle_foundation.sql)
+  - [20260506120000_execution_lifecycle_foundation.sql](../../../supabase/migrations/20260506120000_execution_lifecycle_foundation.sql)
 - execution domain lifecycle service:
-  - [service.js](/D:/Neural%20Rank/backend/src/domains/execution/service.js)
+  - [service.js](../../../backend/src/domains/execution/service.js)
 - execution models and status rules:
-  - [models.js](/D:/Neural%20Rank/backend/src/domains/execution/models.js)
-  - [statuses.js](/D:/Neural%20Rank/backend/src/domains/execution/statuses.js)
+  - [models.js](../../../backend/src/domains/execution/models.js)
+  - [statuses.js](../../../backend/src/domains/execution/statuses.js)
 - audit log writer:
-  - [auditLogWriter.js](/D:/Neural%20Rank/backend/src/domains/execution/auditLogWriter.js)
+  - [auditLogWriter.js](../../../backend/src/domains/execution/auditLogWriter.js)
 - repository support:
   - in-memory runtime repository
   - Postgres-compatible repository adapter
-  - [repository.js](/D:/Neural%20Rank/backend/src/domains/execution/repository.js)
+  - [repository.js](../../../backend/src/domains/execution/repository.js)
 - API endpoints:
   - `GET /execution/recommendations`
   - `POST /execution/recommendations`
@@ -45,12 +45,12 @@
 
 ## Verification
 - tests:
-  - [execution-lifecycle.test.js](/D:/Neural%20Rank/backend/src/execution-lifecycle.test.js)
-  - [server.test.js](/D:/Neural%20Rank/backend/src/server.test.js)
+  - [execution-lifecycle.test.js](../../../backend/src/execution-lifecycle.test.js)
+  - [server.test.js](../../../backend/src/server.test.js)
 - aggregate validation:
-  - [full-backend-validation.test.js](/D:/Neural%20Rank/backend/src/full-backend-validation.test.js)
+  - [full-backend-validation.test.js](../../../backend/src/full-backend-validation.test.js)
 - typecheck/lint:
-  - not available in current [package.json](/D:/Neural%20Rank/package.json)
+  - not available in current [package.json](../../../package.json)
 
 ## Notes
 - the default runtime path remains approval-gated and non-destructive

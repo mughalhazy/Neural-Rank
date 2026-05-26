@@ -1,9 +1,9 @@
 # Doc Normalisation Plan — Neural Rank
 
 **Scope:** All 93 docs in DOC_CATALOGUE (92 .md + 1 .yaml)
-**Status:** IN PROGRESS — Phases 1–7 complete; Phase 1 re-run pending
+**Status:** COMPLETE — All 8 phases done
 **Started:** 2026-05-25
-**Completed:** —
+**Completed:** 2026-05-26
 **Log file:** `docs/audit/doc-normalisation-log.md`
 **REBUILD_PLAN items:** T4-01 through T4-08
 **Total phases:** 8 (Phase 1 → Phase 7 → Phase 1 re-run)

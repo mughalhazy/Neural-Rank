@@ -8,7 +8,7 @@ Date:
 
 ## Scope Completed
 - audited all backend module repository files
-- compared repository SQL field usage against [20260422020600_backend_foundation.sql](</D:/Neural Rank/supabase/migrations/20260422020600_backend_foundation.sql>)
+- compared repository SQL field usage against [20260422020600_backend_foundation.sql](../../../supabase/migrations/20260422020600_backend_foundation.sql)
 - aligned repository writes to the existing schema
 - added persistence-path verification coverage
 
@@ -30,16 +30,16 @@ Date:
 
 ## Implementation
 - added shared persistence helper:
-  - [backend/src/core/persistence.js](</D:/Neural Rank/backend/src/core/persistence.js>)
+  - [backend/src/core/persistence.js](../../../backend/src/core/persistence.js)
 - aligned repository files:
-  - [backend/src/modules/review-analysis/repository.js](</D:/Neural Rank/backend/src/modules/review-analysis/repository.js>)
-  - [backend/src/modules/content-listing-insights/repository.js](</D:/Neural Rank/backend/src/modules/content-listing-insights/repository.js>)
-  - [backend/src/modules/keyword-analysis/repository.js](</D:/Neural Rank/backend/src/modules/keyword-analysis/repository.js>)
-  - [backend/src/modules/rank-tracking/repository.js](</D:/Neural Rank/backend/src/modules/rank-tracking/repository.js>)
-  - [backend/src/modules/competitor-analysis/repository.js](</D:/Neural Rank/backend/src/modules/competitor-analysis/repository.js>)
-  - [backend/src/modules/optimization-layer/repository.js](</D:/Neural Rank/backend/src/modules/optimization-layer/repository.js>)
-  - [backend/src/modules/creative-messaging-layer/repository.js](</D:/Neural Rank/backend/src/modules/creative-messaging-layer/repository.js>)
-  - [backend/src/modules/unified-workflow-layer/repository.js](</D:/Neural Rank/backend/src/modules/unified-workflow-layer/repository.js>)
+  - [backend/src/modules/review-analysis/repository.js](../../../backend/src/modules/review-analysis/repository.js)
+  - [backend/src/modules/content-listing-insights/repository.js](../../../backend/src/modules/content-listing-insights/repository.js)
+  - [backend/src/modules/keyword-analysis/repository.js](../../../backend/src/modules/keyword-analysis/repository.js)
+  - [backend/src/modules/rank-tracking/repository.js](../../../backend/src/modules/rank-tracking/repository.js)
+  - [backend/src/modules/competitor-analysis/repository.js](../../../backend/src/modules/competitor-analysis/repository.js)
+  - [backend/src/modules/optimization-layer/repository.js](../../../backend/src/modules/optimization-layer/repository.js)
+  - [backend/src/modules/creative-messaging-layer/repository.js](../../../backend/src/modules/creative-messaging-layer/repository.js)
+  - [backend/src/modules/unified-workflow-layer/repository.js](../../../backend/src/modules/unified-workflow-layer/repository.js)
 - threaded `priorityPayload` into persistence calls so persisted priority data matches runtime output
 
 ## Field Alignment Result
@@ -52,9 +52,9 @@ Date:
 
 ## Verification
 - persistence test:
-  - [backend/src/persistence-alignment.test.js](</D:/Neural Rank/backend/src/persistence-alignment.test.js>)
+  - [backend/src/persistence-alignment.test.js](../../../backend/src/persistence-alignment.test.js)
 - full backend validation:
-  - [backend/src/full-backend-validation.test.js](</D:/Neural Rank/backend/src/full-backend-validation.test.js>)
+  - [backend/src/full-backend-validation.test.js](../../../backend/src/full-backend-validation.test.js)
 
 Observed result:
 - repository writes now match schema field names

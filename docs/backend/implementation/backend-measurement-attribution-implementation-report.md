@@ -8,17 +8,17 @@
 
 ## Implemented
 - measurement schema:
-  - [20260506150000_measurement_attribution_foundation.sql](/D:/Neural%20Rank/supabase/migrations/20260506150000_measurement_attribution_foundation.sql)
+  - [20260506150000_measurement_attribution_foundation.sql](../../../supabase/migrations/20260506150000_measurement_attribution_foundation.sql)
 - metric source registry:
-  - [metricSourceRegistry.js](/D:/Neural%20Rank/backend/src/domains/measurement/metricSourceRegistry.js)
+  - [metricSourceRegistry.js](../../../backend/src/domains/measurement/metricSourceRegistry.js)
 - before/after model and attribution model:
-  - [models.js](/D:/Neural%20Rank/backend/src/domains/measurement/models.js)
+  - [models.js](../../../backend/src/domains/measurement/models.js)
 - repository layer:
-  - [repository.js](/D:/Neural%20Rank/backend/src/domains/measurement/repository.js)
+  - [repository.js](../../../backend/src/domains/measurement/repository.js)
 - measurement service:
-  - [service.js](/D:/Neural%20Rank/backend/src/domains/measurement/service.js)
+  - [service.js](../../../backend/src/domains/measurement/service.js)
 - contract update:
-  - [contract.js](/D:/Neural%20Rank/backend/src/domains/measurement/contract.js)
+  - [contract.js](../../../backend/src/domains/measurement/contract.js)
 
 ## Foundation Coverage
 - baseline snapshot
@@ -55,11 +55,11 @@
 
 ## Verification
 - direct tests:
-  - [measurement-foundation.test.js](/D:/Neural%20Rank/backend/src/measurement-foundation.test.js)
+  - [measurement-foundation.test.js](../../../backend/src/measurement-foundation.test.js)
 - aggregate validation:
-  - [full-backend-validation.test.js](/D:/Neural%20Rank/backend/src/full-backend-validation.test.js)
+  - [full-backend-validation.test.js](../../../backend/src/full-backend-validation.test.js)
 
 ## Notes
 - this issue does not invent metric collection sources
 - it stores null or unknown when data is unavailable
-- `typecheck` and `lint` scripts are not available in the current [package.json](/D:/Neural%20Rank/package.json)
+- `typecheck` and `lint` scripts are not available in the current [package.json](../../../package.json)

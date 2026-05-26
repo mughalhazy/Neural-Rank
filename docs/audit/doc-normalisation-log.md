@@ -4,8 +4,8 @@
 **Plan file:** `docs/audit/doc-normalisation-plan.md`
 **Started:** 2026-05-25
 **Completed:** 2026-05-25
-**Status:** COMPLETE — All 7 phases done 2026-05-25; Phase 1 re-run pending
-**Current phase:** Phase 1 Re-run — Final Cross-Reference Verification
+**Status:** COMPLETE — All 8 phases done (Phases 1–7: 2026-05-25; Phase 1 re-run: 2026-05-26)
+**Current phase:** —
 
 ---
 
@@ -417,12 +417,55 @@
 
 ## Phase 1 Re-run — Final Cross-Reference Verification
 
-**Status:** PENDING
+**Status:** COMPLETE — 2026-05-26
 **REBUILD_PLAN item:** T4-08
+**Commit:** (see below — committed with tracking doc updates)
+**Method:** Node.js link extractor across all 93 docs; resolved each target relative to doc location; checked fs.existsSync. Two passes: (1) scan only, (2) fix + re-scan to confirm.
+
+### Initial scan results (pre-fix)
+
+Total docs scanned: 93 · Docs with broken links: 21 · Clean: 72
+
+**Root cause categories found:**
+- Phase 7 regressions: links that used `../X` relative to old `ops/` location, now broken after move to `docs/ops/`
+- Renamed file not updated: `PRODUCT_SEO_OS_BUILD_PLAN.md` → `product-seo-os-build-plan.md` missed in 2 docs
+- Pre-existing absolute paths: `/D:/Neural%20Rank/...` URL-encoded Windows paths in 9 implementation/reference docs
+- Pre-existing angle-bracket absolute paths: `</D:/Neural Rank/...>` format in 6 archive docs and 1 ops doc
+- Deleted directory: `ui/lib/...` references in 1 ops doc (Phase 1 methodology explicitly flags `ui/` as deleted directory)
+- Deliberate template: `[text](path)` example in doc-normalisation-plan.md — not a real link
+
+### Fixes applied
 
 | Doc | Verdict | Notes |
 |---|---|---|
-| — | — | Not started |
+| docs/ops/master-build-spec.md | FIXED | `PRODUCT_SEO_OS_BUILD_PLAN.md` → `product-seo-os-build-plan.md` (1 link) |
+| docs/ops/mvp-to-full-suite-rollout.md | FIXED | `../PRODUCT_SEO_OS_BUILD_PLAN.md` → `product-seo-os-build-plan.md` (1 link) |
+| docs/ops/progress.md | FIXED | ~30 links fixed: `docs/backend/` → `../backend/`; `docs/ops/X` → `X`; bare root files → `../../X`; `../X` root regressions → `../../X`; bare `backend/src/` → `../../backend/src/` |
+| docs/backend/implementation/backend-business-intelligence-implementation-report.md | FIXED | `/D:/Neural%20Rank/` absolute paths → `../../../` relative (9 links) |
+| docs/backend/implementation/backend-execution-lifecycle-implementation-report.md | FIXED | Same pattern (10 links) |
+| docs/backend/implementation/backend-governance-engine-implementation-report.md | FIXED | Same pattern (12 links) |
+| docs/backend/implementation/backend-measurement-attribution-implementation-report.md | FIXED | Same pattern (9 links) |
+| docs/backend/implementation/backend-recommendation-scoring-implementation-report.md | FIXED | Same pattern (9 links) |
+| docs/backend/implementation/backend-search-intelligence-implementation-report.md | FIXED | Same pattern (10 links) |
+| docs/backend/implementation/backend-technical-operations-implementation-report.md | FIXED | Same pattern (8 links) |
+| docs/backend/implementation/backend-test-harness-report.md | FIXED | Same pattern (14 links) |
+| docs/backend/reference/backend-api-hardening-endpoint-audit-report.md | FIXED | Same pattern (4 links) |
+| docs/ops/seo-os-backend-gap-fill-report.md | FIXED | `/D:/Neural%20Rank/` absolute paths → `../../` relative (~40 links) |
+| docs/backend/archive/backend-build-sequence.md | FIXED | Angle-bracket absolute paths → relative (7 links); `MASTER BUILD SPEC.md` → `../../ops/master-build-spec.md` |
+| docs/backend/archive/backend-qc-final.md | FIXED | Angle-bracket absolute paths → `../../../` relative (5 links) |
+| docs/backend/archive/backend-qc-report.md | FIXED | Angle-bracket absolute paths → `../../../` relative (19 links) |
+| docs/backend/archive/backend-schema-repository-alignment-report.md | FIXED | Angle-bracket absolute paths → `../../../` relative (12 links) |
+| docs/backend/archive/backend-domain-boundary-map.md | FIXED | Angle-bracket absolute paths → `../../../` relative (11 links) |
+| docs/backend/archive/backend-domain-boundaries-implementation-report.md | FIXED | Angle-bracket absolute paths → `../../../` relative (15 links) |
+| docs/ops/seo-os-delta-analysis-report.md | FIXED+FLAGGED | 31 angle-bracket paths + relative paths fixed; 16 `ui/lib/...` links remain broken — point to deleted `ui/` directory (explicitly listed in Phase 1 methodology as deleted, flagged per spec) |
+| docs/audit/doc-normalisation-plan.md | CLEAN | `[text](path)` is a deliberate methodology template example, not a real link |
+| All 72 other docs | CLEAN | No broken links found |
+
+### Post-fix scan results
+
+Total docs scanned: 93 · Docs with remaining broken links: 1 (seo-os-delta, 16 ui/ links — flagged) · Zero broken doc-to-doc links
+
+**Phase 1 re-run verdict:** COMPLETE — zero broken doc-to-doc links · 1 doc flagged for deleted ui/ directory per methodology
 
 ---
 
@@ -439,4 +482,4 @@
 | 5 — Completeness | 90 docs | 89 | 1 | 0 |
 | 6 — Structural Normalisation | 93 docs | 66 | 27 | 0 |
 | 7 — Naming & Folder Reorg | 93 docs | 7 | 86 | 0 |
-| 1 Re-run — Final Verification | 93 docs | 0 | 0 | 93 |
+| 1 Re-run — Final Verification | 93 docs | 73 | 20 | 0 (1 flagged) |

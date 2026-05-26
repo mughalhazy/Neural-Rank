@@ -8,17 +8,17 @@
 
 ## Implemented
 - business intelligence contract update:
-  - [contract.js](/D:/Neural%20Rank/backend/src/domains/business-intelligence/contract.js)
+  - [contract.js](../../../backend/src/domains/business-intelligence/contract.js)
 - business profile and score models:
-  - [models.js](/D:/Neural%20Rank/backend/src/domains/business-intelligence/models.js)
+  - [models.js](../../../backend/src/domains/business-intelligence/models.js)
 - repository:
-  - [repository.js](/D:/Neural%20Rank/backend/src/domains/business-intelligence/repository.js)
+  - [repository.js](../../../backend/src/domains/business-intelligence/repository.js)
 - business scoring service:
-  - [service.js](/D:/Neural%20Rank/backend/src/domains/business-intelligence/service.js)
+  - [service.js](../../../backend/src/domains/business-intelligence/service.js)
 - schema:
-  - [20260506183000_business_intelligence_foundation.sql](/D:/Neural%20Rank/supabase/migrations/20260506183000_business_intelligence_foundation.sql)
+  - [20260506183000_business_intelligence_foundation.sql](../../../supabase/migrations/20260506183000_business_intelligence_foundation.sql)
 - priority score extension:
-  - [prioritization.js](/D:/Neural%20Rank/backend/src/core/prioritization.js)
+  - [prioritization.js](../../../backend/src/core/prioritization.js)
 
 ## Business Coverage
 - business objective
@@ -44,10 +44,10 @@
 
 ## Verification
 - direct tests:
-  - [business-intelligence.test.js](/D:/Neural%20Rank/backend/src/business-intelligence.test.js)
+  - [business-intelligence.test.js](../../../backend/src/business-intelligence.test.js)
 - aggregate validation:
-  - [full-backend-validation.test.js](/D:/Neural%20Rank/backend/src/full-backend-validation.test.js)
+  - [full-backend-validation.test.js](../../../backend/src/full-backend-validation.test.js)
 
 ## Notes
 - manual input is the only supported business data path in this issue
-- `typecheck` and `lint` scripts are not available in the current [package.json](/D:/Neural%20Rank/package.json)
+- `typecheck` and `lint` scripts are not available in the current [package.json](../../../package.json)

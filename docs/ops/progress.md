@@ -117,13 +117,13 @@ Outcome:
 
 ### 1. Backend documentation set created
 Anchors:
-- [docs/backend/reference/backend-master-spec.md](docs/backend/reference/backend-master-spec.md)
-- [docs/backend/reference/backend-module-boundaries.md](docs/backend/reference/backend-module-boundaries.md)
-- [docs/backend/reference/backend-activation-and-gating.md](docs/backend/reference/backend-activation-and-gating.md)
-- [docs/backend/reference/backend-data-and-persistence.md](docs/backend/reference/backend-data-and-persistence.md)
-- [docs/backend/reference/backend-services-and-orchestration.md](docs/backend/reference/backend-services-and-orchestration.md)
-- [docs/backend/reference/backend-integration-boundaries.md](docs/backend/reference/backend-integration-boundaries.md)
-- [docs/backend/archive/backend-build-sequence.md](docs/backend/archive/backend-build-sequence.md)
+- [docs/backend/reference/backend-master-spec.md](../backend/reference/backend-master-spec.md)
+- [docs/backend/reference/backend-module-boundaries.md](../backend/reference/backend-module-boundaries.md)
+- [docs/backend/reference/backend-activation-and-gating.md](../backend/reference/backend-activation-and-gating.md)
+- [docs/backend/reference/backend-data-and-persistence.md](../backend/reference/backend-data-and-persistence.md)
+- [docs/backend/reference/backend-services-and-orchestration.md](../backend/reference/backend-services-and-orchestration.md)
+- [docs/backend/reference/backend-integration-boundaries.md](../backend/reference/backend-integration-boundaries.md)
+- [docs/backend/archive/backend-build-sequence.md](../backend/archive/backend-build-sequence.md)
 
 Outcome:
 - backend implementation was anchored before coding
@@ -141,11 +141,11 @@ Implemented modules:
 - `unified_workflow_layer`
 
 Code anchors:
-- [backend/src/modules](backend/src/modules)
-- [backend/src/core](backend/src/core)
-- [backend/src/orchestration](backend/src/orchestration)
-- [backend/src/integrations](backend/src/integrations)
-- [supabase/migrations/20260422020600_backend_foundation.sql](supabase/migrations/20260422020600_backend_foundation.sql)
+- [backend/src/modules](../../backend/src/modules)
+- [backend/src/core](../../backend/src/core)
+- [backend/src/orchestration](../../backend/src/orchestration)
+- [backend/src/integrations](../../backend/src/integrations)
+- [supabase/migrations/20260422020600_backend_foundation.sql](../../supabase/migrations/20260422020600_backend_foundation.sql)
 
 Outcome:
 - all modules follow `INPUT -> ANALYSIS -> INSIGHT -> PRIORITY -> ACTION`
@@ -153,13 +153,13 @@ Outcome:
 
 ### 3. Shared backend runtime stabilized
 Anchors:
-- [backend/src/index.js](backend/src/index.js)
-- [backend/src/core/activation.js](backend/src/core/activation.js)
-- [backend/src/core/prioritization.js](backend/src/core/prioritization.js)
-- [backend/src/core/runtimeContext.js](backend/src/core/runtimeContext.js)
-- [backend/src/orchestration/defaultMvpOrchestrator.js](backend/src/orchestration/defaultMvpOrchestrator.js)
-- [backend/src/orchestration/activationAwareOrchestrator.js](backend/src/orchestration/activationAwareOrchestrator.js)
-- [backend/src/orchestration/serviceRegistry.js](backend/src/orchestration/serviceRegistry.js)
+- [backend/src/index.js](../../backend/src/index.js)
+- [backend/src/core/activation.js](../../backend/src/core/activation.js)
+- [backend/src/core/prioritization.js](../../backend/src/core/prioritization.js)
+- [backend/src/core/runtimeContext.js](../../backend/src/core/runtimeContext.js)
+- [backend/src/orchestration/defaultMvpOrchestrator.js](../../backend/src/orchestration/defaultMvpOrchestrator.js)
+- [backend/src/orchestration/activationAwareOrchestrator.js](../../backend/src/orchestration/activationAwareOrchestrator.js)
+- [backend/src/orchestration/serviceRegistry.js](../../backend/src/orchestration/serviceRegistry.js)
 
 Outcome:
 - all 8 modules are active by default
@@ -168,10 +168,10 @@ Outcome:
 
 ### 4. Test coverage raised to the current backend standard
 Anchors:
-- [backend/src/shared-backend.test.js](backend/src/shared-backend.test.js)
-- [backend/src/full-backend-validation.test.js](backend/src/full-backend-validation.test.js)
-- [backend/src/server.test.js](backend/src/server.test.js)
-- module test files under [backend/src/modules](backend/src/modules)
+- [backend/src/shared-backend.test.js](../../backend/src/shared-backend.test.js)
+- [backend/src/full-backend-validation.test.js](../../backend/src/full-backend-validation.test.js)
+- [backend/src/server.test.js](../../backend/src/server.test.js)
+- module test files under [backend/src/modules](../../backend/src/modules)
 
 Outcome:
 - executable module-level tests exist for all 8 modules
@@ -181,10 +181,10 @@ Outcome:
 
 ### 5. Final backend QC and freeze completed
 Anchors:
-- [docs/backend/archive/backend-qc-report.md](docs/backend/archive/backend-qc-report.md)
-- [docs/backend/archive/backend-qc-final.md](docs/backend/archive/backend-qc-final.md)
-- [docs/backend/archive/backend-v1-hardened.md](docs/backend/archive/backend-v1-hardened.md)
-- [docs/backend/archive/backend-v1-frozen.md](docs/backend/archive/backend-v1-frozen.md)
+- [docs/backend/archive/backend-qc-report.md](../backend/archive/backend-qc-report.md)
+- [docs/backend/archive/backend-qc-final.md](../backend/archive/backend-qc-final.md)
+- [docs/backend/archive/backend-v1-hardened.md](../backend/archive/backend-v1-hardened.md)
+- [docs/backend/archive/backend-v1-frozen.md](../backend/archive/backend-v1-frozen.md)
 
 Outcome:
 - final backend QC score recorded as `10/10`
@@ -193,8 +193,8 @@ Outcome:
 
 ### 6. GitHub repo initialized and synced
 Anchors:
-- [README.md](README.md)
-- [.gitignore](.gitignore)
+- [README.md](../../README.md)
+- [.gitignore](../../.gitignore)
 
 Outcome:
 - local git repo initialized
@@ -203,9 +203,9 @@ Outcome:
 
 ### 7. Render free-tier deployment completed
 Anchors:
-- [backend/src/server.js](backend/src/server.js)
-- [render.yaml](render.yaml)
-- [package.json](package.json)
+- [backend/src/server.js](../../backend/src/server.js)
+- [render.yaml](../../render.yaml)
+- [package.json](../../package.json)
 
 Outcome:
 - minimal deployable Node HTTP server added
@@ -217,10 +217,10 @@ Outcome:
 > Completed: 2026-05-16/17
 
 Anchors:
-- [docs/backend/reference/backend-domain-boundaries.md](docs/backend/reference/backend-domain-boundaries.md)
-- [docs/backend/reference/backend-api-hardening-endpoint-audit-report.md](docs/backend/reference/backend-api-hardening-endpoint-audit-report.md)
-- [docs/backend/implementation/backend-qc-phase2.md](docs/backend/implementation/backend-qc-phase2.md)
-- [docs/backend/implementation/backend-schema-repository-alignment.md](docs/backend/implementation/backend-schema-repository-alignment.md)
+- [docs/backend/reference/backend-domain-boundaries.md](../backend/reference/backend-domain-boundaries.md)
+- [docs/backend/reference/backend-api-hardening-endpoint-audit-report.md](../backend/reference/backend-api-hardening-endpoint-audit-report.md)
+- [docs/backend/implementation/backend-qc-phase2.md](../backend/implementation/backend-qc-phase2.md)
+- [docs/backend/implementation/backend-schema-repository-alignment.md](../backend/implementation/backend-schema-repository-alignment.md)
 
 Outcome:
 - all 18 modules mapped to 8 bounded contexts (site-intelligence, search-intelligence, content-operations, technical-operations, execution, measurement, governance, business-intelligence)
@@ -242,16 +242,16 @@ All 78 docs across backend, frontend, and product directories audited and cleane
 | 5 — Naming normalisation | `a655aae` | 3 file renames + 8 docs | Renamed 3 docs to global SCREAMING_SNAKE_CASE standard: `SEO-OS-Build-Plan.md` → `PRODUCT_SEO_OS_BUILD_PLAN.md`, `PHASE_07_DESIGN_LANGUAGE.md` → `frontend-design-language.md`, `PHASE_08_DESIGN_SYSTEM.md` → `frontend-design-system.md`; all references updated |
 
 Anchors:
-- [DOC_CATALOGUE.md](DOC_CATALOGUE.md) — living index of all 78 docs
-- [docs/ops/production-readiness-gaps.md](docs/ops/production-readiness-gaps.md) — authoritative production backlog
+- [DOC_CATALOGUE.md](../../DOC_CATALOGUE.md) — living index of all 78 docs
+- [docs/ops/production-readiness-gaps.md](production-readiness-gaps.md) — authoritative production backlog
 
 ### 10. Workspace folder restructure
 > Completed: 2026-05-18
 
 Anchors:
-- [DOC_CATALOGUE.md](DOC_CATALOGUE.md)
-- [README.md](README.md)
-- [.gitignore](.gitignore)
+- [DOC_CATALOGUE.md](../../DOC_CATALOGUE.md)
+- [README.md](../../README.md)
+- [.gitignore](../../.gitignore)
 
 | Old path | New path | Rationale |
 |----------|----------|-----------|
@@ -270,13 +270,13 @@ Outcome:
 > Completed: 2026-05-18
 
 Anchors:
-- [docs/ops/changelog.md](docs/ops/changelog.md)
-- [CONTRIBUTING.md](CONTRIBUTING.md)
-- [SECURITY.md](SECURITY.md)
-- [.env.example](.env.example)
-- [.eslintrc.json](.eslintrc.json)
-- [render.yaml](render.yaml)
-- [backend/src/server.js](backend/src/server.js)
+- [docs/ops/changelog.md](changelog.md)
+- [CONTRIBUTING.md](../../CONTRIBUTING.md)
+- [SECURITY.md](../../SECURITY.md)
+- [.env.example](../../.env.example)
+- [.eslintrc.json](../../.eslintrc.json)
+- [render.yaml](../../render.yaml)
+- [backend/src/server.js](../../backend/src/server.js)
 
 | Item | Change | Files |
 |------|--------|-------|
@@ -302,8 +302,8 @@ Outcome:
 > Completed: 2026-05-18
 
 Anchors:
-- [docs/ops/rebuild-plan.md](docs/ops/rebuild-plan.md) — 77-item gap closure plan (all items code-verified)
-- [DOC_CATALOGUE.md](DOC_CATALOGUE.md) — 82-doc index
+- [docs/ops/rebuild-plan.md](rebuild-plan.md) — 77-item gap closure plan (all items code-verified)
+- [DOC_CATALOGUE.md](../../DOC_CATALOGUE.md) — 82-doc index
 
 Three-pass audit anchored to DOC_CATALOGUE.md:
 
@@ -327,15 +327,15 @@ No code changes made — audit only.
 
 ## Current Resume Anchors
 Use these first in a new session:
-- [docs/ops/progress.md](docs/ops/progress.md)
-- [docs/ops/rebuild-plan.md](docs/ops/rebuild-plan.md)
-- [README.md](../README.md)
-- [DOC_CATALOGUE.md](../DOC_CATALOGUE.md)
-- [docs/ops/production-readiness-gaps.md](docs/ops/production-readiness-gaps.md)
-- [docs/ops/product-seo-os-build-plan.md](PRODUCT_SEO_OS_BUILD_PLAN.md)
-- [backend/src/server.js](../backend/src/server.js)
-- [app/README.md](../app/README.md)
-- [render.yaml](../render.yaml)
+- [docs/ops/progress.md](progress.md)
+- [docs/ops/rebuild-plan.md](rebuild-plan.md)
+- [README.md](../../README.md)
+- [DOC_CATALOGUE.md](../../DOC_CATALOGUE.md)
+- [docs/ops/production-readiness-gaps.md](production-readiness-gaps.md)
+- [docs/ops/product-seo-os-build-plan.md](product-seo-os-build-plan.md)
+- [backend/src/server.js](../../backend/src/server.js)
+- [app/README.md](../../app/README.md)
+- [render.yaml](../../render.yaml)
 
 ## Current Operational Facts
 - backend: 18 modules live on Render free tier — 17 default-active, 1 opt-in (`local_seo`)
@@ -350,13 +350,13 @@ Use these first in a new session:
 - npm cache and global prefix: on D: — project does not leak to C:
 
 ## Suggested Next Work Areas
-Ordered by [docs/ops/production-readiness-gaps.md](docs/ops/production-readiness-gaps.md) priority:
+Ordered by [docs/ops/production-readiness-gaps.md](production-readiness-gaps.md) priority:
 1. **P0-1 owner action** — Rotate `SUPABASE_ANON_KEY` at Supabase dashboard → Settings → API; set all env vars in Render dashboard — git history is clean, this is the last step
 2. **T2-17 owner action** — Create UptimeRobot free monitor: `https://neural-rank-backend.onrender.com/v1/health`, HTTP, 5-min interval — prevents Render + Supabase spindown
 3. **T2-23 owner action** — Set `SERP_PROVIDER` + `SERP_API_KEY` in Render dashboard (SerpApi free tier)
 4. **P0-4 / P0-5 / T3-12** — Flutter consolidation: implement `ApiRepository` with real Dio HTTP calls against the 27 live backend routes; port `ui/` screens into `app/`
 5. **T3-12** — Flutter `ApiRepository`: Dio client, Bearer interceptor, retry, `flutter_secure_storage`, Supabase auth flow — unblocks T3-22 and T3-17
-6. Full backlog in [docs/ops/production-readiness-gaps.md](docs/ops/production-readiness-gaps.md) and [docs/ops/rebuild-plan.md](docs/ops/rebuild-plan.md)
+6. Full backlog in [docs/ops/production-readiness-gaps.md](production-readiness-gaps.md) and [docs/ops/rebuild-plan.md](rebuild-plan.md)
 
 ---
 

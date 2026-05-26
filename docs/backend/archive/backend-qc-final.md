@@ -63,9 +63,9 @@ Module verification basis:
 | Aggregate validation | one full validation script runs all module suites plus shared backend validation | PASS |
 
 Shared verification basis:
-- [backend/src/shared-backend.test.js](</D:/Neural Rank/backend/src/shared-backend.test.js>) passed
-- [backend/src/server.test.js](</D:/Neural Rank/backend/src/server.test.js>) passed
-- [backend/src/full-backend-validation.test.js](</D:/Neural Rank/backend/src/full-backend-validation.test.js>) passed
+- [backend/src/shared-backend.test.js](../../../backend/src/shared-backend.test.js) passed
+- [backend/src/server.test.js](../../../backend/src/server.test.js) passed
+- [backend/src/full-backend-validation.test.js](../../../backend/src/full-backend-validation.test.js) passed
 - runtime activation check confirmed:
   - active: all eight backend modules
   - inactive: none
@@ -73,9 +73,9 @@ Shared verification basis:
   - returned modules: all eight backend modules
   - statuses: all `completed`
 - deployable backend server entrypoint confirmed:
-  - file: [backend/src/server.js](</D:/Neural Rank/backend/src/server.js>)
+  - file: [backend/src/server.js](../../../backend/src/server.js)
   - start command: `npm start`
-  - Render blueprint: [render.yaml](</D:/Neural Rank/render.yaml>)
+  - Render blueprint: [render.yaml](../../../render.yaml)
   - deployed free-tier health URL: `https://neural-rank-backend.onrender.com/health`
 
 ## Final Verdict

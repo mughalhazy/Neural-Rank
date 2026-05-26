@@ -8,12 +8,12 @@
 
 ## Implemented
 - API middleware/helpers:
-  - [errors.js](/D:/Neural%20Rank/backend/src/api/errors.js)
-  - [validation.js](/D:/Neural%20Rank/backend/src/api/validation.js)
+  - [errors.js](../../../backend/src/api/errors.js)
+  - [validation.js](../../../backend/src/api/validation.js)
 - hardened server:
-  - [server.js](/D:/Neural%20Rank/backend/src/server.js)
+  - [server.js](../../../backend/src/server.js)
 - validation coverage:
-  - [server.test.js](/D:/Neural%20Rank/backend/src/server.test.js)
+  - [server.test.js](../../../backend/src/server.test.js)
 
 ## Hardening Summary
 - consistent response envelope:
