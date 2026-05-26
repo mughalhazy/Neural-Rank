@@ -50,6 +50,7 @@ All 25 routes are versioned under `/v1/`. Legacy unversioned paths redirect 301 
 | POST | `/v1/business-intelligence/profiles` | Create business profile |
 | GET | `/v1/openapi.json` | OpenAPI 3.1 spec |
 | GET | `/v1/docs` | Swagger UI |
+| GET | `/v1/metrics` | Prometheus text format metrics |
 
 ---
 
