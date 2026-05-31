@@ -1,5 +1,6 @@
 const MODULE_KEY = "creative_messaging_layer";
 const { normalizeProductTarget } = require("../../core/targeting");
+const { calculateConfidence } = require("../../core/confidenceScore");
 
 function normalizeText(value) {
   if (value === null || value === undefined) {
@@ -102,6 +103,13 @@ function analyzeCreativeMessagingLayer(moduleInput = {}, adapterResult = {}) {
     [...assetsNeedingWork].sort((left, right) => right.issues.length - left.issues.length)[0] ||
     null;
 
+  const confidence = calculateConfidence({
+    fields: ['assetFindings', normalizedInput.assets.length ? 'assets' : null, normalizedInput.targetThemes.length ? 'themes' : null].filter(Boolean),
+    required: ['assetFindings', 'assets', 'themes'],
+    sampleSize: normalizedInput.assets.length,
+    sampleTarget: 3,
+  });
+
   return {
     normalizedInput,
     assetFindings,
@@ -111,6 +119,7 @@ function analyzeCreativeMessagingLayer(moduleInput = {}, adapterResult = {}) {
       targetThemeCount: normalizedInput.targetThemes.length,
       primaryGapAssetRef: primaryGapAsset?.assetRef || null,
     },
+    confidence,
   };
 }
 

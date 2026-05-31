@@ -1,6 +1,14 @@
+const { enrichAction } = require('../../core/actionMetrics');
+
 function createActionFromInsight(insight) {
   switch (insight.type) {
-    case "trust_signals_weak":
+    case "trust_signals_weak": {
+      const missingList = [
+        insight.evidence.missingAbout ? 'About page' : null,
+        insight.evidence.missingContact ? 'Contact page' : null,
+        insight.evidence.missingPrivacy ? 'Privacy Policy' : null,
+        insight.evidence.missingTerms ? 'Terms of Service' : null,
+      ].filter(Boolean);
       return {
         type: "build_trust_foundation",
         title: "Build core trust signal pages",
@@ -11,7 +19,10 @@ function createActionFromInsight(insight) {
           insight.evidence.missingTerms ? "Publish Terms of Service." : null,
         ].filter(Boolean).join(" "),
         priority: "high",
+        currentValue: missingList.length ? `Missing: ${missingList.join(', ')}` : null,
+        targetValue: "All critical trust pages present",
       };
+    }
 
     case "author_credibility_weak":
       return {
@@ -61,6 +72,7 @@ function prioritizeEeatActions(insightsPayload) {
 
   const actionsPayload = insightsPayload
     .map(createActionFromInsight)
+    .map(enrichAction)
     .filter((action) => {
       if (seen.has(action.type)) return false;
       seen.add(action.type);
@@ -73,12 +85,12 @@ function prioritizeEeatActions(insightsPayload) {
     );
 
   if (!seen.has("monitor_eeat_quarterly")) {
-    actionsPayload.push({
+    actionsPayload.push(enrichAction({
       type: "monitor_eeat_quarterly",
       title: "Monitor E-E-A-T signals quarterly",
       action: "Re-run the E-E-A-T audit quarterly. Track score changes across all four dimensions after implementing improvements.",
       priority: "low",
-    });
+    }));
   }
 
   const priorityPayload = actionsPayload.map((a) => ({

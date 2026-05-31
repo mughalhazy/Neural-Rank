@@ -1,6 +1,7 @@
 const MODULE_KEY = "competitor_analysis";
 const { normalizeProductTarget } = require("../../core/targeting");
 const { authorityGapSeverity } = require("../../core/domainAuthorityScorer");
+const { calculateConfidence } = require("../../core/confidenceScore");
 
 function toNumber(value, fallback = null) {
   if (value === null || value === undefined || value === "") {
@@ -151,10 +152,21 @@ function analyzeCompetitorLandscape(moduleInput = {}, adapterResult = {}) {
   const gapFindings = identifyGaps(normalizedInput);
   const summary = buildSummary(gapFindings);
 
+  const confidence = calculateConfidence({
+    fields: ['gapFindings', summary ? 'summary' : null, normalizedInput.competitors.length ? 'competitors' : null].filter(Boolean),
+    required: ['gapFindings', 'summary', 'competitors', 'serpPositions'],
+    sampleSize: normalizedInput.competitors.length,
+    sampleTarget: 5,
+  });
+  const topPressureScore = gapFindings.length > 0 ? Math.max(...gapFindings.map(g => g.pressureScore || 0)) : 0;
+  const pressureSeverity = topPressureScore > 10 ? 'high' : topPressureScore > 5 ? 'medium' : 'ok';
+
   return {
     normalizedInput,
     gapFindings,
     summary,
+    confidence,
+    pressureSeverity,
   };
 }
 

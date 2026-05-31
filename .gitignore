@@ -44,3 +44,37 @@ coverage/
 .DS_Store
 Thumbs.db
 Thumbs.db:encryptable
+
+# Runtime logs (root-level and project-specific)
+backend_server.log
+backend_server_err.log
+dashboard_dev.log
+website_dev.log
+website_dev.err.log
+website/*.log
+website/*.err.log
+
+# Dev screenshots captured during sessions
+/Dash.jpg
+/EEAT*.jpg
+/Onpage*.jpg
+/dash_screenshot.png
+/dash_module_screenshot.png
+/dashboard_screenshot.png
+app/*.jpg
+
+# Dev/scratch scripts
+/snap.mjs
+/snap2.mjs
+/snap3.mjs
+
+# Test output files
+/eeat_test.json
+/eeat_test2.json
+
+# Session handoff docs (ephemeral — session-specific context only)
+/CODEX_HANDOFF.md
+
+# Website build output
+website/dist/
+website/node_modules/

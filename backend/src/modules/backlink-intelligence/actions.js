@@ -1,3 +1,5 @@
+const { enrichAction } = require('../../core/actionMetrics');
+
 function toPriority(score) {
   if (score >= 10) return "high";
   if (score >= 4) return "medium";
@@ -29,6 +31,8 @@ function createActionFromInsight(insight) {
         title: "Build high-DA backlinks",
         action: "Prioritise link acquisition from domains with DA 60+. Target competitor gap domains, industry publications, and resource pages. Aim for at least 5 new high-DA links per month.",
         priority: "high",
+        currentValue: insight.evidence?.domainAuthority != null ? `DA: ${insight.evidence.domainAuthority}` : null,
+        targetValue: "DA 40+ · 5+ new high-DA links/month",
       };
 
     case "anchor_text_over_optimised":
@@ -78,6 +82,7 @@ function prioritizeBacklinkActions(insightsPayload) {
 
   const actionsPayload = insightsPayload
     .map(createActionFromInsight)
+    .map(enrichAction)
     .filter((action) => {
       if (seen.has(action.type)) return false;
       seen.add(action.type);

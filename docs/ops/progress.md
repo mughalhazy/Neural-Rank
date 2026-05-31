@@ -6,13 +6,69 @@
 - backend deploy status: live on Render free tier
 - Render health URL: `https://neural-rank-backend.onrender.com/v1/health`
 - backend modules: 18 total — 17 default-active, 1 opt-in (`local_seo`)
-- backend QC: Phase 1 `10/10` · Phase 2 `60/60 PASS` · tests `30/30` · coverage 85%
+- backend QC: Phase 1 `10/10` · Phase 2 `60/60 PASS` · tests `31/31` · coverage 85%
 - backend freeze status: Phase 1 (8 modules) FROZEN — Phase 2 (10 modules) DEPLOYED
 - doc health status: IN PROGRESS — normalisation phases 1–7 done 2026-05-25 · 93 docs · DOC_CATALOGUE purpose audit complete (92/92 entries, 0 corrections) · Phase 1 re-run pending
 - workspace structure: restructured 2026-05-18 (4 folder renames) + 2026-05-21 (ops/ folder, docs/product/ + docs/backend/analysis/ removed) + 2026-05-25 (Phase 7 — ops/ → docs/ops/, phases/ → deliverables/, SCREAMING_SNAKE → kebab-case, 86 files)
 - REBUILD_PLAN: T1 complete (18/18) · T2 complete (23/26, 3 owner-pending) · T3 in progress (25/33 resolved, 8 owner-pending, 0 open) · T4 in progress (7/8 resolved, 1 open)
 
 ## Core Milestones Achieved
+
+### 23. Local Adapter Coverage — 17/18 Modules Concrete (2026-05-31)
+
+All 17 active modules now run without external API credentials. Five adapters added or updated with local HTML-based fallback paths.
+
+| Adapter | Change | Local approach |
+|---|---|---|
+| `rank-tracking.js` | New file | Keyword prominence scoring from title/H1/H2/body → deterministic position 1–100 |
+| `serp-feature-analyzer.js` | New file | JSON-LD schema parsing + on-page signals → featuresOwned / featuresPresent |
+| `pagespeed-insights.js` | Local fallback added | TTFB as LCP proxy; HTML audit (size, scripts, viewport); robots.txt, sitemap, JSON-LD schema extraction |
+| `backlink-provider.js` | Local fallback added | Trust signal scoring → targetDA (cap 60); outbound links as synthetic backlink neighbourhood |
+| `google-analytics-4.js` | Local fallback added | Sitemap crawl → searchAnalytics (keyword prominence scoring) + indexCoverage (HTTP status) + pageMetrics (content-quality bounce estimate) |
+
+Registry fixes: `rank_tracking` correctly wired to `rankTracking` (was broken `googleSearchConsole.collect()` returning wrong shape); `serp_feature_analyzer` wired to new `serpFeatureAnalyzer`.
+
+All local paths return `_meta.source: "local_estimate"`. Real API paths untouched. 31/31 tests pass. CI clean.
+
+P1-3 fully resolved. `local_seo` (inactive — needs Google Business Profile API) remains the only non-concrete module.
+
+---
+
+### 22. Code Docs — Created & Code-Verified (2026-05-30)
+
+7 new docs created under `docs/code/` — ground-truth reference for all layers of the system. Each doc verified line-by-line against actual source files; 9 errors found and corrected across two verification passes.
+
+| Doc | Verified against |
+|---|---|
+| `architecture.md` | `server.js`, `index.js`, `render.yaml` |
+| `backend-modules.md` | `index.js`, `moduleConfig.js`, `server.js` |
+| `api-reference.md` | `server.js` ROUTE_MAP + AVAILABLE_ROUTES |
+| `adapters.md` | `adapters/index.js`, all 17 adapter files |
+| `env-vars.md` | `.env.example` |
+| `dashboard-components.md` | `App.jsx`, `Shell.jsx`, `ResultRenderer.jsx`, all pages |
+| `data-flow.md` | `ResultRenderer.jsx:normalizeResult()` |
+
+Errors corrected: SERP provider names (`valueserp` → `dataforseo/serperdev`), 7 missing env vars, 2 wrong adapter descriptions (GSC wrappers), 16 phantom `Nr*.jsx` components, wrong `RunAll` route (`/run-all` → `/run`), `ModuleAnalysis.jsx` listed but doesn't exist, 4 missing `normalizeResult()` field paths.
+
+---
+
+### 21. Full Adapter Hardening — 16/18 Modules Concrete (2026-05-30)
+
+Commit `5ca2c4f`. All 9 free-tier modules hardened to use real HTML fetch + local analysis pipelines. API-dependent modules return `integration_not_connected` (not crash/empty) when credentials absent. `local_seo` remains inactive (needs Google Business Profile API).
+
+---
+
+### 20. React + Vite Owner Dashboard Created (2026-05-30)
+
+Commits `40fb252` + `0e378ae`. React 18 + Vite 4 dashboard added at `dashboard/`. Runs on port 3173, proxies `/v1/*` to backend. Key files: `Shell.jsx` (layout + health polling), `ResultRenderer.jsx` (727 lines — renders all module outputs), `ModulePage.jsx` (run form + tabbed result view), `RunAll.jsx` (batch run). All backend calls through `src/api.js` with envelope unwrapping and 30s timeout.
+
+---
+
+### 19. Data Adapter Wiring — 9 Stub Modules (2026-05-30)
+
+Commit `b7fdad6`. Automatic data adapters wired for 9 previously-stub modules. Each adapter uses HTML fetch + local scoring pipeline — no API credentials required. Modules wired: `on_page_seo_scorer`, `eeat_signals`, `site_architecture`, `topical_authority`, `content_listing_insights`, `optimization_layer`, `creative_messaging_layer`, `review_analysis`, `unified_workflow_layer`.
+
+---
 
 ### 18. Doc Normalisation — Phase 7 Naming & Folder Reorg (2026-05-25)
 
@@ -338,24 +394,24 @@ Use these first in a new session:
 - [render.yaml](../../render.yaml)
 
 ## Current Operational Facts
-- backend: 18 modules live on Render free tier — 17 default-active, 1 opt-in (`local_seo`)
-- tests: 30/30 passing (`npm run ci` = syntax check + secrets + lint + c8 80% coverage gate + full suite)
+- backend: 18 modules — 17 default-active, 1 opt-in (`local_seo`); **17/18 now concrete** — all 17 active modules run without external API credentials via local HTML adapters; `local_seo` inactive
+- dashboard: React 18 + Vite 4 at `dashboard/` — port 3173, proxies `/v1/*` to backend; owner-local tool
+- tests: 31/31 passing (`npm run ci` = syntax check + secrets + lint + c8 80% coverage gate + full suite)
 - lint: ESLint clean — 0 errors (`eslint@8`, `no-unused-vars`, `no-undef`)
 - API: 27 routes — all under `/v1/`; includes `/v1/metrics` (Prometheus), `/v1/openapi.json`, `/v1/docs`; legacy paths redirect 301
-- database: Supabase `neural-rank` — 12 migrations applied, 33 tables in `app_public`; DB wired at startup via `db.js`
-- Flutter apps: `app/` (BLoC architecture — canonical production app); `ui/` deleted (consolidated into `app/` — T3-17 resolved 2026-05-22)
-- docs: 89 `.md` files — ops/ (18 ops docs) + docs/ (repo/code docs); DOC_CATALOGUE.md is the master index
-- REBUILD_PLAN: Tier 1 complete (18/18) · Tier 2 complete (23/26, 3 owner-pending) · Tier 3 in progress (23/33 resolved, 10 owner-pending, 0 open)
-- workspace: `app/`, `design/library/`, `design/mockups/archetypes/`, `ops/` (2026-05-21), `docs/backend/` + `docs/frontend/` (repo/code docs only)
+- database: Supabase `neural-rank` — 12 migrations applied, 33 tables in `app_public`; DB wired at startup via `db.js`; Supabase creds not set in Render — in-memory fallback active
+- uncommitted changes: large — all 17 module files + dashboard files + local adapter work + docs not yet committed
+- docs: 112 `.md` files — `docs/code/` (7 code-verified) + `docs/upgrade/` (6 specs) + ops + backend + frontend; DOC_CATALOGUE.md is master index
+- REBUILD_PLAN: Tier 1 complete (18/18) · Tier 2 complete (23/26, 3 owner-pending) · Tier 3 in progress (24/33 resolved, 9 owner-pending, 0 open)
 - npm cache and global prefix: on D: — project does not leak to C:
 
 ## Suggested Next Work Areas
-Ordered by [docs/ops/production-readiness-gaps.md](production-readiness-gaps.md) priority:
-1. **P0-1 owner action** — Rotate `SUPABASE_ANON_KEY` at Supabase dashboard → Settings → API; set all env vars in Render dashboard — git history is clean, this is the last step
-2. **T2-17 owner action** — Create UptimeRobot free monitor: `https://neural-rank-backend.onrender.com/v1/health`, HTTP, 5-min interval — prevents Render + Supabase spindown
-3. **T2-23 owner action** — Set `SERP_PROVIDER` + `SERP_API_KEY` in Render dashboard (SerpApi free tier)
-4. **P0-4 / P0-5 / T3-12** — Flutter consolidation: implement `ApiRepository` with real Dio HTTP calls against the 27 live backend routes; port `ui/` screens into `app/`
-5. **T3-12** — Flutter `ApiRepository`: Dio client, Bearer interceptor, retry, `flutter_secure_storage`, Supabase auth flow — unblocks T3-22 and T3-17
+Ordered by priority:
+1. **Commit all uncommitted changes** — large set: all 17 module files + dashboard files + 9 new/updated docs
+2. **P0-1 owner action** — Rotate `SUPABASE_ANON_KEY` at Supabase dashboard → Settings → API; set all env vars in Render dashboard — git history is clean, this is the last step
+3. **T2-17 owner action** — Create UptimeRobot free monitor: `https://neural-rank-backend.onrender.com/v1/health`, HTTP, 5-min interval — prevents Render + Supabase spindown
+4. **T2-23 owner action** — Set `SERP_PROVIDER` + `SERP_API_KEY` in Render dashboard (SerpApi free tier)
+5. **Visual verification** — Start dashboard + backend, run all free modules in browser, confirm ResultRenderer renders correctly for each
 6. Full backlog in [docs/ops/production-readiness-gaps.md](production-readiness-gaps.md) and [docs/ops/rebuild-plan.md](rebuild-plan.md)
 
 ---

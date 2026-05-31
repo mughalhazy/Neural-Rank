@@ -1,3 +1,5 @@
+const { enrichAction } = require('../../core/actionMetrics');
+
 function toPriority(score) {
   if (score >= 10) return "high";
   if (score >= 4) return "medium";
@@ -12,6 +14,8 @@ function createActionFromInsight(insight) {
         title: "Optimise content for featured snippet capture",
         action: `${insight.evidence.count} featured snippet gap(s) identified. Restructure the serving pages to include: a concise definition paragraph (40-60 words), a step-by-step numbered list for process queries, or a comparison table for "vs" queries. Place the target keyword in the first H2 and answer the query directly in the first paragraph.`,
         priority: "high",
+        currentValue: `${insight.evidence.count || 0} snippet gaps unaddressed`,
+        targetValue: "Capture top featured snippet opportunities",
       };
 
     case "local_pack_gap":
@@ -54,6 +58,7 @@ function prioritizeSerpFeatureActions(insightsPayload) {
 
   const actionsPayload = insightsPayload
     .map(createActionFromInsight)
+    .map(enrichAction)
     .filter((action) => {
       if (seen.has(action.type)) return false;
       seen.add(action.type);
@@ -66,12 +71,12 @@ function prioritizeSerpFeatureActions(insightsPayload) {
     );
 
   if (!seen.has("monitor_serp_feature_ownership")) {
-    actionsPayload.push({
+    actionsPayload.push(enrichAction({
       type: "monitor_serp_feature_ownership",
       title: "Monitor SERP feature ownership monthly",
       action: "Re-run the SERP feature analyser monthly to track feature capture progress and identify new gap opportunities as SERPs evolve.",
       priority: "low",
-    });
+    }));
   }
 
   const priorityPayload = actionsPayload.map((a) => ({

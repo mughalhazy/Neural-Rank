@@ -1,3 +1,5 @@
+const { enrichAction } = require('../../core/actionMetrics');
+
 function toPriority(issueCount) {
   if (issueCount >= 3) {
     return "high";
@@ -53,9 +55,10 @@ function generateCreativeMessagingActions(analysisResult) {
     .filter((finding) => finding.issues.length > 0)
     .sort((left, right) => right.issues.length - left.issues.length)
     .slice(0, 3)
-    .map(buildSuggestionAction);
+    .map(buildSuggestionAction)
+    .map(enrichAction);
 
-  actions.push(buildBaselineAction(analysisResult.summary));
+  actions.push(enrichAction(buildBaselineAction(analysisResult.summary)));
   return actions;
 }
 

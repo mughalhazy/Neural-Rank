@@ -1,3 +1,5 @@
+const { enrichAction } = require('../../core/actionMetrics');
+
 function toPriority(score) {
   if (score >= 4) {
     return "high";
@@ -30,6 +32,8 @@ function createActionFromInsight(insight) {
       title: "Expand content depth to match competitor average",
       action: `Content is ${insight.evidence?.gap || 0} words below the competitor average of ${insight.evidence?.avgCompetitorWordCount || 0} words. Expand with additional sections covering subtopics, FAQs, examples, and case studies to reach parity.`,
       evidence: { depthGap: insight.evidence?.gap },
+      currentValue: insight.evidence?.wordCount ? `${insight.evidence.wordCount} words` : null,
+      targetValue: insight.evidence?.avgCompetitorWordCount ? `${insight.evidence.avgCompetitorWordCount}+ words (competitor avg)` : null,
     };
   }
 
@@ -66,6 +70,7 @@ function prioritizeContentListingActions(insightsPayload) {
 
   const actionsPayload = insightsPayload
     .map(createActionFromInsight)
+    .map(enrichAction)
     .sort(
       (left, right) =>
         priorityRank[right.priority] - priorityRank[left.priority] ||

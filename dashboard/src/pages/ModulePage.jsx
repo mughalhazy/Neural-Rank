@@ -69,11 +69,23 @@ export default function ModulePage() {
     setLoading(true);
     setError(null);
     try {
+      const moduleInput = {};
       const context = {};
-      if (siteUrl) { context.siteUrl = siteUrl; context.targetUrl = siteUrl; }
-      if (keyword) { context.primaryKeyword = keyword; context.targetQuery = keyword; }
+      if (siteUrl) {
+        moduleInput.websiteUrl = siteUrl;
+        moduleInput.url = siteUrl;
+        moduleInput.domain = siteUrl;
+        context.siteUrl = siteUrl;
+        context.targetUrl = siteUrl;
+      }
+      if (keyword) {
+        moduleInput.keywords = [keyword];
+        moduleInput.query = keyword;
+        context.primaryKeyword = keyword;
+        context.targetQuery = keyword;
+      }
 
-      const data = await api.runModule(moduleKey, {}, context);
+      const data = await api.runModule(moduleKey, moduleInput, context);
       const moduleResult = data || {};
       setResult(moduleResult);
       localStorage.setItem(CACHE_PREFIX + moduleKey, JSON.stringify(moduleResult));

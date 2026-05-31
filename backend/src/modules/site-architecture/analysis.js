@@ -1,4 +1,6 @@
 const { normalizeProductTarget } = require("../../core/targeting");
+const { calculateConfidence } = require("../../core/confidenceScore");
+const { flagPageAnomaly } = require("../../core/anomalyDetector");
 
 const MODULE_KEY = "site_architecture";
 
@@ -173,6 +175,18 @@ function analyzeSiteArchitecture(normalizedInput) {
     : overallArchitectureScore >= 50 ? "needs_work"
     : "poor";
 
+  const pageList = normalizedInput.pages || [];
+  const internalLinkAnomalies = flagPageAnomaly(pageList, 'inboundInternalLinks');
+  const confidence = calculateConfidence({
+    fields: ['crawlDepth', 'orphanAnalysis', 'linkEquity', 'redirectAnalysis', overallArchitectureScore != null ? 'score' : null].filter(Boolean),
+    required: ['crawlDepth', 'orphanAnalysis', 'linkEquity', 'redirectAnalysis'],
+    sampleSize: pageList.length,
+    sampleTarget: 20,
+  });
+
+  const orphanSeverity = (orphanAnalysis.orphanCount || 0) > 10 ? 'high' : (orphanAnalysis.orphanCount || 0) > 0 ? 'medium' : 'ok';
+  const redirectSeverity = (redirectAnalysis.chainCount || 0) > 5 ? 'high' : (redirectAnalysis.chainCount || 0) > 0 ? 'medium' : 'ok';
+
   return {
     normalizedInput,
     crawlDepth,
@@ -182,6 +196,10 @@ function analyzeSiteArchitecture(normalizedInput) {
     redirectAnalysis,
     overallArchitectureScore,
     architectureBand,
+    internalLinkAnomalies,
+    confidence,
+    orphanSeverity,
+    redirectSeverity,
   };
 }
 

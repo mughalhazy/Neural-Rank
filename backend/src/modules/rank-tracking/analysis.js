@@ -1,6 +1,7 @@
 const MODULE_KEY = "rank_tracking";
 const { normalizeProductTarget } = require("../../core/targeting");
 const { expectedCtrByPosition, ctrEfficiencyScore } = require("../../core/seoScorer");
+const { calculateConfidence } = require("../../core/confidenceScore");
 
 function normalizeText(value) {
   if (value === null || value === undefined) {
@@ -146,6 +147,14 @@ function analyzeRankInput(normalizedInput) {
   const ctrUnderperformers = movementDetails.filter((e) => e.ctrUnderperforming);
   const positionZeroEntries = movementDetails.filter((e) => e.isPositionZero);
 
+  const confidence = calculateConfidence({
+    fields: ['movementDetails', quickWinKeywords.length >= 0 ? 'quickWins' : null, ctrUnderperformers.length >= 0 ? 'ctrData' : null].filter(Boolean),
+    required: ['movementDetails', 'quickWins', 'ctrData', 'positionData'],
+    sampleSize: normalizedInput.rankEntries.length,
+    sampleTarget: 20,
+  });
+  const quickWinSeverity = quickWinKeywords.length > 5 ? 'high' : quickWinKeywords.length > 0 ? 'medium' : 'ok';
+
   return {
     normalizedInput,
     movementDetails,
@@ -153,6 +162,8 @@ function analyzeRankInput(normalizedInput) {
     ctrUnderperformers,
     positionZeroEntries,
     ...summarize(movementDetails),
+    confidence,
+    quickWinSeverity,
   };
 }
 

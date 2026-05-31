@@ -1,3 +1,5 @@
+const { enrichAction } = require('../../core/actionMetrics');
+
 function toPriority(score) {
   if (score >= 10) return "high";
   if (score >= 4) return "medium";
@@ -23,6 +25,8 @@ function createActionFromInsight(insight, _analysisResult) {
         title: "Rewrite title tags across affected pages",
         action: "Ensure every page has a unique title tag between 50-60 characters containing the primary target keyword in a natural, readable form.",
         priority: "high",
+        currentValue: insight.evidence?.avgTitleLength ? `Avg title: ${insight.evidence.avgTitleLength} chars` : null,
+        targetValue: "50–60 chars per page",
       };
 
     case "missing_meta_descriptions":
@@ -31,6 +35,8 @@ function createActionFromInsight(insight, _analysisResult) {
         title: "Add missing meta descriptions",
         action: "Write unique meta descriptions of 150-160 characters for all pages. Include the primary keyword and a clear value proposition or call to action.",
         priority: "high",
+        currentValue: insight.evidence?.missingCount ? `${insight.evidence.missingCount} pages missing meta` : null,
+        targetValue: "All pages: 155–160 chars",
       };
 
     case "missing_h1_tags":
@@ -39,6 +45,8 @@ function createActionFromInsight(insight, _analysisResult) {
         title: "Add H1 tags to pages missing them",
         action: "Every page must have exactly one H1 tag containing the primary target keyword. Review heading hierarchy to ensure logical H1 → H2 → H3 structure.",
         priority: toPriority(insight.severityScore + insight.evidenceCount),
+        currentValue: insight.evidence?.missingCount ? `${insight.evidence.missingCount} pages without H1` : null,
+        targetValue: "Exactly 1 H1 per page",
       };
 
     case "thin_content_pages":
@@ -73,6 +81,7 @@ function prioritizeOnPageActions(insightsPayload, analysisResult) {
   const seen = new Set();
   const actionsPayload = insightsPayload
     .map((insight) => createActionFromInsight(insight, analysisResult))
+    .map(enrichAction)
     .filter((action) => {
       if (seen.has(action.type)) return false;
       seen.add(action.type);

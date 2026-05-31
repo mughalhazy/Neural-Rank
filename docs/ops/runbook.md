@@ -46,14 +46,16 @@ Stack: Render free tier (Node.js) + Supabase (Postgres). Covers all expected fai
 
 ## Scenario 3 — SERP provider rate-limited
 
-**Symptom:** `serp_feature_analyzer` module returns `{ status: "error", reason: "serp_rate_limit_exceeded" }` or `integration_not_connected`.
+**Symptom:** `competitor_analysis` module returns `{ status: "error", reason: "serp_rate_limit_exceeded" }` or `integration_not_connected`.
+
+Note: `serp_feature_analyzer` is no longer affected by SERP rate limits — it was re-wired on 2026-05-31 to a local HTML/schema adapter and runs without SERP credentials.
 
 **Steps:**
 1. Check the SERP provider dashboard (SerpApi or DataForSEO) for quota usage.
 2. SerpApi free tier: 100 searches/month. If exhausted, searches resume on the 1st of next month.
 3. If using DataForSEO: check credits balance.
 4. Temporary fix: set `SERP_PROVIDER` env var to the alternative provider in Render dashboard, then trigger a Manual Deploy.
-5. The `serp_feature_analyzer` module degrades gracefully — other 16 modules continue to produce results.
+5. `competitor_analysis` degrades gracefully — all other 16 modules continue to produce results.
 
 ---
 

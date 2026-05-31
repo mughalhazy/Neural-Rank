@@ -1,3 +1,5 @@
+const { enrichAction } = require('../../core/actionMetrics');
+
 function toPriority(score) {
   if (score >= 10) return "high";
   if (score >= 4) return "medium";
@@ -12,6 +14,8 @@ function createActionFromInsight(insight) {
         title: "Add internal links to orphan pages",
         action: `${insight.evidence.orphanCount} page(s) have zero internal links pointing to them. Audit each orphan: either add contextual internal links from relevant pages, include them in navigation, or consolidate/remove them if they lack value.`,
         priority: insight.evidence.highOrphanRatio ? "high" : "medium",
+        currentValue: `${insight.evidence.orphanCount || 0} orphan pages`,
+        targetValue: "0 orphan pages",
       };
 
     case "excessive_crawl_depth":
@@ -45,6 +49,8 @@ function createActionFromInsight(insight) {
         title: "Collapse redirect chains to single hops",
         action: `${insight.evidence.hasChains ? "Multiple" : "Redirect"} chain(s) detected. Update all source URLs and internal links to point directly to the final destination. Each chain eliminated recovers lost link equity and speeds crawl.`,
         priority: toPriority(insight.severityScore + insight.evidenceCount),
+        currentValue: insight.evidence.chainCount ? `${insight.evidence.chainCount} redirect chains` : "Redirect chains detected",
+        targetValue: "0 redirect chains",
       };
 
     default:
@@ -63,6 +69,7 @@ function prioritizeSiteArchitectureActions(insightsPayload) {
 
   const actionsPayload = insightsPayload
     .map(createActionFromInsight)
+    .map(enrichAction)
     .filter((action) => {
       if (seen.has(action.type)) return false;
       seen.add(action.type);

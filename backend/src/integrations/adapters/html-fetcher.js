@@ -262,14 +262,15 @@ async function crawlPages(urls, concurrency = 5) {
 }
 
 function resolveSiteUrl(context = {}, request = {}) {
-  return (
+  const raw =
     request.url ||
     context.siteUrl ||
     context.targetUrl ||
     context.targetDomain ||
     process.env.SITE_URL ||
-    null
-  );
+    null;
+  if (!raw) return null;
+  return /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
 }
 
 module.exports = { fetchUrl, parsePage, fetchSitemapUrls, crawlPages, resolveSiteUrl, extractBodyText };

@@ -1,3 +1,5 @@
+const { enrichAction } = require('../../core/actionMetrics');
+
 function toPriority(score) {
   if (score >= 25) {
     return "high";
@@ -52,7 +54,7 @@ function generateCompetitorActions(analysisResult) {
     .filter((finding) => finding.gapDetected)
     .sort((left, right) => right.pressureScore - left.pressureScore);
 
-  const pressureActions = pressuredFindings.slice(0, 3).map(buildGapAction);
+  const pressureActions = pressuredFindings.slice(0, 3).map(buildGapAction).map(enrichAction);
 
   const highDaGapFinding = pressuredFindings.find((f) => f.daGap > 15);
   if (highDaGapFinding) {

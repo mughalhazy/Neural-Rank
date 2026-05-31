@@ -1,6 +1,7 @@
 const MODULE_KEY = "keyword_analysis";
 const { normalizeProductTarget } = require("../../core/targeting");
 const { classifyIntent } = require("../../core/intentClassifier");
+const { calculateConfidence } = require("../../core/confidenceScore");
 
 function normalizeText(value) {
   if (value === null || value === undefined) {
@@ -232,12 +233,22 @@ function analyzeKeywordInput(normalizedInput) {
   const suggestions = buildKeywordSuggestions(normalizedInput.keywords);
   const opportunities = classifyOpportunities(suggestions);
 
+  const quickWinCount = opportunities.filter(o => o.band === 'quick_win' || o.opportunityBand === 'quick_win').length;
+  const confidence = calculateConfidence({
+    fields: ['suggestions', 'opportunities', normalizedInput.keywords.length ? 'keywords' : null, quickWinCount != null ? 'quickWins' : null].filter(Boolean),
+    required: ['suggestions', 'opportunities', 'keywords', 'intentData'],
+    sampleSize: normalizedInput.keywords.length,
+    sampleTarget: 20,
+  });
+
   return {
     normalizedInput,
     keywordCount: normalizedInput.keywords.length,
     suggestions,
     opportunities,
     summary: summarize(normalizedInput.keywords, opportunities),
+    quickWinCount,
+    confidence,
   };
 }
 

@@ -5,10 +5,10 @@ const adapterImplementations = require("./adapters");
 // Maps each module key to its concrete adapter implementation.
 // Modules not listed here fall back to createProviderAdapter (stub).
 const ADAPTER_MAP = {
-  rank_tracking: adapterImplementations.googleSearchConsole,
+  rank_tracking: adapterImplementations.rankTracking,
   technical_seo_audit: adapterImplementations.pageSpeedInsights,
   backlink_intelligence: adapterImplementations.backlinkProvider,
-  serp_feature_analyzer: adapterImplementations.serpProvider,
+  serp_feature_analyzer: adapterImplementations.serpFeatureAnalyzer,
   analytics_integration: adapterImplementations.googleAnalytics4,
   keyword_analysis: adapterImplementations.keywordAnalysis,
   search_intent_classifier: adapterImplementations.searchIntentClassifier,

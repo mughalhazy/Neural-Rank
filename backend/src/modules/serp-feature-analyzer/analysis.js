@@ -1,4 +1,5 @@
 const { normalizeProductTarget } = require("../../core/targeting");
+const { calculateConfidence } = require("../../core/confidenceScore");
 
 const MODULE_KEY = "serp_feature_analyzer";
 
@@ -113,6 +114,8 @@ function analyzeFeatureOpportunities(normalizedInput) {
       totalEstimatedCtrLift: 0,
       topOpportunity: null,
       featureOwnershipRatioAvg: 100,
+      confidence: calculateConfidence({ fields: [], required: ['keywordAnalyses', 'highValueGaps', 'totalEstimatedCtrLift', 'serpEntries'], sampleSize: 0, sampleTarget: 10 }),
+      featureGapSeverity: 'ok',
     };
   }
 
@@ -136,6 +139,14 @@ function analyzeFeatureOpportunities(normalizedInput) {
     ? Math.round(keywordAnalyses.reduce((s, k) => s + k.featureOwnershipRatio, 0) / keywordAnalyses.length)
     : 100;
 
+  const confidence = calculateConfidence({
+    fields: ['keywordAnalyses', 'highValueGaps', 'totalEstimatedCtrLift', 'serpEntries'],
+    required: ['keywordAnalyses', 'highValueGaps', 'totalEstimatedCtrLift', 'serpEntries'],
+    sampleSize: serpEntries.length,
+    sampleTarget: 10,
+  });
+  const featureGapSeverity = totalFeatureGaps > 10 ? 'high' : totalFeatureGaps > 3 ? 'medium' : 'ok';
+
   return {
     normalizedInput,
     keywordAnalyses,
@@ -145,6 +156,8 @@ function analyzeFeatureOpportunities(normalizedInput) {
     totalEstimatedCtrLift,
     topOpportunity,
     featureOwnershipRatioAvg,
+    confidence,
+    featureGapSeverity,
   };
 }
 

@@ -1,5 +1,6 @@
 const { normalizeProductTarget } = require("../../core/targeting");
 const { keywordDensity } = require("../../core/seoScorer");
+const { calculateConfidence } = require("../../core/confidenceScore");
 
 const MODULE_KEY = "on_page_seo_scorer";
 
@@ -332,6 +333,15 @@ function analyzeOnPage(normalizedInput) {
     ? pageResults.reduce((lowest, p) => p.pageScore < lowest.pageScore ? p : lowest, pageResults[0])
     : null;
 
+  const confidence = calculateConfidence({
+    fields: ['pageResults', siteAverageScore != null ? 'siteAverageScore' : null, topIssues.length ? 'topIssues' : null, highestGapPage ? 'highestGapPage' : null].filter(Boolean),
+    required: ['pageResults', 'siteAverageScore', 'topIssues', 'highestGapPage'],
+    sampleSize: pageResults.length,
+    sampleTarget: 10,
+  });
+
+  const scoreSeverity = siteAverageScore < 40 ? 'high' : siteAverageScore < 70 ? 'medium' : 'ok';
+
   return {
     normalizedInput,
     pageResults,
@@ -342,6 +352,8 @@ function analyzeOnPage(normalizedInput) {
     criticalPageCount: criticalPages.length,
     topIssues,
     highestGapPage,
+    confidence,
+    scoreSeverity,
   };
 }
 

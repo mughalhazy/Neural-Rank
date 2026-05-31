@@ -1,3 +1,5 @@
+const { enrichAction } = require('../../core/actionMetrics');
+
 function toPriority(issueCount) {
   if (issueCount >= 3) {
     return "high";
@@ -50,6 +52,8 @@ function buildImprovementAction(finding) {
       sectionRef: finding.sectionRef,
       action: "Simplify sentence structure — aim for an average sentence length under 20 words. Break complex paragraphs into shorter, scannable blocks.",
       evidence: { issues: finding.issues },
+      currentValue: finding.optimizationScore != null ? `Section score: ${finding.optimizationScore}/100` : null,
+      targetValue: "Score 80+ · avg sentence < 20 words",
     };
   }
 
@@ -109,9 +113,10 @@ function generateOptimizationActions(analysisResult) {
     .filter((finding) => finding.issues.length > 0)
     .sort((left, right) => right.issues.length - left.issues.length)
     .slice(0, 3)
-    .map(buildImprovementAction);
+    .map(buildImprovementAction)
+    .map(enrichAction);
 
-  actions.push(buildBaselineAction(analysisResult.summary));
+  actions.push(enrichAction(buildBaselineAction(analysisResult.summary)));
   return actions;
 }
 

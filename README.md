@@ -200,11 +200,13 @@ All vars are documented in `.env.example`. Copy it to `.env` for local dev. Prod
 
 | Variable | Module(s) |
 |---|---|
-| `GSC_ACCESS_TOKEN` | rank_tracking, topical_authority |
-| `GSC_SITE_URL` | rank_tracking, topical_authority |
-| `GA4_ACCESS_TOKEN` | analytics_integration |
-| `GA4_PROPERTY_ID` | analytics_integration |
-| `PAGESPEED_API_KEY` | technical_seo_audit |
-| `BACKLINK_PROVIDER` | backlink_intelligence |
-| `BACKLINK_API_KEY` | backlink_intelligence |
+| `GSC_ACCESS_TOKEN` | keyword_analysis, search_intent_classifier |
+| `GSC_SITE_URL` | keyword_analysis, search_intent_classifier |
+| `GA4_ACCESS_TOKEN` | analytics_integration (local fallback active without this) |
+| `GA4_PROPERTY_ID` | analytics_integration (local fallback active without this) |
+| `PAGESPEED_API_KEY` | technical_seo_audit (local fallback active without this) |
+| `SERP_PROVIDER` | competitor_analysis |
+| `SERP_API_KEY` | competitor_analysis |
+| `BACKLINK_PROVIDER` | backlink_intelligence (local fallback active without this) |
+| `BACKLINK_API_KEY` | backlink_intelligence (local fallback active without this) |
 | `BACKLINK_TARGET` | backlink_intelligence |

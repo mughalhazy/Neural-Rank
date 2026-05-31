@@ -1,5 +1,6 @@
 const { normalizeProductTarget } = require("../../core/targeting");
 const { batchClassifyIntents } = require("../../core/intentClassifier");
+const { calculateConfidence } = require("../../core/confidenceScore");
 
 const MODULE_KEY = "search_intent_classifier";
 
@@ -51,6 +52,8 @@ function analyzeSearchIntent(normalizedInput) {
       highValueMisaligned: [],
       alignmentScore: 100,
       totalKeywords: 0,
+      confidence: calculateConfidence({ fields: [], required: ['classifiedKeywords', 'intentDistribution', 'misalignedKeywords', 'highValueMisaligned'], sampleSize: 0, sampleTarget: 15 }),
+      alignmentSeverity: 'ok',
     };
   }
 
@@ -96,6 +99,14 @@ function analyzeSearchIntent(normalizedInput) {
     (k) => k.primaryIntent === "commercial" || k.primaryIntent === "transactional",
   );
 
+  const confidence = calculateConfidence({
+    fields: ['classifiedKeywords', 'intentDistribution', 'misalignedKeywords', 'highValueMisaligned'],
+    required: ['classifiedKeywords', 'intentDistribution', 'misalignedKeywords', 'highValueMisaligned'],
+    sampleSize: keywords.length,
+    sampleTarget: 15,
+  });
+  const alignmentSeverity = alignmentScore < 40 ? 'high' : alignmentScore < 70 ? 'medium' : 'ok';
+
   return {
     normalizedInput,
     classifiedKeywords,
@@ -105,6 +116,8 @@ function analyzeSearchIntent(normalizedInput) {
     highValueMisaligned,
     alignmentScore,
     totalKeywords: keywords.length,
+    confidence,
+    alignmentSeverity,
   };
 }
 

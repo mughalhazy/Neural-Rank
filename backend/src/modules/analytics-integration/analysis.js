@@ -1,5 +1,6 @@
 const { normalizeProductTarget } = require("../../core/targeting");
 const { ctrEfficiencyScore, ctrOpportunityLift } = require("../../core/seoScorer");
+const { calculateConfidence } = require("../../core/confidenceScore");
 
 const MODULE_KEY = "analytics_integration";
 
@@ -153,6 +154,14 @@ function analyzeAnalyticsData(normalizedInput) {
   const landingPagePerformance = analyzeLandingPagePerformance(ga4.pageMetrics);
   const overallHealthScore = computeOverallHealthScore(ctrAnalysis, indexHealth, landingPagePerformance);
 
+  const confidence = calculateConfidence({
+    fields: ['ctrAnalysis', 'indexHealth', 'landingPagePerformance', gsc.searchAnalytics.length ? 'gscData' : null, ga4.pageMetrics.length ? 'ga4Data' : null].filter(Boolean),
+    required: ['ctrAnalysis', 'indexHealth', 'landingPagePerformance', 'gscData', 'ga4Data'],
+    sampleSize: gsc.searchAnalytics.length + ga4.pageMetrics.length,
+    sampleTarget: 30,
+  });
+  const healthSeverity = overallHealthScore < 50 ? 'high' : overallHealthScore < 75 ? 'medium' : 'ok';
+
   return {
     normalizedInput,
     ctrAnalysis,
@@ -163,6 +172,8 @@ function analyzeAnalyticsData(normalizedInput) {
     healthBand: overallHealthScore >= 75 ? "healthy" : overallHealthScore >= 50 ? "needs_work" : "critical",
     totalSearchQueries: gsc.searchAnalytics.length,
     totalPageMetrics: ga4.pageMetrics.length,
+    confidence,
+    healthSeverity,
   };
 }
 

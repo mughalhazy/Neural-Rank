@@ -1,6 +1,7 @@
 const MODULE_KEY = "content_listing_insights";
 const { normalizeProductTarget } = require("../../core/targeting");
 const { readabilityTier, estimateAvgSentenceLength } = require("../../core/seoScorer");
+const { calculateConfidence } = require("../../core/confidenceScore");
 
 const EEAT_EXPERIENCE_MARKERS = [
   "i found", "in my experience", "i tested", "we tested", "i tried", "our team",
@@ -259,12 +260,27 @@ function analyzeContentListingInput(normalizedInput) {
     normalizedInput.competitorWordCounts,
   );
 
+  const confidence = calculateConfidence({
+    fields: [contentAnalysis ? 'contentAnalysis' : null, listingAnalysis ? 'listingAnalysis' : null, competitorDepthComparison ? 'competitorDepthComparison' : null, contentAnalysis?.wordCount ? 'wordCount' : null].filter(Boolean),
+    required: ['contentAnalysis', 'listingAnalysis', 'wordCount', 'competitorDepthComparison'],
+    sampleSize: normalizedInput.pages ? normalizedInput.pages.length : 1,
+    sampleTarget: 5,
+  });
+
+  const wordCount = contentAnalysis?.wordCount || 0;
+  const competitorAvg = competitorDepthComparison?.avgCompetitorWordCount || null;
+  const wordCountGap = competitorAvg ? competitorAvg - wordCount : null;
+  const depthSeverity = wordCountGap != null ? (wordCountGap > 500 ? 'high' : wordCountGap > 200 ? 'medium' : 'ok') : 'ok';
+
   return {
     normalizedInput,
     contentAnalysis,
     listingAnalysis,
     competitorDepthComparison,
     summary: summarize(contentAnalysis, listingAnalysis),
+    confidence,
+    wordCountGap,
+    depthSeverity,
   };
 }
 

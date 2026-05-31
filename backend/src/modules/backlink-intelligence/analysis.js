@@ -6,6 +6,7 @@ const {
   computeAnchorDistribution,
   anchorDiversityScore,
 } = require("../../core/domainAuthorityScorer");
+const { calculateConfidence } = require("../../core/confidenceScore");
 
 const MODULE_KEY = "backlink_intelligence";
 
@@ -137,6 +138,14 @@ function analyzeBacklinks(normalizedInput) {
     diversityScore * 0.3,
   );
 
+  const confidence = calculateConfidence({
+    fields: ['profileSummary', 'authorityDistribution', backlinks.length ? 'backlinks' : null, competitorLinkGap.opportunityCount >= 0 ? 'competitorLinkGap' : null].filter(Boolean),
+    required: ['profileSummary', 'authorityDistribution', 'backlinks', 'competitorLinkGap'],
+    sampleSize: backlinks.length,
+    sampleTarget: 50,
+  });
+  const authoritySeverity = overallAuthorityScore < 40 ? 'high' : overallAuthorityScore < 70 ? 'medium' : 'ok';
+
   return {
     normalizedInput,
     profileSummary,
@@ -148,6 +157,8 @@ function analyzeBacklinks(normalizedInput) {
     competitorLinkGap,
     overallAuthorityScore,
     authorityTier: authorityTier(normalizedInput.targetDA || profileSummary.averageDomainAuthority),
+    confidence,
+    authoritySeverity,
   };
 }
 

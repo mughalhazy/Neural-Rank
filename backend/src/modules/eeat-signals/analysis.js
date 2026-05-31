@@ -1,4 +1,5 @@
 const { normalizeProductTarget } = require("../../core/targeting");
+const { calculateConfidence } = require("../../core/confidenceScore");
 
 const MODULE_KEY = "eeat_signals";
 
@@ -190,6 +191,16 @@ function analyzeEeat(normalizedInput) {
   const ymylRiskLevel = YMYL_CATEGORIES.has(niche) ? "high_scrutiny" : "standard";
   const eeatTier = overallEeatScore >= 70 ? "strong" : overallEeatScore >= 40 ? "moderate" : "weak";
 
+  const filledSignals = [experience, expertise, authoritativeness, trustworthiness].filter(Boolean).length;
+  const confidence = calculateConfidence({
+    fields: ['experience', 'expertise', 'authoritativeness', 'trustworthiness', 'overallEeatScore', overallEeatScore > 0 ? 'score' : null].filter(Boolean),
+    required: ['experience', 'expertise', 'authoritativeness', 'trustworthiness', 'overallEeatScore', 'ymylRiskLevel'],
+    sampleSize: filledSignals,
+    sampleTarget: 6,
+  });
+
+  const overallSeverity = eeatTier === 'weak' ? 'high' : eeatTier === 'moderate' ? 'medium' : 'ok';
+
   return {
     normalizedInput,
     experience,
@@ -199,6 +210,8 @@ function analyzeEeat(normalizedInput) {
     overallEeatScore,
     eeatTier,
     ymylRiskLevel,
+    confidence,
+    overallSeverity,
   };
 }
 

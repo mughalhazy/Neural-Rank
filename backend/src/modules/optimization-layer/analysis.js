@@ -1,6 +1,7 @@
 const MODULE_KEY = "optimization_layer";
 const { normalizeProductTarget } = require("../../core/targeting");
 const { readabilityTier, estimateAvgSentenceLength, keywordDensity } = require("../../core/seoScorer");
+const { calculateConfidence } = require("../../core/confidenceScore");
 
 function normalizeText(value) {
   if (value === null || value === undefined) {
@@ -144,6 +145,19 @@ function analyzeOptimizationLayer(moduleInput = {}, adapterResult = {}) {
       (left, right) => right.issues.length - left.issues.length,
     )[0] || null;
 
+  const confidence = calculateConfidence({
+    fields: ['sectionFindings', sectionFindings.length ? 'sections' : null, normalizedInput.targetKeywords.length ? 'keywords' : null, highestGapSection ? 'highestGap' : null].filter(Boolean),
+    required: ['sectionFindings', 'sections', 'keywords', 'freshness'],
+    sampleSize: normalizedInput.sections.length,
+    sampleTarget: 5,
+  });
+
+  const overallScore = sectionFindings.length > 0
+    ? Math.round(sectionFindings.reduce((s, f) => s + (f.optimizationScore || 50), 0) / sectionFindings.length)
+    : 50;
+  const overallSeverity = overallScore < 40 ? 'high' : overallScore < 70 ? 'medium' : 'ok';
+  const staleCount = sectionFindings.filter(f => f.issues && f.issues.includes('content_stale')).length;
+
   return {
     normalizedInput,
     sectionFindings,
@@ -153,6 +167,10 @@ function analyzeOptimizationLayer(moduleInput = {}, adapterResult = {}) {
       targetKeywordCount: normalizedInput.targetKeywords.length,
       highestGapSectionRef: highestGapSection?.sectionRef || null,
     },
+    confidence,
+    overallScore,
+    overallSeverity,
+    staleCount,
   };
 }
 

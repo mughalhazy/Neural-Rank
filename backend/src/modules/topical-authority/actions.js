@@ -1,3 +1,5 @@
+const { enrichAction } = require('../../core/actionMetrics');
+
 function toPriority(score) {
   if (score >= 10) return "high";
   if (score >= 4) return "medium";
@@ -14,6 +16,8 @@ function createActionFromInsight(insight) {
         action: `${insight.evidence.uncoveredCount} topic(s) have zero content. Start with the topics most frequently covered by competitors. For each: create a comprehensive pillar page (2000+ words) before building supporting cluster content.`,
         priority: "high",
         targetTopics: topics,
+        currentValue: insight.evidence.coveragePct != null ? `Coverage: ${insight.evidence.coveragePct}%` : null,
+        targetValue: "80%+ topic coverage",
       };
     }
 
@@ -25,6 +29,8 @@ function createActionFromInsight(insight) {
         action: `${insight.evidence.count} topic cluster(s) have supporting content but no pillar page. Write a comprehensive 2000+ word definitive guide for each cluster, then internally link all supporting pieces to it.`,
         priority: "high",
         targetTopics: topics,
+        currentValue: `${insight.evidence.count || 0} clusters without pillar page`,
+        targetValue: "1 pillar page per core topic cluster",
       };
     }
 
@@ -69,6 +75,7 @@ function prioritizeTopicalAuthorityActions(insightsPayload) {
 
   const actionsPayload = insightsPayload
     .map(createActionFromInsight)
+    .map(enrichAction)
     .filter((action) => {
       if (seen.has(action.type)) return false;
       seen.add(action.type);

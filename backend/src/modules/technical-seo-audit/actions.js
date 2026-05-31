@@ -1,3 +1,5 @@
+const { enrichAction } = require('../../core/actionMetrics');
+
 function toPriority(score) {
   if (score >= 10) return "high";
   if (score >= 4) return "medium";
@@ -6,16 +8,18 @@ function toPriority(score) {
 
 function createActionFromInsight(insight) {
   switch (insight.type) {
-    case "core_web_vitals_failing":
+    case "core_web_vitals_failing": {
+      const failingVitals = Object.entries(insight.evidence || {}).filter(([, v]) => v).map(([k]) => k.toUpperCase());
       return {
         type: "fix_core_web_vitals",
         title: "Fix failing Core Web Vitals",
         action: "Investigate and resolve poor LCP, CLS, or INP scores. Prioritise image optimisation, layout shift elimination, and interaction responsiveness.",
         priority: "high",
-        affectedVitals: Object.entries(insight.evidence)
-          .filter(([, v]) => v)
-          .map(([k]) => k.toUpperCase()),
+        affectedVitals: failingVitals,
+        currentValue: failingVitals.length ? `Failing: ${failingVitals.join(', ')}` : "Core Web Vitals failing",
+        targetValue: "LCP < 2.5s · CLS < 0.1 · Score 90+",
       };
+    }
 
     case "crawlability_blocked":
       return {
@@ -81,6 +85,7 @@ function prioritizeTechnicalSeoActions(insightsPayload) {
   const seen = new Set();
   const actionsPayload = insightsPayload
     .map(createActionFromInsight)
+    .map(enrichAction)
     .filter((action) => {
       if (seen.has(action.type)) return false;
       seen.add(action.type);

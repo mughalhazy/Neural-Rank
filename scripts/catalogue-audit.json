@@ -1,14 +1,14 @@
 {
   "meta": {
     "created": "2026-05-23",
-    "updated": "2026-05-25",
-    "note": "Phase 7 paths updated 2026-05-25 — all ops/ → docs/ops/, scripts/*.md → docs/audit/, decisions renamed to adr-NNN pattern, all others lowercased kebab-case",
+    "updated": "2026-05-27",
+    "note": "2026-05-27: 7 new docs added — upgrade-plan.md (root) + 6 docs/upgrade/ specs for interpretation & actionability upgrade",
     "process": "docs/audit/catalogue-audit-process.md",
-    "total": 92,
+    "total": 99,
     "batch_size": 10,
     "batches_total": 10,
     "batches_done": 10,
-    "entries_done": 90
+    "entries_done": 99
   },
   "entries": [
     {
@@ -838,6 +838,69 @@
       "done": true,
       "purpose": "Durable execution log for doc normalisation — records phase status, per-doc verdicts, Phase 7 rename map, and session resumption anchor across all 8 phases",
       "description": "Phase 1–8 status tables (phases 1–6 DONE, 7–8 IN PROGRESS/PENDING); legend for all verdict types; summary table; Phase 7 rename map section; how-to-resume instructions at top"
+    },
+    {
+      "id": 93,
+      "path": "upgrade-plan.md",
+      "status": "LIVE",
+      "batch": 12,
+      "done": true,
+      "purpose": "Master upgrade plan for the interpretation & actionability pass — 62-task checklist anchoring all Phase 1–4 build work; consult before and after every implementation session to mark progress",
+      "description": "62 checkboxes across 4 phases (action card enrichment, confidence scoring, analysis depth/anomaly detection, AI layer placeholder); per-phase task list with file targets; execution order table; file change summary (3 new core files, 32 module file updates, 1 frontend update)"
+    },
+    {
+      "id": 94,
+      "path": "docs/upgrade/action-schema.md",
+      "status": "LIVE",
+      "batch": 12,
+      "done": true,
+      "purpose": "Authoritative contract for the enriched action object shape — read before modifying any module actions.js to ensure all 16 files produce the same extended action interface",
+      "description": "Before/after action object interface with full field definitions; null handling rules; currentValue/targetValue format rules with good/bad examples; per-module current→target reference table for all 16 active modules"
+    },
+    {
+      "id": 95,
+      "path": "docs/upgrade/action-metrics-spec.md",
+      "status": "LIVE",
+      "batch": 12,
+      "done": true,
+      "purpose": "Implementation spec for backend/src/core/actionMetrics.js — defines the full effort and impact lookup tables and enrichAction() API that all module actions.js files must call",
+      "description": "getEffort(), getImpact(), enrichAction() API with signatures and examples; 24-entry effort table with label and minutes; 24-entry impact table with label, range, and unit; complete implementation skeleton"
+    },
+    {
+      "id": 96,
+      "path": "docs/upgrade/confidence-score-spec.md",
+      "status": "LIVE",
+      "batch": 12,
+      "done": true,
+      "purpose": "Implementation spec for backend/src/core/confidenceScore.js — defines the scoring formula, output shape, and per-module configuration so all 16 analysis.js files attach consistent confidence signals",
+      "description": "Three-component formula (fieldCompleteness 40%, sampleAdequacy 35%, signalAgreement 25%); output shape with score/label/detail; calculateConfidence() and quickConfidence() API; per-module configuration table (required fields + sampleTarget for all 16 modules); implementation skeleton"
+    },
+    {
+      "id": 97,
+      "path": "docs/upgrade/anomaly-detector-spec.md",
+      "status": "LIVE",
+      "batch": 12,
+      "done": true,
+      "purpose": "Implementation spec for backend/src/core/anomalyDetector.js — defines the z-score outlier detection functions consumed by site-architecture and topical-authority analysis modules",
+      "description": "Z-score algorithm; detectOutlier(), flagPageAnomaly(), detectDropoff() API with signatures, examples, and edge-case behaviour; plain-English label format; hint-by-metric table; implementation skeleton"
+    },
+    {
+      "id": 98,
+      "path": "docs/upgrade/module-analysis-contracts.md",
+      "status": "LIVE",
+      "batch": 12,
+      "done": true,
+      "purpose": "Per-module output contracts for all 16 analysis.js files after the Phase 3 severity gradient work — the definitive reference for what fields each module must produce; consult before touching any analysis.js",
+      "description": "16 module sections each with new/upgraded field definitions, severity gradient rules (high/medium/ok thresholds), and anomaly detection usage; conflict and convergence detection rules for unified_workflow_layer; readability grade label mapping; all existing fields preserved"
+    },
+    {
+      "id": 99,
+      "path": "docs/upgrade/frontend-enrichment-spec.md",
+      "status": "LIVE",
+      "batch": 12,
+      "done": true,
+      "purpose": "UI change specification for ResultRenderer.jsx — defines exact JSX, props, and visual design for the ActionCard enrichment, confidence chip, and UnifiedWorkflowAnalysis renderer; consult before making any frontend changes for the upgrade",
+      "description": "ActionCard current→target row and effort+impact chip row with exact JSX; ConfidenceChip component with High/Medium/Low colour map and tooltip; Section badge prop addition; UnifiedWorkflowAnalysis renderer layout with SeveritySummaryBar, convergent signals box, conflict box, and top issues list; component change summary table"
     }
   ]
 }

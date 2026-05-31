@@ -1,0 +1,180 @@
+/* ============================================================
+   NEURAL RANK — DESIGN TOKEN SYSTEM  (L7 locked v1.0)
+   DO NOT edit tokens here directly.
+   Source of truth: tailwind.config.js + this file in sync.
+   ============================================================ */
+
+/* ── Google Fonts ─────────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&family=Work+Sans:wght@300;400;500;600;700&display=swap');
+
+/* ── Light mode tokens ────────────────────────────────────────────────────── */
+:root {
+
+  /* Surface hierarchy */
+  --surface-0: #f8f9fc;   /* page background         */
+  --surface-1: #ffffff;   /* card background         */
+  --surface-2: #f1f5f9;   /* inner panel / row hover */
+  --surface-3: #e2e8f0;   /* dividers / borders      */
+
+  /* Text hierarchy */
+  --text-1: #0f172a;      /* primary text            */
+  --text-2: #475569;      /* secondary text          */
+  --text-3: #94a3b8;      /* muted / labels          */
+
+  /* Brand */
+  --primary:       #3d5198;
+  --primary-light: #eef0f9;
+  --accent:        #25AFE0;
+  --accent-light:  #d0f0fb;
+
+  /* Semantic chart palette — NEVER assign arbitrarily */
+  --chart-primary: #3d5198;  /* main metric, score bars       */
+  --chart-accent:  #25AFE0;  /* secondary metric, trend lines */
+  --chart-success: #00E396;  /* positive / good / strong      */
+  --chart-warning: #FFBE40;  /* moderate / caution            */
+  --chart-danger:  #EE6666;  /* weak / critical / error       */
+  --chart-purple:  #666CFF;  /* tertiary / comparison         */
+  --chart-muted:   #94A3B8;  /* background / neutral fill     */
+
+  /* Module / integration status */
+  --status-strong:    #00E396;
+  --status-moderate:  #FFBE40;
+  --status-weak:      #EE6666;
+  --status-locked:    #94A3B8;
+  --status-connected: #00E396;
+  --status-error:     #EE6666;
+
+  /* Density — compact (default) */
+  --nr-1: 4px;
+  --nr-2: 8px;
+  --nr-3: 12px;
+  --nr-4: 16px;
+  --nr-5: 24px;
+
+  /* Sidebar rhythm */
+  --sidebar-width:       260px;
+  --sidebar-collapsed:   68px;
+  --sidebar-item-height: 42px;
+  --sidebar-group-gap:   24px;
+  --sidebar-icon-size:   20px;
+  --sidebar-font-size:   13px;
+  --sidebar-indent:      16px;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius:    10px;
+  --radius-lg: 14px;
+
+  /* Elevation — prefer surface layering over shadows */
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.06);
+  --shadow:    0 2px 8px 0 rgb(0 0 0 / 0.08);
+  --shadow-lg: 0 4px 16px 0 rgb(0 0 0 / 0.10);
+
+  /* Transition */
+  --transition: 0.15s ease;
+
+  /* ── shadcn/ui CSS variable slots (space-sep RGB) ─────────────────────── */
+  --bg:         248 249 252;   /* surface-0  */
+  --fg:         15 23 42;      /* text-1     */
+  --card-rgb:   255 255 255;   /* surface-1  */
+  --card-fg:    15 23 42;
+  --popover-rgb: 255 255 255;
+  --popover-fg:  15 23 42;
+  --muted-rgb:  241 245 249;   /* surface-2  */
+  --muted-fg:   148 163 184;   /* text-3     */
+  --border-rgb: 226 232 240;   /* surface-3  */
+  --input-rgb:  226 232 240;
+  --ring-rgb:   61 81 152;     /* primary    */
+}
+
+/* ── Dark mode tokens ─────────────────────────────────────────────────────── */
+.dark {
+  --surface-0: #0f172a;
+  --surface-1: #1e293b;
+  --surface-2: #334155;
+  --surface-3: #475569;
+
+  --text-1: #f8fafc;
+  --text-2: #cbd5e1;
+  --text-3: #64748b;
+
+  --primary:       #6382ff;
+  --primary-light: #1e2a4a;
+  --accent:        #25AFE0;
+  --accent-light:  #0c2a38;
+
+  /* chart palette unchanged in dark — semantic meaning must persist */
+
+  --status-strong:    #00E396;
+  --status-moderate:  #FFBE40;
+  --status-weak:      #EE6666;
+  --status-locked:    #64748b;
+  --status-connected: #00E396;
+  --status-error:     #EE6666;
+
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.30);
+  --shadow:    0 2px 8px 0 rgb(0 0 0 / 0.40);
+  --shadow-lg: 0 4px 16px 0 rgb(0 0 0 / 0.50);
+
+  /* shadcn slots — dark */
+  --bg:          15 23 42;
+  --fg:          248 250 252;
+  --card-rgb:    30 41 59;
+  --card-fg:     248 250 252;
+  --popover-rgb: 30 41 59;
+  --popover-fg:  248 250 252;
+  --muted-rgb:   51 65 85;
+  --muted-fg:    100 116 139;
+  --border-rgb:  71 85 105;
+  --input-rgb:   71 85 105;
+  --ring-rgb:    99 130 255;
+}
+
+/* ── Density utility classes ──────────────────────────────────────────────── */
+.density-compact {
+  --nr-1: 4px;
+  --nr-2: 8px;
+  --nr-3: 12px;
+  --nr-4: 16px;
+  --nr-5: 24px;
+}
+
+.density-standard {
+  --nr-1: 4px;
+  --nr-2: 8px;
+  --nr-3: 16px;
+  --nr-4: 24px;
+  --nr-5: 32px;
+}
+
+.density-relaxed {
+  --nr-1: 8px;
+  --nr-2: 12px;
+  --nr-3: 20px;
+  --nr-4: 32px;
+  --nr-5: 40px;
+}
+
+/* ── Base resets ──────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  background-color: var(--surface-0);
+  color: var(--text-1);
+  font-family: 'Work Sans', sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 700;
+  color: var(--text-1);
+}
+
+/* ── Scrollbar (compact, analytical feel) ─────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--surface-2); }
+::-webkit-scrollbar-thumb { background: var(--surface-3); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-3); }

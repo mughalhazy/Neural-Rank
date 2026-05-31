@@ -1,3 +1,5 @@
+const { enrichAction } = require('../../core/actionMetrics');
+
 function toPriority(score) {
   if (score >= 10) return "high";
   if (score >= 4) return "medium";
@@ -14,6 +16,8 @@ function createActionFromInsight(insight) {
         action: `${insight.evidence.count} commercial/transactional keyword(s) are served by wrong content types. Prioritise reformatting these pages — the revenue impact is direct. ${keywords.length > 0 ? `Affected keywords: ${keywords.join(", ")}.` : ""}`,
         priority: "high",
         affectedKeywords: keywords,
+        currentValue: `${insight.evidence.count || 0} high-value keywords misaligned`,
+        targetValue: "0 commercial/transactional mismatches",
       };
     }
 
@@ -23,6 +27,8 @@ function createActionFromInsight(insight) {
         title: "Conduct a full content-intent alignment audit",
         action: `${insight.evidence.misalignedCount} pages have intent mismatches. Map each page to its primary keyword's intent and restructure content format accordingly. Use the classified keyword list as a prioritised audit checklist.`,
         priority: toPriority(insight.severityScore + insight.evidenceCount),
+        currentValue: insight.evidence.misalignedCount ? `${insight.evidence.misalignedCount} misaligned pages` : null,
+        targetValue: "0 intent mismatches",
       };
 
     case "intent_misalignment_detected":
@@ -57,6 +63,7 @@ function prioritizeSearchIntentActions(insightsPayload) {
 
   const actionsPayload = insightsPayload
     .map(createActionFromInsight)
+    .map(enrichAction)
     .filter((action) => {
       if (seen.has(action.type)) return false;
       seen.add(action.type);
@@ -69,12 +76,12 @@ function prioritizeSearchIntentActions(insightsPayload) {
     );
 
   if (!seen.has("audit_content_format_quarterly")) {
-    actionsPayload.push({
+    actionsPayload.push(enrichAction({
       type: "audit_content_format_quarterly",
       title: "Schedule quarterly content-intent alignment review",
       action: "Re-run the search intent classifier every quarter after publishing new content to catch format drift before it affects rankings.",
       priority: "low",
-    });
+    }));
   }
 
   const priorityPayload = actionsPayload.map((a) => ({

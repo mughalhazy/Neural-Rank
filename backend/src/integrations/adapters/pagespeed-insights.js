@@ -125,9 +125,174 @@ async function fetchPageSpeed(apiKey, url, strategy = "mobile") {
   return result.body;
 }
 
+// ── Local fallback — anchored to docs/upgrade/local-adapter-technical-seo-audit.md ──
+
+const { fetchUrl: htmlFetch, parsePage: htmlParse, fetchSitemapUrls, resolveSiteUrl } = require("./html-fetcher");
+
+function countTag(html, tag) {
+  return (html.match(new RegExp(`<${tag}[\\s>]`, "gi")) || []).length;
+}
+
+function parseRobots(body) {
+  const disallows = [];
+  const sitemapUrls = [];
+  let crawlDelay = null;
+  for (const line of body.split(/\r?\n/)) {
+    const l = line.trim();
+    if (/^Disallow:\s*/i.test(l)) {
+      const path = l.replace(/^Disallow:\s*/i, "").trim();
+      if (path) disallows.push(path);
+    }
+    if (/^Sitemap:\s*/i.test(l)) {
+      const u = l.replace(/^Sitemap:\s*/i, "").trim();
+      if (u) sitemapUrls.push(u);
+    }
+    if (/^Crawl-delay:\s*/i.test(l)) {
+      const n = Number(l.replace(/^Crawl-delay:\s*/i, "").trim());
+      if (Number.isFinite(n)) crawlDelay = n;
+    }
+  }
+  return { found: true, disallows, sitemapUrls, crawlDelay };
+}
+
+function extractSchemaTypes(html) {
+  const types = [];
+  for (const m of html.matchAll(
+    /<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi,
+  )) {
+    try {
+      const parsed = JSON.parse(m[1].trim());
+      const items = Array.isArray(parsed) ? parsed : [parsed];
+      for (const item of items) {
+        if (item && item["@type"]) {
+          const t = Array.isArray(item["@type"]) ? item["@type"] : [item["@type"]];
+          types.push(...t.map(String));
+        }
+      }
+    } catch { /* skip */ }
+  }
+  return types;
+}
+
+function derivePerformanceScore(responseTimeMs, htmlSize, scriptCount, hasViewport) {
+  let score = 100;
+  if (responseTimeMs > 1000) score -= 20;
+  else if (responseTimeMs > 500) score -= 10;
+  if (htmlSize > 500000) score -= 20;
+  else if (htmlSize > 200000) score -= 10;
+  if (scriptCount > 20) score -= 15;
+  else if (scriptCount > 10) score -= 7;
+  if (!hasViewport) score -= 10;
+  return Math.min(Math.max(score, 0), 95);
+}
+
+function classifyLcp(ms) {
+  if (ms == null) return "unknown";
+  if (ms <= 2500) return "good";
+  if (ms <= 4000) return "needs_improvement";
+  return "poor";
+}
+
+async function collectLocal(url) {
+  try {
+    const { URL: NodeURL } = require("node:url");
+    const parsed = new NodeURL(url);
+    const base = `${parsed.protocol}//${parsed.hostname}`;
+
+    const start = Date.now();
+    const homeRes = await htmlFetch(url, { timeout: 12000 });
+    const responseTimeMs = Date.now() - start;
+
+    if (homeRes.statusCode !== 200) {
+      return {
+        status: "integration_error",
+        reason: `HTTP ${homeRes.statusCode}`,
+        normalizedPayload: {},
+      };
+    }
+
+    const htmlSize = Buffer.byteLength(homeRes.body, "utf8");
+    const scriptCount = countTag(homeRes.body, "script");
+    const hasViewport = /<meta[^>]+name=["']viewport["']/i.test(homeRes.body);
+    const schemaTypes = extractSchemaTypes(homeRes.body);
+
+    const performanceScore = derivePerformanceScore(responseTimeMs, htmlSize, scriptCount, hasViewport);
+
+    // Robots
+    let robotsData = { found: false, disallows: [], sitemapUrls: [], crawlDelay: null };
+    try {
+      const rRes = await htmlFetch(`${base}/robots.txt`, { timeout: 6000 });
+      if (rRes.statusCode === 200) robotsData = parseRobots(rRes.body);
+    } catch { /* ignore */ }
+
+    // Sitemap
+    let sitemapData = { found: false, urlCount: 0, urls: [] };
+    try {
+      const sUrls = await fetchSitemapUrls(url, 50);
+      if (sUrls.length > 0) sitemapData = { found: true, urlCount: sUrls.length, urls: sUrls };
+    } catch { /* ignore */ }
+
+    // Crawl sample — homepage + up to 9 sitemap pages
+    const crawlUrls = [url, ...sitemapData.urls.filter((u) => u !== url).slice(0, 9)];
+    const crawlData = [];
+
+    await Promise.allSettled(
+      crawlUrls.map(async (u) => {
+        const s = Date.now();
+        try {
+          const r = await htmlFetch(u, { timeout: 10000 });
+          const p = r.statusCode === 200 ? htmlParse(r.body, u) : null;
+          crawlData.push({
+            url: u,
+            statusCode: r.statusCode,
+            redirectUrl: r.finalUrl !== u ? r.finalUrl : null,
+            responseTimeMs: Date.now() - s,
+            htmlSize: Buffer.byteLength(r.body, "utf8"),
+            hasViewportMeta: p ? /<meta[^>]+name=["']viewport["']/i.test(r.body) : false,
+            isHttps: u.startsWith("https"),
+            scriptCount: countTag(r.body, "script"),
+            cssLinkCount: (r.body.match(/<link[^>]+rel=["']stylesheet["']/gi) || []).length,
+            internalLinks: p ? p.internalLinks.length : 0,
+          });
+        } catch {
+          crawlData.push({ url: u, statusCode: 0, responseTimeMs: Date.now() - s, htmlSize: 0,
+            hasViewportMeta: false, isHttps: u.startsWith("https"),
+            scriptCount: 0, cssLinkCount: 0, internalLinks: 0, redirectUrl: null });
+        }
+      }),
+    );
+
+    const schemaData = schemaTypes.map((type) => ({ type, url }));
+
+    return {
+      status: "integration_connected",
+      normalizedPayload: {
+        pageSpeedData: {
+          url,
+          lcp: responseTimeMs,
+          lcpStatus: classifyLcp(responseTimeMs),
+          cls: null,
+          clsStatus: "unknown",
+          inp: null,
+          inpStatus: "unknown",
+          performanceScore,
+          byStrategy: {},
+        },
+        crawlData,
+        robotsData,
+        sitemapData,
+        schemaData,
+        _meta: { source: "local_estimate", pagesFetched: crawlData.length },
+      },
+    };
+  } catch (err) {
+    return { status: "integration_error", reason: err.message, normalizedPayload: {} };
+  }
+}
+
 async function collect(context = {}, request = {}) {
   const { apiKey } = resolveCredentials(context);
-  const url = request.url || context.targetUrl || null;
+  const url = request.url || context.targetUrl || resolveSiteUrl(context, request) || null;
 
   if (!url) {
     return {
@@ -137,6 +302,9 @@ async function collect(context = {}, request = {}) {
       normalizedPayload: {},
     };
   }
+
+  // Local fallback when no API key
+  if (!apiKey) return collectLocal(url);
 
   const strategies = request.strategies || ["mobile", "desktop"];
 

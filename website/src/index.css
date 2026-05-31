@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 150 8% 5%;
+    --foreground: 39 35% 93%;
+    --card: 132 8% 11%;
+    --card-foreground: 39 35% 93%;
+    --popover: 120 7% 8%;
+    --popover-foreground: 39 35% 93%;
+    --primary: 82 100% 62%;
+    --primary-foreground: 150 8% 5%;
+    --secondary: 120 7% 8%;
+    --secondary-foreground: 39 35% 93%;
+    --muted: 120 5% 14%;
+    --muted-foreground: 33 9% 62%;
+    --accent: 133 41% 31%;
+    --accent-foreground: 39 35% 93%;
+    --destructive: 0 65% 46%;
+    --destructive-foreground: 39 35% 93%;
+    --border: 45 13% 25%;
+    --input: 45 13% 25%;
+    --ring: 82 100% 62%;
+    --radius: 0.5rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    letter-spacing: 0;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background-color: #0b0d0c;
+    letter-spacing: 0;
+    min-width: 320px;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  ::selection {
+    background: rgba(182, 255, 59, 0.2);
+    color: #f4f0e8;
+  }
+}
+
+@layer components {
+  .site-grid {
+    background-image:
+      linear-gradient(rgba(214, 181, 109, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(214, 181, 109, 0.04) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .grain {
+    background-image:
+      linear-gradient(180deg, rgba(244, 240, 232, 0.045), transparent 34%),
+      linear-gradient(135deg, rgba(214, 181, 109, 0.09), transparent 30%),
+      linear-gradient(225deg, rgba(47, 111, 62, 0.09), transparent 38%);
+  }
+
+  .command-surface {
+    background:
+      linear-gradient(180deg, rgba(244, 240, 232, 0.06), transparent 26%),
+      linear-gradient(135deg, rgba(28, 33, 29, 0.98), rgba(13, 15, 13, 0.98));
+  }
+
+  .command-grid {
+    background-image:
+      linear-gradient(rgba(244, 240, 232, 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(244, 240, 232, 0.045) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .gold-divider {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(214, 181, 109, 0.8),
+      rgba(182, 255, 59, 0.22),
+      transparent
+    );
+  }
+
+  .section-shadow {
+    box-shadow: inset 0 1px 0 rgba(244, 240, 232, 0.04);
+  }
+}

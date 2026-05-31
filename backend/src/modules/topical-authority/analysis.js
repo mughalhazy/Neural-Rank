@@ -1,4 +1,6 @@
 const { normalizeProductTarget } = require("../../core/targeting");
+const { calculateConfidence } = require("../../core/confidenceScore");
+const { flagPageAnomaly } = require("../../core/anomalyDetector");
 
 const MODULE_KEY = "topical_authority";
 
@@ -172,9 +174,23 @@ function analyzeTopicalAuthority(normalizedInput) {
     : overallAuthorityScore >= 40 ? "developing"
     : "thin";
 
+  const coveragePct = Math.round((coverageRatio || 0) * 100);
+  const clusterList = Array.isArray(clusterAnalysis) ? clusterAnalysis.map((c, i) => ({ url: c.topicKey || String(i), coveragePct: Math.round((c.coverage || 0) * 100) })) : [];
+  const clusterAnomalies = flagPageAnomaly(clusterList, 'coveragePct');
+
+  const confidence = calculateConfidence({
+    fields: ['coverageRatio', 'coveredTopics', 'clusterAnalysis', competitorGapAnalysis ? 'competitorGapAnalysis' : null].filter(Boolean),
+    required: ['coverageRatio', 'coveredTopics', 'clusterAnalysis', 'competitorGapAnalysis'],
+    sampleSize: targetTopics.length,
+    sampleTarget: 10,
+  });
+
+  const coverageSeverity = coveragePct < 40 ? 'high' : coveragePct < 70 ? 'medium' : 'ok';
+
   return {
     normalizedInput,
     coverageRatio,
+    coveragePct,
     coveredTopics: covered.map((t) => t.topicKey),
     uncoveredTopics: uncovered.map((t) => t.topicKey),
     clusterAnalysis,
@@ -184,6 +200,9 @@ function analyzeTopicalAuthority(normalizedInput) {
     authorityTier,
     totalTopics: targetTopics.length,
     totalContent: existingContent.length,
+    clusterAnomalies,
+    confidence,
+    coverageSeverity,
   };
 }
 

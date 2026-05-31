@@ -5,6 +5,7 @@ const {
   normalizePriority,
   orderPriorityEntries,
 } = require("../../core/prioritization");
+const { calculateConfidence } = require("../../core/confidenceScore");
 
 const MODULE_WEIGHTS = Object.freeze({
   technical_seo_audit:      1.5,
@@ -209,6 +210,82 @@ function consolidateActions(moduleResults) {
   );
 }
 
+const CONFLICT_PAIRS = [
+  {
+    actionA: 'add_content',
+    actionB: 'consolidate_content',
+    description: 'One module suggests adding content while another suggests consolidation.',
+    recommendation: 'Audit content depth vs. duplication first — prioritise the highest-traffic page.',
+  },
+  {
+    actionA: 'increase_keyword_density',
+    actionB: 'reduce_keyword_density',
+    description: 'Keyword density recommendations conflict between modules.',
+    recommendation: 'Target 1–2% density on the primary keyword; use LSI terms for supporting context.',
+  },
+];
+
+function detectConflicts(moduleResults) {
+  const actionTypeMap = new Map();
+  for (const result of moduleResults) {
+    for (const action of result.actions) {
+      const t = action?.type;
+      if (!t) continue;
+      if (!actionTypeMap.has(t)) actionTypeMap.set(t, []);
+      if (!actionTypeMap.get(t).includes(result.moduleKey)) {
+        actionTypeMap.get(t).push(result.moduleKey);
+      }
+    }
+  }
+  const conflicts = [];
+  for (const pair of CONFLICT_PAIRS) {
+    if (actionTypeMap.has(pair.actionA) && actionTypeMap.has(pair.actionB)) {
+      conflicts.push({
+        modules: [...new Set([...actionTypeMap.get(pair.actionA), ...actionTypeMap.get(pair.actionB)])],
+        description: pair.description,
+        recommendation: pair.recommendation,
+      });
+    }
+  }
+  return conflicts;
+}
+
+function detectConvergentSignals(moduleResults) {
+  const insightTypeMap = new Map();
+  for (const result of moduleResults) {
+    for (const insight of result.insights) {
+      const type = insight?.type || insight?.signal || null;
+      if (!type) continue;
+      if (!insightTypeMap.has(type)) insightTypeMap.set(type, []);
+      if (!insightTypeMap.get(type).includes(result.moduleKey)) {
+        insightTypeMap.get(type).push(result.moduleKey);
+      }
+    }
+  }
+  return Array.from(insightTypeMap.entries())
+    .filter(([, modules]) => modules.length >= 2)
+    .map(([issue, flaggedBy]) => ({
+      issue,
+      flaggedBy,
+      combinedSeverity: flaggedBy.length >= 3 ? 'high' : 'medium',
+    }))
+    .sort((a, b) => b.flaggedBy.length - a.flaggedBy.length);
+}
+
+function buildTopIssues(consolidatedPriorities, convergentSignals, foundationIssue) {
+  const top = [];
+  if (foundationIssue) {
+    top.push({ issue: foundationIssue.type, source: 'technical_seo_audit', severity: 'high' });
+  }
+  for (const p of consolidatedPriorities.filter(p => p.priority === 'high').slice(0, 5)) {
+    if (top.length < 8) top.push({ issue: p.type, source: p.moduleKey, severity: 'high' });
+  }
+  for (const s of convergentSignals.slice(0, 3)) {
+    if (top.length < 8) top.push({ issue: s.issue, source: s.flaggedBy.join(', '), severity: s.combinedSeverity });
+  }
+  return top.slice(0, 8);
+}
+
 function analyzeUnifiedWorkflowLayer(moduleInput = {}, adapterResult = {}) {
   const normalizedInput = normalizeInput(moduleInput, adapterResult);
   const moduleSummaries = normalizedInput.moduleResults.map(summarizeModule);
@@ -216,6 +293,16 @@ function analyzeUnifiedWorkflowLayer(moduleInput = {}, adapterResult = {}) {
   const consolidatedActions = consolidateActions(normalizedInput.moduleResults);
   const foundationIssue = detectFoundationIssue(normalizedInput.moduleResults);
   const quickWinCluster = buildQuickWinCluster(normalizedInput.moduleResults);
+  const conflicts = detectConflicts(normalizedInput.moduleResults);
+  const convergentSignals = detectConvergentSignals(normalizedInput.moduleResults);
+  const topIssues = buildTopIssues(consolidatedPriorities, convergentSignals, foundationIssue);
+
+  const confidence = calculateConfidence({
+    fields: ['moduleSummaries', 'consolidatedPriorities', 'consolidatedActions', normalizedInput.moduleResults.length ? 'moduleResults' : null].filter(Boolean),
+    required: ['moduleSummaries', 'consolidatedPriorities', 'consolidatedActions', 'moduleResults'],
+    sampleSize: normalizedInput.moduleResults.length,
+    sampleTarget: 8,
+  });
 
   return {
     normalizedInput,
@@ -224,6 +311,10 @@ function analyzeUnifiedWorkflowLayer(moduleInput = {}, adapterResult = {}) {
     consolidatedActions,
     foundationIssue,
     quickWinCluster,
+    conflicts,
+    convergentSignals,
+    topIssues,
+    confidence,
     summary: {
       moduleCount: normalizedInput.moduleResults.length,
       modulesWithActions: moduleSummaries.filter((item) => item.actionCount > 0).length,
@@ -234,6 +325,8 @@ function analyzeUnifiedWorkflowLayer(moduleInput = {}, adapterResult = {}) {
       ).length,
       hasFoundationIssue: Boolean(foundationIssue),
       hasQuickWins: Boolean(quickWinCluster),
+      conflictCount: conflicts.length,
+      convergentSignalCount: convergentSignals.length,
     },
   };
 }

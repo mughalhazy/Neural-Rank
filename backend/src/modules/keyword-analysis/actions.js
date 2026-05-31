@@ -1,3 +1,5 @@
+const { enrichAction } = require('../../core/actionMetrics');
+
 function toPriority(score) {
   if (score >= 10) {
     return "high";
@@ -28,6 +30,8 @@ function createActionFromInsight(insight) {
       action: `${insight.keywords?.length || 0} keyword(s) sit on page 2. Strengthen their pages with improved internal linking, a content refresh, or targeted link building — these need the smallest lift for the biggest ranking jump.`,
       priority: "high",
       keywords: insight.keywords || [],
+      currentValue: `${insight.keywords?.length || 0} keywords on page 2 (pos 11–20)`,
+      targetValue: "All quick-win keywords in top 10",
     };
   }
 
@@ -65,6 +69,7 @@ function prioritizeKeywordActions(insightsPayload) {
 
   const actionsPayload = insightsPayload
     .map(createActionFromInsight)
+    .map(enrichAction)
     .sort(
       (left, right) =>
         priorityRank[right.priority] - priorityRank[left.priority] ||

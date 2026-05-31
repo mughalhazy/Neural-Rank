@@ -1,4 +1,5 @@
 const { normalizeProductTarget } = require("../../core/targeting");
+const { calculateConfidence } = require("../../core/confidenceScore");
 
 const MODULE_KEY = "technical_seo_audit";
 
@@ -248,6 +249,14 @@ function analyzeTechnicalSeo(normalizedInput) {
     : overallHealthScore >= 50 ? "needs_work"
     : "critical";
 
+  const confidence = calculateConfidence({
+    fields: ['dimensions', crawlData.length ? 'crawlData' : null, Object.keys(pageSpeedData).length ? 'pageSpeedData' : null, schemaData.length ? 'schemaData' : null].filter(Boolean),
+    required: ['dimensions', 'crawlData', 'pageSpeedData', 'schemaData', 'robotsData'],
+    sampleSize: crawlData.length,
+    sampleTarget: 20,
+  });
+  const criticalSeverity = issuesBySeverity.critical.length > 3 ? 'high' : issuesBySeverity.critical.length > 0 ? 'medium' : 'ok';
+
   return {
     normalizedInput,
     dimensions,
@@ -256,6 +265,8 @@ function analyzeTechnicalSeo(normalizedInput) {
     healthBand,
     totalCriticalIssues: issuesBySeverity.critical.length,
     totalWarnings: issuesBySeverity.warning.length,
+    confidence,
+    criticalSeverity,
   };
 }
 

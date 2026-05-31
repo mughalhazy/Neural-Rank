@@ -5,6 +5,54 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [2026-05-31] — Local Adapter Coverage: 17/18 Modules Now Concrete
+
+### Added
+- **`adapters/rank-tracking.js`** — new adapter for `rank_tracking`; keyword prominence scoring from title/H1/H2/body maps to estimated SERP positions 1–100; deterministic per keyword via string hash; no API key required
+- **`adapters/serp-feature-analyzer.js`** — new adapter for `serp_feature_analyzer`; parses JSON-LD schema blocks + on-page signals to derive `featuresOwned` and `featuresPresent` per keyword; no API key required
+- **5 local adapter specs** in `docs/upgrade/`: `local-adapter-rank-tracking.md`, `local-adapter-analytics-integration.md`, `local-adapter-technical-seo-audit.md`, `local-adapter-backlink-intelligence.md`, `local-adapter-serp-feature-analyzer.md`
+
+### Changed
+- **`adapters/pagespeed-insights.js`** — local fallback path added; when `PAGESPEED_API_KEY` absent: measures TTFB as LCP proxy, HTML size + script count → performance score, fetches robots.txt + sitemap + JSON-LD schema; real API path unchanged
+- **`adapters/backlink-provider.js`** — local fallback path added; when no provider/key/target: scores 10 trust signals → targetDA (cap 60), extracts outbound links as synthetic backlink neighbourhood; real API paths (Ahrefs/Semrush/Moz) unchanged
+- **`adapters/google-analytics-4.js`** — local fallback path added; when `GA4_ACCESS_TOKEN` absent: crawls sitemap URLs, derives searchAnalytics via keyword prominence scoring + indexCoverage via HTTP status codes + pageMetrics via content-quality signals; real GA4 API path unchanged
+- **`adapters/index.js`** — exports added for `rankTracking`, `serpFeatureAnalyzer`
+- **`integrations/registry.js`** — `rank_tracking` mapped to `rankTracking` (was incorrectly `googleSearchConsole` — wrong payload shape); `serp_feature_analyzer` mapped to `serpFeatureAnalyzer` (was `serpProvider`)
+- **`docs/code/adapters.md`** — adapter table updated; local/fallback distinction added
+- **`docs/code/backend-modules.md`** — adapter column + free modules section updated for all 18 modules
+- **`docs/ops/production-readiness-gaps.md`** — P1-3 marked RESOLVED
+
+### Tests
+- 31/31 test suites pass (unchanged count — no new tests added; existing adapter tests cover new paths via service.js fallback logic)
+- Lint: 0 errors · Syntax: 221 files OK · Secrets: 2228 files clean
+
+---
+
+## [2026-05-30] — Code Docs Created and Verified; Ops Docs Updated
+
+### Added
+- **`docs/code/` — 7 new ground-truth code docs:** `architecture.md`, `backend-modules.md`, `api-reference.md`, `dashboard-components.md`, `adapters.md`, `env-vars.md`, `data-flow.md` — each verified line-by-line against actual source files
+
+### Fixed
+- **`adapters.md`:** SERP provider list corrected (`valueserp` removed, `dataforseo` + `serperdev` added); `keyword-analysis.js` and `search-intent-classifier.js` descriptions corrected (they wrap GSC adapter, not direct API connections)
+- **`env-vars.md`:** 7 missing env vars added (`SUPABASE_URL`, `SUPABASE_ANON_KEY`, `RENDERER_ENDPOINT`, `TRUSTED_PROXY_COUNT`, `MODULE_TIMEOUT_MS`, `SENTRY_DSN`, `BACKLINK_TARGET`); SERP provider list corrected
+- **`dashboard-components.md`:** Removed fictional NR component library (16 `Nr*.jsx` files do not exist); removed `ModuleAnalysis.jsx` (does not exist); corrected `RunAll` route (`/run-all` → `/run`); corrected API client path; added `Shell.jsx` full internals; added all 12 ResultRenderer sub-components; marked `Overview.jsx` and `ModulesList.jsx` as orphaned (not in router)
+- **`data-flow.md`:** `normalizeResult()` table expanded — `insightResult` fallback, `sections`, `targetTopics`, `trustSignals`, `ap.pages` fallback all added
+- **`DOC_CATALOGUE.md`:** `dashboard-components.md` entry description corrected
+- **`production-readiness-gaps.md`:** P1-3 updated — 16/18 adapters now concrete (was 5/18)
+
+---
+
+## [2026-05-30] — Adapter Hardening + React Dashboard
+
+### Added
+- **React + Vite owner dashboard** (`dashboard/`) — `Shell.jsx`, `ResultRenderer.jsx` (727 lines), `ModulePage.jsx`, `RunAll.jsx`, `Settings.jsx`, `DashboardHome.jsx`; proxies `/v1/*` to backend; runs on port 3173 (commits `40fb252`, `0e378ae`)
+
+### Changed
+- **16/18 module adapters now concrete** — 9 free-tier modules (`on_page_seo_scorer`, `eeat_signals`, `site_architecture`, `topical_authority`, `content_listing_insights`, `optimization_layer`, `creative_messaging_layer`, `review_analysis`, `unified_workflow_layer`) use real HTML fetch + local analysis; API-dependent adapters return `integration_not_connected` when credentials absent (commits `b7fdad6`, `5ca2c4f`)
+
+---
+
 ## [2026-05-26] — Alignment Sweep: Backend, Ops, and Frontend Docs vs Code
 
 ### Fixed

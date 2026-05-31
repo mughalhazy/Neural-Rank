@@ -1,6 +1,5 @@
-const {
-  orderActionEntries,
-} = require("../../core/prioritization");
+const { orderActionEntries } = require("../../core/prioritization");
+const { enrichAction } = require('../../core/actionMetrics');
 
 function buildConsolidatedAction(priorityEntry) {
   return {
@@ -61,11 +60,12 @@ function generateUnifiedWorkflowActions(analysisResult) {
   const consolidatedActions = orderActionEntries(
     analysisResult.consolidatedPriorities
       .slice(0, 5)
-      .map(buildConsolidatedAction),
+      .map(buildConsolidatedAction)
+      .map(a => enrichAction({ ...a, currentValue: a.currentValue || null, targetValue: a.targetValue || null })),
   );
   actions.push(...consolidatedActions);
 
-  actions.push(buildCoordinationAction(analysisResult.summary));
+  actions.push(enrichAction(buildCoordinationAction(analysisResult.summary)));
   return orderActionEntries(actions);
 }
 

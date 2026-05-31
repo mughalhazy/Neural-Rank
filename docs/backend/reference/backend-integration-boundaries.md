@@ -1,6 +1,6 @@
 ﻿# Backend Integration Boundaries
 
-**Last updated:** 2026-05-17 — reflects 18-boundary catalog (5 implemented, 13 stubs)
+**Last updated:** 2026-05-31 — reflects 18-boundary catalog (18 implemented; local fallbacks added 2026-05-31)
 
 Anchors:
 
@@ -23,30 +23,30 @@ Backend integration design must follow these principles:
 
 ## Integration Catalog — All 18 Boundaries
 
-The table below reflects the current state of `backend/src/integrations/catalog.js`. Five boundaries have concrete adapter implementations. The remaining thirteen are defined boundary stubs (adapter object exists in the registry, no live API calls).
+The table below reflects the current state of `backend/src/integrations/registry.js` ADAPTER_MAP (updated 2026-05-31). All 17 active modules now have concrete adapters. Modules marked "local" run from HTML fetch alone with no API credentials; modules marked "local fallback" use real API when credentials are set, HTML analysis otherwise.
 
-| module_key | Provider / Adapter Name | isImplemented | Adapter File |
-|---|---|---|---|
-| `review_analysis` | `reviewAnalysisAdapterBoundary` | false | boundary stub only |
-| `content_listing_insights` | `contentListingInsightsAdapterBoundary` | false | boundary stub only |
-| `keyword_analysis` | `keywordAnalysisAdapterBoundary` | false | boundary stub only |
-| `rank_tracking` | `googleSearchConsoleAdapter` | **true** | `adapters/google-search-console.js` |
-| `competitor_analysis` | `competitorAnalysisAdapterBoundary` | false | boundary stub only |
-| `optimization_layer` | `optimizationLayerAdapterBoundary` | false | boundary stub only |
-| `creative_messaging_layer` | `creativeMessagingLayerAdapterBoundary` | false | boundary stub only |
-| `unified_workflow_layer` | `unifiedWorkflowLayerAdapterBoundary` | false | boundary stub only |
-| `technical_seo_audit` | `pageSpeedInsightsAdapter` | **true** | `adapters/pagespeed-insights.js` |
-| `on_page_seo_scorer` | `onPageSeoScorerAdapterBoundary` | false | boundary stub only |
-| `backlink_intelligence` | `backlinkProviderAdapter` | **true** | `adapters/backlink-provider.js` |
-| `eeat_signals` | `eeatSignalsAdapterBoundary` | false | boundary stub only |
-| `search_intent_classifier` | `searchIntentClassifierAdapterBoundary` | false | boundary stub only |
-| `serp_feature_analyzer` | `serpProviderAdapter` | **true** | `adapters/serp-provider.js` |
-| `topical_authority` | `topicalAuthorityAdapterBoundary` | false | boundary stub only |
-| `site_architecture` | `siteArchitectureAdapterBoundary` | false | boundary stub only |
-| `analytics_integration` | `googleAnalytics4Adapter` | **true** | `adapters/google-analytics-4.js` |
-| `local_seo` | `localSeoAdapterBoundary` | false | boundary stub only |
+| module_key | Adapter Name | isImplemented | Adapter File | Data source |
+|---|---|---|---|---|
+| `review_analysis` | `htmlFetcher` (direct) | **true** | `adapters/html-fetcher.js` | HTML fetch — local |
+| `content_listing_insights` | `contentListingInsightsAdapter` | **true** | `adapters/content-listing-insights.js` | HTML fetch — local |
+| `keyword_analysis` | `keywordAnalysisAdapter` | **true** | `adapters/keyword-analysis.js` | Wraps GSC adapter — Yes, GSC |
+| `rank_tracking` | `rankTrackingAdapter` | **true** | `adapters/rank-tracking.js` | HTML fetch + keyword prominence — local |
+| `competitor_analysis` | `competitorAnalysisAdapter` | **true** | `adapters/competitor-analysis.js` | HTML fetch + SERP API — Yes, SERP |
+| `optimization_layer` | `optimizationLayerAdapter` | **true** | `adapters/optimization-layer.js` | HTML fetch — local |
+| `creative_messaging_layer` | `creativeMessagingLayerAdapter` | **true** | `adapters/creative-messaging-layer.js` | HTML fetch — local |
+| `unified_workflow_layer` | `unifiedWorkflowLayerAdapter` | **true** | `adapters/unified-workflow-layer.js` | Aggregates module outputs — local |
+| `technical_seo_audit` | `pageSpeedInsightsAdapter` | **true** | `adapters/pagespeed-insights.js` | PageSpeed API / local fallback (TTFB + HTML) |
+| `on_page_seo_scorer` | `onPageSeoScorerAdapter` | **true** | `adapters/on-page-seo-scorer.js` | HTML fetch — local |
+| `backlink_intelligence` | `backlinkProviderAdapter` | **true** | `adapters/backlink-provider.js` | Backlink API / local fallback (trust signals) |
+| `eeat_signals` | `eeatSignalsAdapter` | **true** | `adapters/eeat-signals.js` | HTML fetch — local |
+| `search_intent_classifier` | `searchIntentClassifierAdapter` | **true** | `adapters/search-intent-classifier.js` | Wraps GSC adapter — Yes, GSC |
+| `serp_feature_analyzer` | `serpFeatureAnalyzerAdapter` | **true** | `adapters/serp-feature-analyzer.js` | JSON-LD schema + HTML — local |
+| `topical_authority` | `topicalAuthorityAdapter` | **true** | `adapters/topical-authority.js` | HTML fetch — local |
+| `site_architecture` | `siteArchitectureAdapter` | **true** | `adapters/site-architecture.js` | HTML fetch — local |
+| `analytics_integration` | `googleAnalytics4Adapter` | **true** | `adapters/google-analytics-4.js` | GA4 API / local fallback (sitemap crawl) |
+| `local_seo` | _(none)_ | false | _(not in ADAPTER_MAP)_ | Inactive — Google Business Profile API |
 
-All 18 boundaries support collection (`supportsCollection: true`) except `unified_workflow_layer` which is `false`.
+All 18 boundaries support collection (`supportsCollection: true`).
 
 ## Implemented Adapters — Detail
 
@@ -54,7 +54,7 @@ All 18 boundaries support collection (`supportsCollection: true`) except `unifie
 
 **File:** `backend/src/integrations/adapters/google-search-console.js`
 **API wrapped:** Google Search Console API v3 (`searchconsole.googleapis.com`)
-**Consumes module:** `rank_tracking`
+**Consumes module:** `keyword_analysis`, `search_intent_classifier` (via wrapper adapters) — note: `rank_tracking` was re-wired to `adapters/rank-tracking.js` on 2026-05-31; GSC is no longer in ADAPTER_MAP for rank_tracking
 
 **What it fetches:**
 - `fetchSearchAnalytics` — POSTs to `/webmasters/v3/sites/{site}/searchAnalytics/query` returning rows of query, page, clicks, impressions, CTR, and average position for the last 90 days (default), up to 25,000 rows.
@@ -125,7 +125,7 @@ All 18 boundaries support collection (`supportsCollection: true`) except `unifie
 
 **File:** `backend/src/integrations/adapters/serp-provider.js`
 **API wrapped:** SerpApi (`serpapi.com`) or DataForSEO (`api.dataforseo.com`) (provider-switchable)
-**Consumes module:** `serp_feature_analyzer`
+**Consumes module:** `competitor_analysis` — note: `serp_feature_analyzer` was re-wired to `adapters/serp-feature-analyzer.js` (local schema analysis) on 2026-05-31; `serp-provider.js` now serves only competitor_analysis
 
 **What it fetches:**
 - For each keyword: detects which SERP features are present (from a known set of 18 feature types: featured_snippet, local_pack, image_pack, sitelinks, knowledge_panel, people_also_ask, video_carousel, top_stories, shopping_results, answer_box, tweet_box, site_links_search_box, reviews, recipes, jobs, flights, events).
